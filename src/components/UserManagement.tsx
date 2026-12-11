@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   AlertCircle,
+  AlertTriangle,
+  BadgeCheck,
   CheckCircle2,
   Edit3,
   Eye,
@@ -31,6 +33,14 @@ interface ManagedUser {
   nome: string;
   perfil: UserRole;
   status: 'ativo' | 'inativo';
+  matricula: string | null;
+}
+
+interface DuplicateMatriculaSummary {
+  matricula: string;
+  userIds: string[];
+  emails: string[];
+  count: number;
 }
 
 function getRoleBadgeClass(role: UserRole): string {
@@ -43,6 +53,8 @@ export const UserManagement: React.FC = () => {
   const { user, profile, isAdmin, loading: authLoading } = useAuth();
 
   const [users, setUsers] = useState<ManagedUser[]>([]);
+  const [matriculaColumnAvailable, setMatriculaColumnAvailable] = useState<boolean>(true);
+  const [duplicateMatriculas, setDuplicateMatriculas] = useState<DuplicateMatriculaSummary[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
@@ -53,6 +65,7 @@ export const UserManagement: React.FC = () => {
   const [editingUser, setEditingUser] = useState<ManagedUser | null>(null);
   const [formNome, setFormNome] = useState('');
   const [formEmail, setFormEmail] = useState('');
+  const [formMatricula, setFormMatricula] = useState('');
   const [formPerfil, setFormPerfil] = useState<UserRole>('Analista');
   const [formActive, setFormActive] = useState(true);
   const [formError, setFormError] = useState<string | null>(null);
@@ -80,13 +93,26 @@ export const UserManagement: React.FC = () => {
       const response = await authFetch('/api/users', { method: 'GET' });
       const payload = (await response.json().catch(() => ({}))) as {
         users?: ManagedUser[];
+        matriculaColumnAvailable?: boolean;
+        duplicateMatriculas?: DuplicateMatriculaSummary[];
         error?: string;
       };
       if (!response.ok) {
         setError(payload.error || 'Não foi possível carregar os usuários do Supabase.');
         return;
       }
-      setUsers(Array.isArray(payload.users) ? payload.users : []);
+      setUsers(
+        Array.isArray(payload.users)
+          ? payload.users.map((item) => ({
+              ...item,
+              matricula: typeof item.matricula === 'string' && item.matricula.trim() ? item.matricula : null,
+            }))
+          : []
+      );
+      setMatriculaColumnAvailable(payload.matriculaColumnAvailable !== false);
+      setDuplicateMatriculas(
+        Array.isArray(payload.duplicateMatriculas) ? payload.duplicateMatriculas : []
+      );
     } catch {
       setError('Erro de conexão ao buscar usuários.');
     } finally {
@@ -115,6 +141,7 @@ export const UserManagement: React.FC = () => {
     setEditingUser(null);
     setFormNome('');
     setFormEmail('');
+    setFormMatricula('');
     setFormPerfil('Analista');
     setFormActive(true);
     setFormError(null);
@@ -125,6 +152,7 @@ export const UserManagement: React.FC = () => {
     setEditingUser(target);
     setFormNome(target.nome);
     setFormEmail(target.email);
+    setFormMatricula(target.matricula ?? '');
     setFormPerfil(target.perfil);
     setFormActive(target.status === 'ativo');
     setFormError(null);
@@ -191,12 +219,14 @@ export const UserManagement: React.FC = () => {
 
     setSavingForm(true);
     try {
+      const matriculaNormalized = formMatricula.trim() ? formMatricula.trim() : null;
       const response = await authFetch(`/api/users/${encodeURIComponent(editingUser.id)}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           nome: nomeTrimmed,
           email: emailTrimmed,
+          matricula: matriculaNormalized,
           perfil: formPerfil,
           status: formActive ? 'ativo' : 'inativo',
         }),
@@ -204,6 +234,11 @@ export const UserManagement: React.FC = () => {
       const payload = (await response.json().catch(() => ({}))) as {
         user?: ManagedUser;
         error?: string;
+        auditChanges?: {
+          matriculaChanged?: boolean;
+          matriculaAnterior?: string | null;
+          matriculaNova?: string | null;
+        };
       };
 
       if (!response.ok || !payload.user) {
@@ -211,10 +246,19 @@ export const UserManagement: React.FC = () => {
         return;
       }
 
+      const prevMat = editingUser.matricula ?? null;
+      const nextMat = payload.user.matricula ?? null;
+      const matriculaAuditDetail =
+        prevMat !== nextMat
+          ? ` | Matrícula alterada de "${prevMat ?? 'não informada'}" para "${nextMat ?? 'não informada'}"`
+          : nextMat
+            ? ` | Matrícula: ${nextMat}`
+            : '';
+
       toast.success('Usuário atualizado com sucesso!');
       void logActivity({
         action: 'USUARIO_ATUALIZADO',
-        details: `Usuário ${payload.user.email} atualizado (${payload.user.perfil} / ${payload.user.status}).`,
+        details: `Usuário ${payload.user.email} atualizado (${payload.user.perfil} / ${payload.user.status}${matriculaAuditDetail}).`,
       });
       setIsFormModalOpen(false);
       await loadUsers();
@@ -358,10 +402,15 @@ export const UserManagement: React.FC = () => {
       return (
         item.nome.toLowerCase().includes(query) ||
         item.email.toLowerCase().includes(query) ||
+        (item.matricula || '').toLowerCase().includes(query) ||
         item.perfil.toLowerCase().includes(query)
       );
     });
   }, [users, searchTerm, statusFilter]);
+
+  const duplicateMatriculaSet = useMemo(() => {
+    return new Set(duplicateMatriculas.map((entry) => entry.matricula));
+  }, [duplicateMatriculas]);
 
   const counts = useMemo(() => {
     const active = users.filter((u) => u.status === 'ativo').length;
@@ -428,7 +477,7 @@ export const UserManagement: React.FC = () => {
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Buscar por nome, e-mail ou perfil..."
+            placeholder="Buscar por nome, e-mail, matrícula ou perfil..."
             className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-slate-800 outline-none transition-all"
           />
         </div>
@@ -470,6 +519,40 @@ export const UserManagement: React.FC = () => {
         </div>
       </div>
 
+      {/* Alertas de migração / duplicidade de matrícula */}
+      {!loading && !error && !matriculaColumnAvailable && (
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-amber-900 text-xs">
+          <AlertTriangle size={18} className="shrink-0 text-amber-600 mt-0.5" />
+          <div className="space-y-0.5">
+            <p className="font-bold">
+              Coluna <code className="font-mono">matricula</code> ainda não aplicada em{' '}
+              <code className="font-mono">public.perfis_usuarios</code>
+            </p>
+            <p className="text-amber-800">
+              Aplique a migração SQL pendente no Supabase para habilitar a gravação e leitura da matrícula dos usuários.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {!loading && !error && duplicateMatriculas.length > 0 && (
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-amber-900 text-xs">
+          <AlertTriangle size={18} className="shrink-0 text-amber-600 mt-0.5" />
+          <div className="space-y-1">
+            <p className="font-bold">
+              Foram identificadas matrículas repetidas entre usuários existentes ({duplicateMatriculas.length}):
+            </p>
+            <ul className="list-disc pl-4 space-y-0.5 text-amber-800">
+              {duplicateMatriculas.map((dup) => (
+                <li key={dup.matricula}>
+                  <span className="font-mono font-bold">{dup.matricula}</span> — {dup.count} usuários ({dup.emails.join(', ')})
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+
       {/* Content */}
       {loading || authLoading ? (
         <div className="bg-white border border-slate-100 rounded-[2rem] p-12 flex flex-col items-center justify-center gap-4 shadow-xs">
@@ -505,6 +588,7 @@ export const UserManagement: React.FC = () => {
               <thead>
                 <tr className="bg-slate-50/80 border-b border-slate-200/80 text-[10px] font-black uppercase tracking-widest text-slate-500">
                   <th className="py-3.5 px-5">Usuário</th>
+                  <th className="py-3.5 px-4">Matrícula</th>
                   <th className="py-3.5 px-4">Perfil</th>
                   <th className="py-3.5 px-4">Status</th>
                   <th className="py-3.5 px-5 text-right">Ações</th>
@@ -515,6 +599,9 @@ export const UserManagement: React.FC = () => {
                   const self = isCurrentUser(item);
                   const isActive = item.status === 'ativo';
                   const isBusy = togglingId === item.id;
+                  const isDuplicateMatricula = Boolean(
+                    item.matricula && duplicateMatriculaSet.has(item.matricula.trim())
+                  );
 
                   return (
                     <tr
@@ -548,6 +635,27 @@ export const UserManagement: React.FC = () => {
                             <p className="text-xs text-slate-500 truncate">{item.email}</p>
                           </div>
                         </div>
+                      </td>
+
+                      <td className="py-4 px-4">
+                        {item.matricula ? (
+                          <div className="inline-flex items-center gap-1.5 flex-wrap">
+                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-800 text-xs font-mono font-bold tabular-nums">
+                              <BadgeCheck size={12} className="text-emerald-600 shrink-0" />
+                              {item.matricula}
+                            </span>
+                            {isDuplicateMatricula && (
+                              <span
+                                className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold"
+                                title="Matrícula informada em mais de um usuário"
+                              >
+                                Duplicada
+                              </span>
+                            )}
+                          </div>
+                        ) : (
+                          <span className="text-xs text-slate-400">—</span>
+                        )}
                       </td>
 
                       <td className="py-4 px-4">
@@ -733,6 +841,31 @@ export const UserManagement: React.FC = () => {
                   />
                 </div>
               </div>
+
+              {editingUser && (
+                <div className="space-y-1.5">
+                  <label htmlFor="um-matricula" className="block text-xs font-bold text-slate-700">
+                    Matrícula funcional
+                  </label>
+                  <div className="relative">
+                    <BadgeCheck size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <input
+                      id="um-matricula"
+                      type="text"
+                      inputMode="text"
+                      autoComplete="off"
+                      value={formMatricula}
+                      onChange={(e) => setFormMatricula(e.target.value)}
+                      placeholder="Ex.: 001234"
+                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm font-mono outline-none"
+                      disabled={savingForm}
+                    />
+                  </div>
+                  <p className="text-[11px] text-slate-500">
+                    Armazenada como texto preservando zeros à esquerda. Deixe em branco para remover.
+                  </p>
+                </div>
+              )}
 
               <div className="space-y-1.5">
                 <label htmlFor="um-perfil" className="block text-xs font-bold text-slate-700">

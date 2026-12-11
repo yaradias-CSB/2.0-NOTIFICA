@@ -38,7 +38,7 @@ export interface AdministraOutboxRecord {
   solicitante_user_id: string;
   solicitante_nome: string;
   solicitante_role: string;
-  solicitante_matricula: null;
+  solicitante_matricula: string | null;
   referencia_externa: string | null;
   origem_documento_tipo: string | null;
   origem_documento_id: string | null;
@@ -105,7 +105,7 @@ export interface EnqueueAndDispatchParams {
   input: OperacaoInput;
   solicitanteNome: string;
   solicitanteRole: string;
-  solicitanteMatricula?: null;
+  solicitanteMatricula?: string | null;
 }
 
 export interface EnqueueAndDispatchResult {
@@ -134,6 +134,12 @@ export interface OutboxExecutionDeps {
   env?: NodeJS.ProcessEnv | Record<string, string | undefined>;
   fetchImpl?: typeof fetch;
   now?: () => Date;
+}
+
+function normalizeOptionalOutboxMatricula(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const clean = value.replace(/[\u0000-\u001F\u007F]/g, '').trim();
+  return clean || null;
 }
 
 function normalizeSupabaseOrigin(rawUrl?: string): string {
@@ -279,7 +285,9 @@ export function createSupabaseAdministraOutboxStore(opts?: {
     async insert(record: NewAdministraOutboxRecord) {
       const safeRecord: NewAdministraOutboxRecord = {
         ...record,
-        solicitante_matricula: null,
+        solicitante_matricula: normalizeOptionalOutboxMatricula(
+          record.solicitante_matricula
+        ),
       };
       const { data, error } = await client
         .from(ADMINISTRA_OUTBOX_TABLE)
@@ -303,7 +311,11 @@ export function createSupabaseAdministraOutboxStore(opts?: {
       const safePatch = {
         ...patch,
         ...(patch.solicitante_matricula !== undefined
-          ? { solicitante_matricula: null }
+          ? {
+              solicitante_matricula: normalizeOptionalOutboxMatricula(
+                patch.solicitante_matricula
+              ),
+            }
           : {}),
       };
       const { data, error } = await client
@@ -392,7 +404,12 @@ export function createInMemoryAdministraOutboxStore(
 ): AdministraOutboxStore {
   const rows = new Map<string, AdministraOutboxRecord>();
   for (const r of initial) {
-    rows.set(r.id, { ...r, solicitante_matricula: null });
+    rows.set(r.id, {
+      ...r,
+      solicitante_matricula: normalizeOptionalOutboxMatricula(
+        r.solicitante_matricula
+      ),
+    });
   }
 
   return {
@@ -419,7 +436,9 @@ export function createInMemoryAdministraOutboxStore(
       const nowIso = new Date().toISOString();
       const created: AdministraOutboxRecord = {
         ...record,
-        solicitante_matricula: null,
+        solicitante_matricula: normalizeOptionalOutboxMatricula(
+          record.solicitante_matricula
+        ),
         id: record.id ?? crypto.randomUUID(),
         created_at: nowIso,
         updated_at: nowIso,
@@ -439,7 +458,10 @@ export function createInMemoryAdministraOutboxStore(
       const updated: AdministraOutboxRecord = {
         ...current,
         ...patch,
-        solicitante_matricula: null,
+        solicitante_matricula:
+          patch.solicitante_matricula !== undefined
+            ? normalizeOptionalOutboxMatricula(patch.solicitante_matricula)
+            : current.solicitante_matricula,
         id: current.id,
         created_at: current.created_at,
         updated_at: new Date().toISOString(),
@@ -590,7 +612,9 @@ function buildReprocessContextFromRecord(record: AdministraOutboxRecord): {
         origemDocumentoTipo: record.origem_documento_tipo,
         origemDocumentoId: record.origem_documento_id,
         origemRegistroId: referenciaExterna,
-        solicitanteMatricula: null,
+        solicitanteMatricula: normalizeOptionalOutboxMatricula(
+          record.solicitante_matricula
+        ),
         tentativaSeq: record.tentativa_seq ?? 0,
         idempotencyKey: record.idempotency_key,
         requestBody: parsedBody,
@@ -645,7 +669,9 @@ function reconstructNormalizedOperacaoFromRecord(
     origemDocumentoTipo: record.origem_documento_tipo,
     origemDocumentoId: record.origem_documento_id,
     origemRegistroId: referenciaExterna,
-    solicitanteMatricula: null,
+    solicitanteMatricula: normalizeOptionalOutboxMatricula(
+      record.solicitante_matricula
+    ),
     tentativaSeq: record.tentativa_seq ?? 0,
     idempotencyKey: record.idempotency_key,
     requestBody,
@@ -815,9 +841,12 @@ export async function enqueueAndDispatchAdministraOperacao(
   params: EnqueueAndDispatchParams,
   deps: OutboxExecutionDeps
 ): Promise<EnqueueAndDispatchResult> {
+  const resolvedMatricula = normalizeOptionalOutboxMatricula(
+    params.solicitanteMatricula ?? params.input.solicitanteMatricula
+  );
   const normalized = buildValidatedAdministraOperacao({
     ...params.input,
-    solicitanteMatricula: null,
+    solicitanteMatricula: resolvedMatricula,
   });
   const dispatchFn = deps.dispatchOperacao ?? dispatchAdministraS2sOperacao;
   const now = (deps.now ?? (() => new Date()))();
@@ -868,7 +897,7 @@ export async function enqueueAndDispatchAdministraOperacao(
       solicitante_user_id: params.input.solicitanteUserId,
       solicitante_nome: params.solicitanteNome,
       solicitante_role: params.solicitanteRole,
-      solicitante_matricula: null,
+      solicitante_matricula: normalized.solicitanteMatricula,
       referencia_externa: normalized.referenciaExterna,
       origem_documento_tipo: normalized.origemDocumentoTipo,
       origem_documento_id: normalized.origemDocumentoId,

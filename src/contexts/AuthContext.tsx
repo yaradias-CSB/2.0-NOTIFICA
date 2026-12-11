@@ -20,6 +20,7 @@ export interface PerfilUsuario {
   nome: string;
   perfil: UserRole;
   status: string;
+  matricula?: string | null;
 }
 
 export interface AuthContextValue {
@@ -71,20 +72,47 @@ async function fetchActiveUserProfile(email: string): Promise<{
   }
 
   const supabase = getSupabaseClient();
-  const { data, error } = await supabase
+  let rows: Array<Record<string, any>> = [];
+  const primaryQuery = await supabase
     .from('perfis_usuarios')
-    .select('id, email, nome, perfil, status')
+    .select('id, email, nome, perfil, status, matricula')
     .ilike('email', escapeIlikeLiteral(normalizedEmail))
     .limit(10);
 
-  if (error) {
-    return {
-      profile: null,
-      error: 'Não foi possível validar o perfil de usuário no sistema.',
-    };
+  if (primaryQuery.error) {
+    const errMsg = String(primaryQuery.error.message || '');
+    const missingColumn =
+      primaryQuery.error.code === '42703' ||
+      primaryQuery.error.code === 'PGRST204' ||
+      /matricula|column|schema\s+cache/i.test(errMsg);
+    if (!missingColumn) {
+      return {
+        profile: null,
+        error: 'Não foi possível validar o perfil de usuário no sistema.',
+      };
+    }
+
+    const fallbackQuery = await supabase
+      .from('perfis_usuarios')
+      .select('id, email, nome, perfil, status')
+      .ilike('email', escapeIlikeLiteral(normalizedEmail))
+      .limit(10);
+
+    if (fallbackQuery.error) {
+      return {
+        profile: null,
+        error: 'Não foi possível validar o perfil de usuário no sistema.',
+      };
+    }
+    rows = Array.isArray(fallbackQuery.data)
+      ? (fallbackQuery.data as Array<Record<string, any>>)
+      : [];
+  } else {
+    rows = Array.isArray(primaryQuery.data)
+      ? (primaryQuery.data as Array<Record<string, any>>)
+      : [];
   }
 
-  const rows = Array.isArray(data) ? data : [];
   const matched = rows.find(
     (row) => String(row.email || '').trim().toLowerCase() === normalizedEmail
   );
@@ -112,6 +140,9 @@ async function fetchActiveUserProfile(email: string): Promise<{
     };
   }
 
+  const rawMatricula =
+    typeof matched.matricula === 'string' ? matched.matricula.trim() : '';
+
   return {
     profile: {
       id: matched.id ? String(matched.id) : undefined,
@@ -119,6 +150,7 @@ async function fetchActiveUserProfile(email: string): Promise<{
       nome: String(matched.nome || normalizedEmail).trim(),
       perfil: role,
       status: String(matched.status || 'ativo').trim(),
+      matricula: rawMatricula || null,
     },
   };
 }

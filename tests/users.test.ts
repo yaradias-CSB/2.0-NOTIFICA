@@ -27,6 +27,7 @@ interface MockPerfilRow {
   nome: string;
   perfil: string;
   status: string;
+  matricula?: string | null;
 }
 
 import fs from "node:fs";
@@ -38,12 +39,14 @@ let createdAuthCalls = 0;
 let adminAuthWriteCalls = 0;
 let perfisWriteCalls = 0;
 let userOrTokenApiKeys: string[] = [];
+let simulateMissingMatriculaColumn = false;
 
 function resetMockDb() {
   createdAuthCalls = 0;
   adminAuthWriteCalls = 0;
   perfisWriteCalls = 0;
   userOrTokenApiKeys = [];
+  simulateMissingMatriculaColumn = false;
   mockAuthUsers = [
     {
       id: ADMIN_ID,
@@ -85,6 +88,7 @@ function resetMockDb() {
       nome: "Admin Principal",
       perfil: "Administrador",
       status: "ativo",
+      matricula: "000100",
     },
     {
       id: ANALYST_ID,
@@ -92,6 +96,7 @@ function resetMockDb() {
       nome: "Analista Silva",
       perfil: "Analista",
       status: "ativo",
+      matricula: null,
     },
     {
       id: VIEWER_ID,
@@ -99,6 +104,7 @@ function resetMockDb() {
       nome: "Visualizador Costa",
       perfil: "Visualizador",
       status: "ativo",
+      matricula: null,
     },
   ];
 }
@@ -269,11 +275,25 @@ function installMockFetch(baseServerUrl: string) {
     // REST API (/rest/v1/perfis_usuarios)
     if (url.pathname === "/rest/v1/perfis_usuarios") {
       if (method === "GET") {
+        const selectParam = url.searchParams.get("select") || "";
+        if (simulateMissingMatriculaColumn && selectParam.includes("matricula")) {
+          return new Response(
+            JSON.stringify({ code: "42703", message: "column perfis_usuarios.matricula does not exist" }),
+            { status: 400 }
+          );
+        }
+        const projectRow = (row: MockPerfilRow) => {
+          if (simulateMissingMatriculaColumn) {
+            const { matricula: _omitted, ...rest } = row;
+            return rest;
+          }
+          return row;
+        };
         const idFilter = url.searchParams.get("id");
         if (idFilter?.startsWith("eq.")) {
           const targetId = idFilter.slice(3);
           return new Response(
-            JSON.stringify(mockPerfis.filter((p) => p.id === targetId)),
+            JSON.stringify(mockPerfis.filter((p) => p.id === targetId).map(projectRow)),
             { status: 200 }
           );
         }
@@ -281,11 +301,11 @@ function installMockFetch(baseServerUrl: string) {
         if (emailFilter?.startsWith("ilike.")) {
           const targetEmail = decodeURIComponent(emailFilter.slice(6)).toLowerCase();
           return new Response(
-            JSON.stringify(mockPerfis.filter((p) => p.email.toLowerCase() === targetEmail)),
+            JSON.stringify(mockPerfis.filter((p) => p.email.toLowerCase() === targetEmail).map(projectRow)),
             { status: 200 }
           );
         }
-        return new Response(JSON.stringify(mockPerfis), { status: 200 });
+        return new Response(JSON.stringify(mockPerfis.map(projectRow)), { status: 200 });
       }
 
       if (method === "POST") {
@@ -296,12 +316,19 @@ function installMockFetch(baseServerUrl: string) {
           nome: String(body?.nome || ""),
           perfil: String(body?.perfil || "Visualizador"),
           status: String(body?.status || "ativo"),
+          matricula: typeof body?.matricula === "string" ? body.matricula : null,
         };
         mockPerfis.push(row);
         return new Response(JSON.stringify([row]), { status: 201 });
       }
 
       if (method === "PATCH") {
+        if (simulateMissingMatriculaColumn && body && "matricula" in body) {
+          return new Response(
+            JSON.stringify({ code: "42703", message: "column perfis_usuarios.matricula does not exist" }),
+            { status: 400 }
+          );
+        }
         const idFilter = url.searchParams.get("id");
         const targetId = idFilter?.startsWith("eq.") ? idFilter.slice(3) : "";
         const idx = mockPerfis.findIndex((p) => p.id === targetId);
@@ -851,3 +878,134 @@ test("Troca obrigatória diferencia token ausente/inválido, senha incorreta e f
     }
   }
 });
+
+test("Gestão de Usuários: matrícula textual preserva zeros à esquerda, valida tipo, informa duplicidades sem bloquear e faz fallback sem coluna", async () => {
+  // 1. GET /api/users retorna matrícula existente preservando zeros à esquerda
+  const listInitialRes = await originalFetch(`${baseUrl}/api/users`, {
+    headers: { Authorization: "Bearer token-admin" },
+  });
+  assert.equal(listInitialRes.status, 200);
+  const listInitialBody = (await listInitialRes.json()) as {
+    users: MockPerfilRow[];
+    matriculaColumnAvailable?: boolean;
+    duplicateMatriculas?: Array<{ matricula: string; count: number; emails: string[] }>;
+  };
+  assert.equal(listInitialBody.matriculaColumnAvailable, true);
+  assert.deepEqual(listInitialBody.duplicateMatriculas, []);
+  assert.equal(listInitialBody.users.find((u) => u.id === ADMIN_ID)?.matricula, "000100");
+  assert.equal(listInitialBody.users.find((u) => u.id === ANALYST_ID)?.matricula, null);
+
+  // 2. Rejeita matrícula enviada como número (risco de perda de zeros à esquerda)
+  const numericMatriculaRes = await originalFetch(`${baseUrl}/api/users/${ANALYST_ID}`, {
+    method: "PATCH",
+    headers: {
+      Authorization: "Bearer token-admin",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ matricula: 451 }),
+  });
+  assert.equal(numericMatriculaRes.status, 400);
+
+  // 3. Apenas Administrador edita matrícula; Analista e Visualizador recebem 403
+  for (const token of ["token-analyst", "token-viewer"]) {
+    const forbiddenRes = await originalFetch(`${baseUrl}/api/users/${ANALYST_ID}`, {
+      method: "PATCH",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ matricula: "000451" }),
+    });
+    assert.equal(forbiddenRes.status, 403);
+  }
+
+  // 4. Administrador grava matrícula com zeros à esquerda e sufixo textual livre
+  const setAnalystMatRes = await originalFetch(`${baseUrl}/api/users/${ANALYST_ID}`, {
+    method: "PATCH",
+    headers: {
+      Authorization: "Bearer token-admin",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ matricula: "  000451-A  " }),
+  });
+  assert.equal(setAnalystMatRes.status, 200);
+  const setAnalystBody = (await setAnalystMatRes.json()) as {
+    user: MockPerfilRow;
+    auditChanges?: { matriculaChanged?: boolean; matriculaAnterior?: string | null; matriculaNova?: string | null };
+  };
+  assert.equal(setAnalystBody.user.matricula, "000451-A");
+  assert.equal(setAnalystBody.auditChanges?.matriculaChanged, true);
+  assert.equal(setAnalystBody.auditChanges?.matriculaAnterior, null);
+  assert.equal(setAnalystBody.auditChanges?.matriculaNova, "000451-A");
+
+  // 5. Duplicidades existentes não são bloqueadas (sem UNIQUE antes de auditar), mas são sinalizadas em GET /api/users
+  const duplicateMatRes = await originalFetch(`${baseUrl}/api/users/${VIEWER_ID}`, {
+    method: "PATCH",
+    headers: {
+      Authorization: "Bearer token-admin",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ matricula: "000451-A" }),
+  });
+  assert.equal(duplicateMatRes.status, 200);
+
+  const listDupRes = await originalFetch(`${baseUrl}/api/users`, {
+    headers: { Authorization: "Bearer token-admin" },
+  });
+  assert.equal(listDupRes.status, 200);
+  const listDupBody = (await listDupRes.json()) as {
+    duplicateMatriculas?: Array<{ matricula: string; count: number; emails: string[] }>;
+  };
+  assert.equal(listDupBody.duplicateMatriculas?.length, 1);
+  assert.equal(listDupBody.duplicateMatriculas?.[0].matricula, "000451-A");
+  assert.equal(listDupBody.duplicateMatriculas?.[0].count, 2);
+
+  // 6. String vazia limpa matrícula para null
+  const clearMatRes = await originalFetch(`${baseUrl}/api/users/${VIEWER_ID}`, {
+    method: "PATCH",
+    headers: {
+      Authorization: "Bearer token-admin",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ matricula: "   " }),
+  });
+  assert.equal(clearMatRes.status, 200);
+  const clearMatBody = (await clearMatRes.json()) as { user: MockPerfilRow };
+  assert.equal(clearMatBody.user.matricula, null);
+
+  // 7. Quando a coluna matricula ainda não existe no Supabase (migração pendente), GET faz fallback gracioso e PATCH com matricula retorna 409 explícito
+  simulateMissingMatriculaColumn = true;
+  const fallbackListRes = await originalFetch(`${baseUrl}/api/users`, {
+    headers: { Authorization: "Bearer token-admin" },
+  });
+  assert.equal(fallbackListRes.status, 200);
+  const fallbackListBody = (await fallbackListRes.json()) as {
+    users: MockPerfilRow[];
+    matriculaColumnAvailable?: boolean;
+  };
+  assert.equal(fallbackListBody.matriculaColumnAvailable, false);
+  assert.equal(fallbackListBody.users.every((u) => u.matricula === null), true);
+
+  const patchMatBeforeMigration = await originalFetch(`${baseUrl}/api/users/${ANALYST_ID}`, {
+    method: "PATCH",
+    headers: {
+      Authorization: "Bearer token-admin",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ matricula: "009999" }),
+  });
+  assert.equal(patchMatBeforeMigration.status, 409);
+  const missingColBody = (await patchMatBeforeMigration.json()) as { code?: string };
+  assert.equal(missingColBody.code, "MATRICULA_COLUMN_MISSING");
+
+  const patchNameOnlyBeforeMigration = await originalFetch(`${baseUrl}/api/users/${ANALYST_ID}`, {
+    method: "PATCH",
+    headers: {
+      Authorization: "Bearer token-admin",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ nome: "Analista Sem Migração" }),
+  });
+  assert.equal(patchNameOnlyBeforeMigration.status, 200);
+});
+

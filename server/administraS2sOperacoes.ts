@@ -72,7 +72,7 @@ export interface OperacaoInput {
   origemRegistroId?: string | null;
   tentativaSeq?: number | null;
   solicitanteUserId: string;
-  solicitanteMatricula?: null;
+  solicitanteMatricula?: string | null;
 }
 
 export interface NormalizedAdministraOperacao {
@@ -87,7 +87,7 @@ export interface NormalizedAdministraOperacao {
   origemDocumentoTipo: string | null;
   origemDocumentoId: string | null;
   origemRegistroId: string;
-  solicitanteMatricula: null;
+  solicitanteMatricula: string | null;
   tentativaSeq: number;
   idempotencyKey: string;
   requestBody: Record<string, unknown>;
@@ -204,6 +204,24 @@ function normalizeOptionalString(value: unknown): string | null {
 }
 
 const CONTROL_CHAR_REGEX = /[\u0000-\u001F\u007F]/;
+
+function normalizeOptionalMatricula(value: unknown): string | null {
+  if (value === undefined || value === null) return null;
+  if (typeof value !== 'string') {
+    throw new OperacaoValidationError(
+      'INVALID_FIELD',
+      'solicitanteMatricula deve ser uma string.'
+    );
+  }
+  if (CONTROL_CHAR_REGEX.test(value)) {
+    throw new OperacaoValidationError(
+      'INVALID_FIELD',
+      'solicitanteMatricula contém caracteres de controle inválidos.'
+    );
+  }
+  const clean = value.trim();
+  return clean || null;
+}
 
 function validateOptionalReferenciaExterna(
   value: unknown,
@@ -584,7 +602,11 @@ export function buildValidatedAdministraOperacao(
     );
   }
 
-  // Matrícula não possui origem confirmada no Notifica: gravar solicitante_matricula = null e omitir matricula de autorOrigem.
+  // O contrato S2S-V2 vigente do Administra (/api/v2/operacoes) aceita somente { usuario } em autorOrigem.
+  // A matrícula verificada no servidor é preservada em solicitante_matricula na outbox local do Notifica.
+  const solicitanteMatricula = normalizeOptionalMatricula(
+    input.solicitanteMatricula
+  );
   const autorOrigem: AutorOrigemPayload = {
     usuario: solicitanteUserId,
   };
@@ -685,7 +707,7 @@ export function buildValidatedAdministraOperacao(
     origemDocumentoTipo,
     origemDocumentoId,
     origemRegistroId: referenciaExterna,
-    solicitanteMatricula: null,
+    solicitanteMatricula,
     tentativaSeq,
     idempotencyKey,
     requestBody,

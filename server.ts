@@ -54,6 +54,7 @@ interface AuthenticatedUser {
   email: string;
   nome: string;
   perfil: UserRole;
+  matricula?: string | null;
   authBaseUrl?: string;
   authApiKey?: string;
 }
@@ -496,7 +497,7 @@ async function remoteRestRequest<T = any>(
     body?: unknown;
     prefer?: string;
   } = {}
-): Promise<{ ok: boolean; status: number; data: T | null }> {
+  ): Promise<{ ok: boolean; status: number; data: T | null; errorText?: string }> {
   const baseUrl = buildRestBaseUrl(config.endpoint);
   const query = options.query ? `?${options.query}` : "";
   const url = `${baseUrl}/${tableOrPath}${query}`;
@@ -518,7 +519,8 @@ async function remoteRestRequest<T = any>(
       signal: AbortSignal.timeout(8000),
     });
     if (!response.ok) {
-      return { ok: false, status: response.status, data: null };
+      const errorText = await response.text().catch(() => "");
+      return { ok: false, status: response.status, data: null, errorText };
     }
     const text = await response.text();
     const parsed = text ? (JSON.parse(text) as T) : null;
@@ -1328,15 +1330,10 @@ async function requireAuth(req: express.Request, res: express.Response, next: ex
   }
 
   const cleanEmailPattern = email.replace(/[%*]/g, "");
-  const perfilRes = await remoteRestRequest<Array<{
-    id?: string;
-    email?: string;
-    nome?: string;
-    perfil?: string;
-    status?: string;
-  }>>(notificaCfg, "perfis_usuarios", {
-    query: `select=id,email,nome,perfil,status&email=ilike.${encodeURIComponent(cleanEmailPattern)}&limit=10`,
-  });
+  const perfilRes = await fetchPerfisUsuariosWithOptionalMatricula(
+    notificaCfg,
+    `email=ilike.${encodeURIComponent(cleanEmailPattern)}&limit=10`
+  );
 
   if (!perfilRes.ok || !Array.isArray(perfilRes.data)) {
     return res.status(403).json({ error: "Não foi possível verificar o perfil de acesso do usuário." });
@@ -1365,6 +1362,7 @@ async function requireAuth(req: express.Request, res: express.Response, next: ex
     email,
     nome: String(matched.nome || email).trim(),
     perfil,
+    matricula: sanitizeUserMatriculaRowValue(matched.matricula),
     authBaseUrl: validatedAuthBaseUrl,
     authApiKey: validatedAuthApiKey,
   };
@@ -3260,6 +3258,106 @@ function sanitizeUserName(raw: unknown): string {
     .slice(0, 140);
 }
 
+function sanitizeUserMatriculaRowValue(raw: unknown): string | null {
+  if (typeof raw !== "string") return null;
+  const cleaned = raw
+    .replace(/[\u0000-\u001F\u007F]/g, "")
+    .replace(/<[^>]*>?/gm, "")
+    .trim();
+  return cleaned || null;
+}
+
+function parseUserMatriculaInput(
+  raw: unknown
+): { valid: boolean; value: string | null; error?: string } {
+  if (raw === undefined || raw === null) {
+    return { valid: true, value: null };
+  }
+  if (typeof raw !== "string") {
+    return {
+      valid: false,
+      value: null,
+      error: "Informe a matrícula como texto para preservar eventuais zeros à esquerda.",
+    };
+  }
+  const cleaned = raw
+    .replace(/[\u0000-\u001F\u007F]/g, "")
+    .replace(/<[^>]*>?/gm, "")
+    .trim();
+  return { valid: true, value: cleaned || null };
+}
+
+function isMissingMatriculaColumnFailure(res: {
+  ok: boolean;
+  status: number;
+  errorText?: string;
+}): boolean {
+  if (res.ok || res.status !== 400) return false;
+  if (!res.errorText) return true;
+  return /matricula|column|schema\s+cache/i.test(res.errorText);
+}
+
+async function fetchPerfisUsuariosWithOptionalMatricula(
+  restCfg: RemoteServiceConfig,
+  queryTail: string
+): Promise<{
+  ok: boolean;
+  status: number;
+  data: Array<Record<string, any>> | null;
+  errorText?: string;
+  matriculaColumnAvailable: boolean;
+}> {
+  const withMatriculaRes = await remoteRestRequest<Array<Record<string, any>>>(
+    restCfg,
+    "perfis_usuarios",
+    {
+      query: `select=id,email,nome,perfil,status,matricula&${queryTail}`,
+    }
+  );
+  if (withMatriculaRes.ok || !isMissingMatriculaColumnFailure(withMatriculaRes)) {
+    return {
+      ...withMatriculaRes,
+      matriculaColumnAvailable: true,
+    };
+  }
+
+  const fallbackRes = await remoteRestRequest<Array<Record<string, any>>>(
+    restCfg,
+    "perfis_usuarios",
+    {
+      query: `select=id,email,nome,perfil,status&${queryTail}`,
+    }
+  );
+  return {
+    ...fallbackRes,
+    matriculaColumnAvailable: false,
+  };
+}
+
+function findDuplicateMatriculas(
+  users: Array<{ id: string; email: string; matricula: string | null }>
+): Array<{ matricula: string; userIds: string[]; emails: string[]; count: number }> {
+  const groups = new Map<string, { userIds: string[]; emails: string[] }>();
+  for (const user of users) {
+    if (!user.matricula) continue;
+    const key = user.matricula.trim();
+    if (!key) continue;
+    const entry = groups.get(key) || { userIds: [], emails: [] };
+    entry.userIds.push(user.id);
+    entry.emails.push(user.email);
+    groups.set(key, entry);
+  }
+  return Array.from(groups.entries())
+    .filter(([, group]) => group.userIds.length > 1)
+    .map(([matricula, group]) => ({
+      matricula,
+      userIds: group.userIds,
+      emails: group.emails,
+      count: group.userIds.length,
+    }))
+    .sort((a, b) => a.matricula.localeCompare(b.matricula));
+}
+
 async function supabaseAuthAdminRequest<T = any>(
   authBaseUrl: string,
   serviceRoleKey: string,
@@ -3397,6 +3495,7 @@ function sanitizePerfilUsuarioRow(row: Record<string, any>) {
     nome: String(row.nome || "").trim(),
     perfil: normalizeUserRole(row.perfil) || ("Visualizador" as UserRole),
     status: normalizeUserStatus(row.status) || "inativo",
+    matricula: sanitizeUserMatriculaRowValue(row.matricula),
   };
 }
 
@@ -3542,9 +3641,10 @@ app.get("/api/users", requireRole(["Administrador"]), async (_req, res) => {
     return res.status(503).json({ error: "Persistência de usuários não configurada no servidor." });
   }
 
-  const usersRes = await remoteRestRequest<Array<Record<string, any>>>(restCfg, "perfis_usuarios", {
-    query: "select=id,email,nome,perfil,status&order=nome.asc&limit=1000",
-  });
+  const usersRes = await fetchPerfisUsuariosWithOptionalMatricula(
+    restCfg,
+    "order=nome.asc&limit=1000"
+  );
 
   if (!usersRes.ok || !Array.isArray(usersRes.data)) {
     return res.status(502).json({ error: "Falha ao consultar usuários no Supabase." });
@@ -3553,8 +3653,13 @@ app.get("/api/users", requireRole(["Administrador"]), async (_req, res) => {
   const users = usersRes.data
     .filter((row) => row && typeof row === "object" && row.id)
     .map((row) => sanitizePerfilUsuarioRow(row));
+  const duplicateMatriculas = findDuplicateMatriculas(users);
 
-  return res.json({ users });
+  return res.json({
+    users,
+    matriculaColumnAvailable: usersRes.matriculaColumnAvailable,
+    duplicateMatriculas,
+  });
 });
 
 app.post("/api/users", requireRole(["Administrador"]), async (req, res) => {
@@ -3593,12 +3698,9 @@ app.patch("/api/users/:id", requireRole(["Administrador"]), async (req, res) => 
     return res.status(400).json({ error: "Corpo da requisição inválido." });
   }
 
-  const existingRes = await remoteRestRequest<Array<Record<string, any>>>(
+  const existingRes = await fetchPerfisUsuariosWithOptionalMatricula(
     serviceCfg.restConfig,
-    "perfis_usuarios",
-    {
-      query: `select=id,email,nome,perfil,status&id=eq.${encodeURIComponent(id)}&limit=1`,
-    }
+    `id=eq.${encodeURIComponent(id)}&limit=1`
   );
   if (!existingRes.ok || !Array.isArray(existingRes.data)) {
     return res.status(502).json({ error: "Falha ao consultar usuário para atualização." });
@@ -3617,6 +3719,15 @@ app.patch("/api/users/:id", requireRole(["Administrador"]), async (req, res) => 
   const nextStatus =
     body.status !== undefined ? normalizeUserStatus(body.status) : existingClean.status;
 
+  let nextMatricula = existingClean.matricula;
+  if (body.matricula !== undefined) {
+    const parsedMatricula = parseUserMatriculaInput(body.matricula);
+    if (!parsedMatricula.valid) {
+      return res.status(400).json({ error: parsedMatricula.error || "Matrícula inválida." });
+    }
+    nextMatricula = parsedMatricula.value;
+  }
+
   if (nextNome.length < 2) {
     return res.status(400).json({ error: "Informe o nome completo do usuário (mínimo 2 caracteres)." });
   }
@@ -3628,6 +3739,13 @@ app.patch("/api/users/:id", requireRole(["Administrador"]), async (req, res) => 
   }
   if (!nextStatus) {
     return res.status(400).json({ error: "Status inválido. Utilize ativo ou inativo." });
+  }
+  if (!existingRes.matriculaColumnAvailable && body.matricula !== undefined && nextMatricula !== null) {
+    return res.status(409).json({
+      code: "MATRICULA_COLUMN_MISSING",
+      error:
+        "A coluna 'matricula' ainda não existe em perfis_usuarios. Aplique a migração SQL pendente antes de salvar matrículas.",
+    });
   }
 
   const isSelf = isSameAdminTarget(existingClean, authUser);
@@ -3660,21 +3778,50 @@ app.patch("/api/users/:id", requireRole(["Administrador"]), async (req, res) => 
     }
   }
 
-  const patchProfileRes = await remoteRestRequest<Array<Record<string, any>>>(
+  const patchBody: Record<string, unknown> = {
+    nome: nextNome,
+    email: nextEmail,
+    perfil: nextPerfil,
+    status: nextStatus,
+  };
+  if (existingRes.matriculaColumnAvailable || body.matricula !== undefined) {
+    patchBody.matricula = nextMatricula;
+  }
+
+  let patchProfileRes = await remoteRestRequest<Array<Record<string, any>>>(
     serviceCfg.restConfig,
     "perfis_usuarios",
     {
       method: "PATCH",
       query: `id=eq.${encodeURIComponent(id)}`,
       prefer: "return=representation",
-      body: {
-        nome: nextNome,
-        email: nextEmail,
-        perfil: nextPerfil,
-        status: nextStatus,
-      },
+      body: patchBody,
     }
   );
+  if (!patchProfileRes.ok && isMissingMatriculaColumnFailure(patchProfileRes)) {
+    if (body.matricula !== undefined && nextMatricula !== null) {
+      return res.status(409).json({
+        code: "MATRICULA_COLUMN_MISSING",
+        error:
+          "A coluna 'matricula' ainda não existe em perfis_usuarios. Aplique a migração SQL pendente antes de salvar matrículas.",
+      });
+    }
+    patchProfileRes = await remoteRestRequest<Array<Record<string, any>>>(
+      serviceCfg.restConfig,
+      "perfis_usuarios",
+      {
+        method: "PATCH",
+        query: `id=eq.${encodeURIComponent(id)}`,
+        prefer: "return=representation",
+        body: {
+          nome: nextNome,
+          email: nextEmail,
+          perfil: nextPerfil,
+          status: nextStatus,
+        },
+      }
+    );
+  }
   if (!patchProfileRes.ok || !Array.isArray(patchProfileRes.data) || !patchProfileRes.data[0]) {
     return res.status(502).json({ error: "Falha ao atualizar usuário em perfis_usuarios." });
   }
@@ -3725,8 +3872,18 @@ app.patch("/api/users/:id", requireRole(["Administrador"]), async (req, res) => 
     }
   }
 
+  const updatedUser = sanitizePerfilUsuarioRow(patchProfileRes.data[0]);
   return res.json({
-    user: sanitizePerfilUsuarioRow(patchProfileRes.data[0]),
+    user: updatedUser,
+    auditChanges: {
+      nomeChanged: updatedUser.nome !== existingClean.nome,
+      emailChanged: updatedUser.email !== existingClean.email,
+      perfilChanged: updatedUser.perfil !== existingClean.perfil,
+      statusChanged: updatedUser.status !== existingClean.status,
+      matriculaChanged: updatedUser.matricula !== existingClean.matricula,
+      matriculaAnterior: existingClean.matricula,
+      matriculaNova: updatedUser.matricula,
+    },
   });
 });
 

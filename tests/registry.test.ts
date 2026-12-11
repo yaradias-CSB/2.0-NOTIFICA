@@ -37,10 +37,17 @@ const ADMIN_ID = "11111111-1111-4111-8111-111111111111";
 const ANALYST_ID = "22222222-2222-4222-8222-222222222222";
 const VIEWER_ID = "33333333-3333-4333-8333-333333333333";
 
-const PERFIS = [
-  { id: ADMIN_ID, email: "admin@sema.mt.gov.br", nome: "Admin Principal", perfil: "Administrador", status: "ativo" },
-  { id: ANALYST_ID, email: "analista@sema.mt.gov.br", nome: "Analista Silva", perfil: "Analista", status: "ativo" },
-  { id: VIEWER_ID, email: "visualizador@sema.mt.gov.br", nome: "Visualizador Costa", perfil: "Visualizador", status: "ativo" },
+const PERFIS: Array<{
+  id: string;
+  email: string;
+  nome: string;
+  perfil: string;
+  status: string;
+  matricula?: string | null;
+}> = [
+  { id: ADMIN_ID, email: "admin@sema.mt.gov.br", nome: "Admin Principal", perfil: "Administrador", status: "ativo", matricula: null },
+  { id: ANALYST_ID, email: "analista@sema.mt.gov.br", nome: "Analista Silva", perfil: "Analista", status: "ativo", matricula: null },
+  { id: VIEWER_ID, email: "visualizador@sema.mt.gov.br", nome: "Visualizador Costa", perfil: "Visualizador", status: "ativo", matricula: null },
 ];
 
 const originalFetch = globalThis.fetch;
@@ -66,6 +73,9 @@ function resetCounters() {
   administraOperacoesCalls = [];
   outboxRows = new Map();
   mockAdministraOperacoesMode = "201";
+  for (const perfil of PERFIS) {
+    perfil.matricula = null;
+  }
 }
 
 function installMockFetch(baseServerUrl: string) {
@@ -740,3 +750,35 @@ test("LocalAdministraRepository sincroniza empreendedor no Administra e falha ex
     }
   }
 });
+
+test("Operação S2S deriva matrícula do perfil verificado no servidor para outbox sem enviá-la em autorOrigem", async () => {
+  const analystPerfil = PERFIS.find((p) => p.id === ANALYST_ID);
+  assert.ok(analystPerfil);
+  analystPerfil.matricula = "004512";
+
+  const res = await originalFetch(`${baseUrl}/api/registry/empreendedores`, {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer token-analyst",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      id: "emp-notifica-mat-01",
+      nome: "Empreendimento Matrícula Servidor Ltda",
+      cpfCnpj: "11.222.333/0001-81",
+      uf: "MT",
+      municipio: "Cuiabá",
+      solicitanteMatricula: "999999-FORJADA",
+      autorOrigem: { usuario: "forged-user", matricula: "999999-FORJADA" },
+    }),
+  });
+
+  assert.equal(res.status, 201);
+  const json = (await res.json()) as Record<string, any>;
+  assert.equal(json.outbox.solicitante_user_id, ANALYST_ID);
+  assert.equal(json.outbox.solicitante_matricula, "004512");
+  assert.equal(administraOperacoesCalls.length, 1);
+  assert.deepEqual(administraOperacoesCalls[0].body.autorOrigem, { usuario: ANALYST_ID });
+  assert.equal("matricula" in administraOperacoesCalls[0].body.autorOrigem, false);
+});
+

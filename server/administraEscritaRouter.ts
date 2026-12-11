@@ -20,6 +20,7 @@ export interface AdministraEscritaAuthUser {
   email: string;
   nome: string;
   perfil: AdministraEscritaUserRole;
+  matricula?: string | null;
 }
 
 export interface AdministraEscritaDeps {
@@ -231,11 +232,11 @@ export function createRegistryEmpreendedorHandler(deps: AdministraEscritaDeps) {
           input: {
             ...extracted,
             solicitanteUserId: authUser.id,
-            solicitanteMatricula: null,
+            solicitanteMatricula: authUser.matricula ?? null,
           },
           solicitanteNome: authorDisplayName,
           solicitanteRole: authUser.perfil,
-          solicitanteMatricula: null,
+          solicitanteMatricula: authUser.matricula ?? null,
         },
         {
           store,
@@ -548,11 +549,11 @@ export function createAdministraEscritaRouter(deps: AdministraEscritaDeps) {
             origemRegistroId: body.origemRegistroId as string | null | undefined,
             tentativaSeq: body.tentativaSeq as number | null | undefined,
             solicitanteUserId: authUser.id,
-            solicitanteMatricula: null,
+            solicitanteMatricula: authUser.matricula ?? null,
           },
           solicitanteNome: authorDisplayName,
           solicitanteRole: authUser.perfil,
-          solicitanteMatricula: null,
+          solicitanteMatricula: authUser.matricula ?? null,
         },
         {
           store,

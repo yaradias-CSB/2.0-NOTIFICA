@@ -16,6 +16,7 @@ export interface EcosystemCadastrosAuthUser {
   email: string;
   nome: string;
   perfil: EcosystemCadastrosUserRole;
+  matricula?: string | null;
 }
 
 export type CadastroEntityKind =
@@ -1789,7 +1790,9 @@ export function createEcosystemCadastrosRouter(deps: EcosystemCadastrosDeps) {
       solicitanteVerificado: {
         userId: authUser.id,
         nome: deps.getAuthorDisplayName(authUser),
+        email: authUser.email,
         perfil: authUser.perfil,
+        matricula: authUser.matricula ?? null,
       },
       registroAfetado: {
         id: target.id,
@@ -1898,7 +1901,9 @@ export function createEcosystemCadastrosRouter(deps: EcosystemCadastrosDeps) {
       solicitanteVerificado: {
         userId: authUser.id,
         nome: deps.getAuthorDisplayName(authUser),
+        email: authUser.email,
         perfil: authUser.perfil,
+        matricula: authUser.matricula ?? null,
       },
       registroAfetado: {
         id: target.id,
