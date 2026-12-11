@@ -1,5 +1,5 @@
-import { normalizeLookupText } from './barragemSearch';
-import type { SolicitacaoVistoriaRecord } from '../types/solicitacoesVistoria';
+import { normalizeLookupText } from './barragemSearch.js';
+import type { SolicitacaoVistoriaRecord } from '../types/solicitacoesVistoria.js';
 
 export interface DocumentPermissionActor {
   userId?: string | null;

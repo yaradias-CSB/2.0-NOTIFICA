@@ -1,26 +1,26 @@
 import express from "express";
 import dotenv from "dotenv";
 import crypto from "crypto";
-import { createSolicitacoesVistoriaRouter } from "./server/solicitacoesVistoria";
+import { createSolicitacoesVistoriaRouter } from "./server/solicitacoesVistoria.js";
 import {
   type AdministraBarragemV2Dto,
   checkAdministraHealth,
   fetchAdministraBarragens,
   isAdministraConfigured,
-} from "./server/administraClient";
+} from "./server/administraClient.js";
 import {
   createAdministraEscritaRouter,
   createRegistryEmpreendedorHandler,
-} from "./server/administraEscritaRouter";
+} from "./server/administraEscritaRouter.js";
 import {
   normalizeLookupText,
   paginateItems,
   searchBarragens,
-} from "./src/lib/barragemSearch";
+} from "./src/lib/barragemSearch.js";
 import {
   isConcludedStatus,
   isDocumentAuthor,
-} from "./src/lib/documentPermissions";
+} from "./src/lib/documentPermissions.js";
 
 dotenv.config();
 

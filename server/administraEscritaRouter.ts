@@ -6,11 +6,11 @@ import {
   reprocessAdministraOutbox,
   type AdministraOutboxEstado,
   type AdministraOutboxStore,
-} from './administraOutbox';
+} from './administraOutbox.js';
 import {
   dispatchAdministraS2sOperacao,
   OperacaoValidationError,
-} from './administraS2sOperacoes';
+} from './administraS2sOperacoes.js';
 
 export type AdministraEscritaUserRole = 'Administrador' | 'Analista' | 'Visualizador';
 

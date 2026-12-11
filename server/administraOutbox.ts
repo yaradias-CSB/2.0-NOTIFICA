@@ -11,7 +11,7 @@ import {
   type AutorOrigemPayload,
   type NormalizedAdministraOperacao,
   type OperacaoInput,
-} from './administraS2sOperacoes';
+} from './administraS2sOperacoes.js';
 
 export const ADMINISTRA_OUTBOX_TABLE = 'administra_operacoes_outbox';
 export const DEFAULT_OUTBOX_MAX_TENTATIVAS = 5;
