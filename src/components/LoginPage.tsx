@@ -39,23 +39,23 @@ export const LoginPage: React.FC = () => {
             <h1 className="text-2xl font-black tracking-tight text-white">
               <span className="text-emerald-400">Notifica</span> CSB
             </h1>
-            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mt-1">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-300 mt-1.5">
               SEMA/MT • Coordenadoria de Segurança de Barragens
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-5">
-            <div className="flex items-center gap-2 text-xs font-bold text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
-              <ShieldCheck size={16} className="text-emerald-600 shrink-0" />
+            <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-4 py-3">
+              <ShieldCheck size={18} className="text-emerald-600 shrink-0" />
               <span>Acesso restrito a servidores autorizados</span>
             </div>
 
             {error && (
               <div
                 role="alert"
-                className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold flex items-start gap-2.5"
+                className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold flex items-start gap-2.5"
               >
-                <AlertCircle size={16} className="shrink-0 mt-0.5" />
+                <AlertCircle size={18} className="shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
             )}
@@ -63,14 +63,14 @@ export const LoginPage: React.FC = () => {
             <div className="space-y-1.5">
               <label
                 htmlFor="login-email"
-                className="block text-[10px] font-black uppercase tracking-widest text-slate-500 ml-1"
+                className="block text-xs font-bold uppercase tracking-wider text-slate-700 ml-0.5"
               >
                 E-mail Institucional
               </label>
               <div className="relative">
                 <Mail
-                  size={16}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                  size={17}
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"
                 />
                 <input
                   id="login-email"
@@ -83,7 +83,7 @@ export const LoginPage: React.FC = () => {
                     setEmail(e.target.value);
                   }}
                   placeholder="usuario@sema.mt.gov.br"
-                  className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 outline-none transition-all"
+                  className="w-full min-h-[44px] pl-10 pr-4 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15 outline-none transition-all"
                 />
               </div>
             </div>
@@ -91,14 +91,14 @@ export const LoginPage: React.FC = () => {
             <div className="space-y-1.5">
               <label
                 htmlFor="login-password"
-                className="block text-[10px] font-black uppercase tracking-widest text-slate-500 ml-1"
+                className="block text-xs font-bold uppercase tracking-wider text-slate-700 ml-0.5"
               >
                 Senha
               </label>
               <div className="relative">
                 <Lock
-                  size={16}
-                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"
+                  size={17}
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"
                 />
                 <input
                   id="login-password"
@@ -111,15 +111,15 @@ export const LoginPage: React.FC = () => {
                     setPassword(e.target.value);
                   }}
                   placeholder="••••••••"
-                  className="w-full pl-10 pr-11 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-900 focus:bg-white focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 outline-none transition-all"
+                  className="w-full min-h-[44px] pl-10 pr-11 py-3 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/15 outline-none transition-all"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-700"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 text-slate-500 hover:text-slate-800 rounded-lg"
                   aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'}
                 >
-                  {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                  {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
             </div>
@@ -127,11 +127,11 @@ export const LoginPage: React.FC = () => {
             <button
               type="submit"
               disabled={submitting || !isConfigured || !email.trim() || !password}
-              className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-xs font-black uppercase tracking-widest flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition-all cursor-pointer"
+              className="w-full min-h-[44px] py-3 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20 transition-all cursor-pointer"
             >
               {submitting ? (
                 <>
-                  <Loader2 size={16} className="animate-spin" />
+                  <Loader2 size={18} className="animate-spin" />
                   <span>Autenticando...</span>
                 </>
               ) : (

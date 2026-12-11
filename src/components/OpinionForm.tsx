@@ -1031,15 +1031,15 @@ const CHECKLISTS: { [key: string]: string[] } = {
         {/* Header */}
         <div className="px-3 sm:px-6 py-3 sm:py-4 flex flex-col md:flex-row md:justify-between md:items-center gap-3">
           <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-            <button onClick={onBack} className="p-2 hover:bg-slate-100 rounded-full transition-colors shrink-0">
-              <ArrowLeft size={20} className="text-slate-600" />
+            <button onClick={onBack} className="min-w-[40px] min-h-[40px] flex items-center justify-center p-2 hover:bg-slate-100 rounded-full transition-colors shrink-0">
+              <ArrowLeft size={20} className="text-slate-700" />
             </button>
             <div className="min-w-0">
               <h1 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight truncate">
                 Parecer Técnico <span className="text-emerald-600">Fiscalização-CSB</span>
               </h1>
               <div className="flex items-center gap-2">
-                <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest truncate">
+                <p className="text-xs font-bold text-slate-600 uppercase tracking-wider truncate">
                   {formData.id ? `Editando: ${formData.numParecerTecnico || formData.processo || 'Parecer'}` : 'Novo Documento'}
                 </p>
               </div>
@@ -1051,7 +1051,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                 <button 
                   onClick={() => handleSave('Rascunho')} 
                   disabled={loading}
-                  className="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl font-bold text-xs hover:bg-slate-50 transition-all flex items-center gap-1.5"
+                  className="flex-1 sm:flex-none justify-center min-h-[38px] px-3 sm:px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-xl font-bold text-xs hover:bg-slate-50 transition-all flex items-center gap-1.5"
                 >
                   {loading ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
                   Salvar Rascunho
@@ -1059,7 +1059,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                 <button 
                   onClick={() => handleSave('Concluído')} 
                   disabled={loading}
-                  className="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-emerald-600 text-white rounded-xl font-bold text-xs hover:bg-emerald-700 transition-all flex items-center gap-1.5 shadow-lg shadow-emerald-600/20"
+                  className="flex-1 sm:flex-none justify-center min-h-[38px] px-3 sm:px-4 py-2 bg-emerald-600 text-white rounded-xl font-bold text-xs hover:bg-emerald-700 transition-all flex items-center gap-1.5 shadow-lg shadow-emerald-600/20"
                 >
                   {loading ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle size={14} />}
                   Concluir Parecer
@@ -1068,7 +1068,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
             )}
             <button 
               onClick={handleDownloadPDF}
-              className="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-rose-600 text-white rounded-xl font-bold text-xs hover:bg-rose-700 transition-all flex items-center gap-1.5 shadow-lg shadow-rose-600/20"
+              className="flex-1 sm:flex-none justify-center min-h-[38px] px-3 sm:px-4 py-2 bg-rose-600 text-white rounded-xl font-bold text-xs hover:bg-rose-700 transition-all flex items-center gap-1.5 shadow-lg shadow-rose-600/20"
               title="Exportar Parecer Técnico em PDF"
             >
               <Download size={14} />
@@ -1076,7 +1076,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
             </button>
             <button 
               onClick={handleDownloadDocx}
-              className="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-blue-600 text-white rounded-xl font-bold text-xs hover:bg-blue-700 transition-all flex items-center gap-1.5 shadow-lg shadow-blue-600/20"
+              className="flex-1 sm:flex-none justify-center min-h-[38px] px-3 sm:px-4 py-2 bg-blue-600 text-white rounded-xl font-bold text-xs hover:bg-blue-700 transition-all flex items-center gap-1.5 shadow-lg shadow-blue-600/20"
             >
               <Download size={14} />
               Exportar Word
@@ -1085,7 +1085,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
               <button
                 type="button"
                 onClick={() => setIsRetificarOpen(true)}
-                className="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-amber-600 text-white rounded-xl font-bold text-xs hover:bg-amber-700 transition-all flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+                className="flex-1 sm:flex-none justify-center min-h-[38px] px-3 sm:px-4 py-2 bg-amber-600 text-white rounded-xl font-bold text-xs hover:bg-amber-700 transition-all flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <RefreshCw size={14} />
                 Retificar documento
@@ -1095,7 +1095,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
               <button
                 type="button"
                 onClick={() => setIsSolicitarVistoriaOpen(true)}
-                className="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-slate-900 text-white rounded-xl font-bold text-xs hover:bg-slate-800 transition-all flex items-center gap-1.5 shadow-lg shadow-slate-900/15 whitespace-nowrap shrink-0 cursor-pointer"
+                className="flex-1 sm:flex-none justify-center min-h-[38px] px-3 sm:px-4 py-2 bg-slate-900 text-white rounded-xl font-bold text-xs hover:bg-slate-800 transition-all flex items-center gap-1.5 shadow-lg shadow-slate-900/15 whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <ClipboardList size={14} />
                 Solicitar vistoria
@@ -1105,9 +1105,9 @@ const CHECKLISTS: { [key: string]: string[] } = {
         </div>
 
         {(readOnly || formData.retificadoDeId) && (
-          <div className="px-3 sm:px-6 pb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="px-3 sm:px-6 pb-3 flex flex-wrap items-center justify-between gap-2 text-sm leading-relaxed">
             {isConcludedStatus(formData.status) && (
-              <div className="w-full p-2.5 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 flex flex-wrap items-center justify-between gap-2">
+              <div className="w-full p-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 flex flex-wrap items-center justify-between gap-2">
                 <span>
                   Documento concluído em modo somente leitura. Alterações exigem retificação auditável preservando o registro original.
                 </span>
@@ -1115,7 +1115,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                   <button
                     type="button"
                     onClick={() => setIsRetificarOpen(true)}
-                    className="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] cursor-pointer"
+                    className="min-h-[36px] px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs cursor-pointer"
                   >
                     Abrir retificação auditável
                   </button>
@@ -1123,12 +1123,12 @@ const CHECKLISTS: { [key: string]: string[] } = {
               </div>
             )}
             {!isConcludedStatus(formData.status) && readOnly && (
-              <div className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-700">
+              <div className="w-full p-3 rounded-xl border border-slate-200 bg-slate-100 text-slate-700">
                 Visualização somente leitura: documento pertence a outro autor ou seu perfil não possui permissão de edição.
               </div>
             )}
             {formData.retificadoDeId && (
-              <div className="w-full p-2.5 rounded-xl border border-sky-200 bg-sky-50 text-sky-900">
+              <div className="w-full p-3 rounded-xl border border-sky-200 bg-sky-50 text-sky-900">
                 Retificação v{formData.versaoRetificacao || 2} originada de <strong>{formData.retificadoDeId}</strong>
                 {formData.retificacaoJustificativa ? ` — Justificativa: ${formData.retificacaoJustificativa}` : ''}
               </div>
@@ -1145,19 +1145,19 @@ const CHECKLISTS: { [key: string]: string[] } = {
                 <button
                   key={step.id}
                   onClick={() => setActiveStep(step.id)}
-                  className={`relative z-10 flex flex-col items-center gap-2 group min-w-[72px] md:min-w-0`}
+                  className={`relative z-10 flex flex-col items-center gap-2 group min-w-[78px] md:min-w-0`}
                 >
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center border-2 transition-all shrink-0 ${
+                  <div className={`w-9 h-9 rounded-full flex items-center justify-center border-2 transition-all shrink-0 ${
                     activeStep === step.id 
                       ? 'bg-emerald-500 border-emerald-500 text-white shadow-lg shadow-emerald-500/30' 
                       : activeStep > step.id 
-                        ? 'bg-emerald-100 border-emerald-500 text-emerald-600'
-                        : 'bg-white border-slate-200 text-slate-400'
+                        ? 'bg-emerald-100 border-emerald-500 text-emerald-700'
+                        : 'bg-white border-slate-300 text-slate-600'
                   }`}>
-                    {activeStep > step.id ? <CheckCircle size={16} /> : React.cloneElement(step.icon as React.ReactElement, { size: 14 })}
+                    {activeStep > step.id ? <CheckCircle size={16} /> : React.cloneElement(step.icon as React.ReactElement, { size: 15 })}
                   </div>
-                  <span className={`text-[9px] font-black uppercase tracking-widest text-center leading-tight ${
-                    activeStep === step.id ? 'text-emerald-600' : 'text-slate-400'
+                  <span className={`text-xs font-bold uppercase tracking-wider text-center leading-tight ${
+                    activeStep === step.id ? 'text-emerald-700 font-black' : 'text-slate-600'
                   }`}>
                     {step.title}
                   </span>
@@ -1170,7 +1170,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
 
       {/* Form Content */}
       <div className="max-w-4xl mx-auto px-3 sm:px-6 mt-4 sm:mt-8">
-        <div className="bg-white rounded-2xl sm:rounded-[2rem] shadow-xl border border-slate-100 p-4 sm:p-8 md:p-12">
+        <div className="bg-white rounded-2xl sm:rounded-[2rem] shadow-xl border border-slate-200 p-4 sm:p-8 md:p-12">
           
           {activeStep === 1 && (
             <div className="space-y-8 sm:space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -1311,9 +1311,9 @@ const CHECKLISTS: { [key: string]: string[] } = {
               {/* Metadados Pesquisáveis do Parecer */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-5 p-6 bg-slate-100/60 rounded-[2rem] border border-slate-200 shadow-inner">
                 <div className="space-y-2 md:col-span-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Tipo de Parecer *</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Tipo de Parecer *</label>
                   <select
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm"
+                    className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                     value={formData.tipo_documento || 'Parecer Técnico'}
                     onChange={(e) => handleInputChange('tipo_documento', e.target.value)}
                     disabled={readOnly}
@@ -1329,10 +1329,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Nº do Parecer Técnico</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Nº do Parecer Técnico</label>
                   <input
                     type="text"
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm"
+                    className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                     value={formData.numParecerTecnico || ''}
                     onChange={(e) => handleInputChange('numParecerTecnico', e.target.value)}
                     disabled={readOnly}
@@ -1341,10 +1341,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Processo SEMA/MT *</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Processo SEMA/MT *</label>
                   <input
                     type="text"
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm"
+                    className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                     value={formData.processo}
                     onChange={(e) => handleInputChange('processo', e.target.value)}
                     disabled={readOnly}
@@ -1353,10 +1353,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Data de Recebimento</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Data de Recebimento</label>
                   <input
                     type="date"
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm"
+                    className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                     value={formData.dataRecebimentoProcesso || ''}
                     onChange={(e) => handleInputChange('dataRecebimentoProcesso', e.target.value)}
                     disabled={readOnly}
@@ -1364,10 +1364,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Data do Parecer</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Data do Parecer</label>
                   <input
                     type="date"
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm"
+                    className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                     value={formData.dataParecer || ''}
                     onChange={(e) => handleInputChange('dataParecer', e.target.value)}
                     disabled={readOnly}
@@ -1381,11 +1381,11 @@ const CHECKLISTS: { [key: string]: string[] } = {
                   className="flex items-center justify-between cursor-pointer group"
                   onClick={() => toggleSection('empreendedor')}
                 >
-                  <div className="flex items-center gap-2 text-emerald-600">
+                  <div className="flex items-center gap-2 text-emerald-700">
                     <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-black text-xs">1</div>
-                    <h3 className="text-sm font-black uppercase tracking-widest">Informações do Empreendedor (Administra)</h3>
+                    <h3 className="text-sm font-black uppercase tracking-wider">Informações do Empreendedor (Administra)</h3>
                   </div>
-                  <div className="p-2 rounded-full hover:bg-emerald-50 text-emerald-600 transition-colors">
+                  <div className="p-2 rounded-full hover:bg-emerald-50 text-emerald-700 transition-colors">
                     {expandedSections.empreendedor ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                   </div>
                 </div>
@@ -1401,10 +1401,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                     >
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-slate-100/50 rounded-[2rem] border border-slate-200 shadow-inner">
                         <div className="space-y-2 md:col-span-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Identificação do Empreendedor *</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Identificação do Empreendedor *</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition-all font-bold text-slate-700 shadow-sm"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition-all text-sm font-bold text-slate-800 shadow-sm"
                             value={formData.identificacaoEmpreendedor}
                             onChange={(e) => handleInputChange('identificacaoEmpreendedor', e.target.value)}
                             disabled={readOnly}
@@ -1412,10 +1412,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
                         
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">CPF / CNPJ *</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">CPF / CNPJ *</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition-all font-bold text-slate-700 shadow-sm"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition-all text-sm font-bold text-slate-800 shadow-sm"
                             value={formData.cpfCnpj}
                             onChange={(e) => handleInputChange('cpfCnpj', e.target.value)}
                             disabled={readOnly}
@@ -1423,10 +1423,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Nº CAR/MT</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Nº CAR/MT</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition-all font-bold text-slate-700 shadow-sm"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition-all text-sm font-bold text-slate-800 shadow-sm"
                             value={formData.numCarMt}
                             onChange={(e) => handleInputChange('numCarMt', e.target.value)}
                             disabled={readOnly}
@@ -1440,11 +1440,11 @@ const CHECKLISTS: { [key: string]: string[] } = {
                             className="flex items-center justify-between cursor-pointer group"
                             onClick={() => toggleSection('endereco')}
                           >
-                            <label className="text-[10px] font-black uppercase tracking-widest text-slate-500 flex items-center gap-2 cursor-pointer">
-                              <MapPin size={12} /> Endereço para correspondência
+                            <label className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2 cursor-pointer">
+                              <MapPin size={14} className="text-slate-600" /> Endereço para correspondência
                             </label>
-                            <div className="p-1 rounded-full hover:bg-slate-100 text-slate-400 transition-colors">
-                              {expandedSections.endereco ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                            <div className="p-1.5 rounded-full hover:bg-slate-200/70 text-slate-600 transition-colors">
+                              {expandedSections.endereco ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                             </div>
                           </div>
 
@@ -1459,60 +1459,60 @@ const CHECKLISTS: { [key: string]: string[] } = {
                               >
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
                                   <div className="md:col-span-2 space-y-2">
-                                    <label className="text-[9px] font-bold uppercase text-slate-500">Logradouro</label>
+                                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Logradouro</label>
                                     <input 
                                       type="text" 
-                                      className="w-full px-4 py-2 bg-white border-2 border-slate-300 rounded-lg text-sm focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all shadow-sm"
+                                      className="w-full min-h-[40px] px-4 py-2 bg-white border-2 border-slate-300 rounded-lg text-sm focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-800 transition-all shadow-sm"
                                       value={formData.logradouro}
                                       onChange={(e) => handleInputChange('logradouro', e.target.value)}
                                       disabled={readOnly}
                                     />
                                   </div>
                                   <div className="space-y-2">
-                                    <label className="text-[9px] font-bold uppercase text-slate-500">N°</label>
+                                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700">N°</label>
                                     <input 
                                       type="text" 
-                                      className="w-full px-4 py-2 bg-white border-2 border-slate-300 rounded-lg text-sm focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all shadow-sm"
+                                      className="w-full min-h-[40px] px-4 py-2 bg-white border-2 border-slate-300 rounded-lg text-sm focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-800 transition-all shadow-sm"
                                       value={formData.numero}
                                       onChange={(e) => handleInputChange('numero', e.target.value)}
                                       disabled={readOnly}
                                     />
                                   </div>
                                   <div className="space-y-2">
-                                    <label className="text-[9px] font-bold uppercase text-slate-500">Complemento</label>
+                                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Complemento</label>
                                     <input 
                                       type="text" 
-                                      className="w-full px-4 py-2 bg-white border-2 border-slate-300 rounded-lg text-sm focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all shadow-sm"
+                                      className="w-full min-h-[40px] px-4 py-2 bg-white border-2 border-slate-300 rounded-lg text-sm focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-800 transition-all shadow-sm"
                                       value={formData.complemento}
                                       onChange={(e) => handleInputChange('complemento', e.target.value)}
                                       disabled={readOnly}
                                     />
                                   </div>
                                   <div className="space-y-2">
-                                    <label className="text-[9px] font-bold uppercase text-slate-500">Bairro</label>
+                                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Bairro</label>
                                     <input 
                                       type="text" 
-                                      className="w-full px-4 py-2 bg-white border-2 border-slate-300 rounded-lg text-sm focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all shadow-sm"
+                                      className="w-full min-h-[40px] px-4 py-2 bg-white border-2 border-slate-300 rounded-lg text-sm focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-800 transition-all shadow-sm"
                                       value={formData.bairro}
                                       onChange={(e) => handleInputChange('bairro', e.target.value)}
                                       disabled={readOnly}
                                     />
                                   </div>
                                   <div className="space-y-2">
-                                    <label className="text-[9px] font-bold uppercase text-slate-500">Cidade/UF</label>
+                                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Cidade/UF</label>
                                     <input 
                                       type="text" 
-                                      className="w-full px-4 py-2 bg-white border-2 border-slate-300 rounded-lg text-sm focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all shadow-sm"
+                                      className="w-full min-h-[40px] px-4 py-2 bg-white border-2 border-slate-300 rounded-lg text-sm focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-800 transition-all shadow-sm"
                                       value={formData.cidadeUf}
                                       onChange={(e) => handleInputChange('cidadeUf', e.target.value)}
                                       disabled={readOnly}
                                     />
                                   </div>
                                   <div className="space-y-2">
-                                    <label className="text-[9px] font-bold uppercase text-slate-500">CEP</label>
+                                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700">CEP</label>
                                     <input 
                                       type="text" 
-                                      className="w-full px-4 py-2 bg-white border-2 border-slate-300 rounded-lg text-sm focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all shadow-sm"
+                                      className="w-full min-h-[40px] px-4 py-2 bg-white border-2 border-slate-300 rounded-lg text-sm focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-800 transition-all shadow-sm"
                                       value={formData.cep}
                                       onChange={(e) => handleInputChange('cep', e.target.value)}
                                       disabled={readOnly}
@@ -1540,7 +1540,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                   type="button"
                                   disabled={registeringEntity !== null}
                                   onClick={() => void handleRegisterEmpreendedor()}
-                                  className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50 cursor-pointer shrink-0"
+                                  className="min-h-[38px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50 cursor-pointer shrink-0"
                                 >
                                   {registeringEntity === 'empreendedor' ? (
                                     <Loader2 size={14} className="animate-spin" />
@@ -1565,11 +1565,11 @@ const CHECKLISTS: { [key: string]: string[] } = {
                   className="flex items-center justify-between cursor-pointer group"
                   onClick={() => toggleSection('empreendimento')}
                 >
-                  <div className="flex items-center gap-2 text-emerald-600">
+                  <div className="flex items-center gap-2 text-emerald-700">
                     <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-black text-xs">2</div>
-                    <h3 className="text-sm font-black uppercase tracking-widest">Informações do Empreendimento</h3>
+                    <h3 className="text-sm font-black uppercase tracking-wider">Informações do Empreendimento</h3>
                   </div>
-                  <div className="p-2 rounded-full hover:bg-emerald-50 text-emerald-600 transition-colors">
+                  <div className="p-2 rounded-full hover:bg-emerald-50 text-emerald-700 transition-colors">
                     {expandedSections.empreendimento ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                   </div>
                 </div>
@@ -1585,10 +1585,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                     >
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-slate-100/50 rounded-[2rem] border border-slate-200 shadow-inner">
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Nome da Barragem / Fazenda (Administra)</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Nome da Barragem / Fazenda (Administra)</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.nomeBarragem || formData.localizacaoEmpreendimento}
                             onChange={(e) => {
                               handleInputChange('nomeBarragem', e.target.value);
@@ -1600,10 +1600,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Código SNISB (Administra)</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Código SNISB (Administra)</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.snisb}
                             onChange={(e) => handleInputChange('snisb', e.target.value)}
                             disabled={readOnly}
@@ -1611,14 +1611,14 @@ const CHECKLISTS: { [key: string]: string[] } = {
                           />
                         </div>
 
-                        <div className="md:col-span-2 p-6 bg-white rounded-2xl border border-slate-200 space-y-6">
+                        <div className="md:col-span-2 p-6 bg-white rounded-2xl border border-slate-300 space-y-6">
                           <div 
                             className="flex items-center justify-between cursor-pointer group"
                             onClick={() => toggleSection('coordenadas')}
                           >
-                            <h3 className="text-xs font-black uppercase tracking-widest text-slate-500">Coordenadas (GMS)</h3>
-                            <div className="p-1 rounded-full hover:bg-slate-100 text-slate-400 transition-colors">
-                              {expandedSections.coordenadas ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                            <h3 className="text-xs font-black uppercase tracking-wider text-slate-700">Coordenadas (GMS)</h3>
+                            <div className="p-1.5 rounded-full hover:bg-slate-100 text-slate-600 transition-colors">
+                              {expandedSections.coordenadas ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
                             </div>
                           </div>
 
@@ -1631,22 +1631,22 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                 transition={{ duration: 0.2 }}
                                 className="overflow-hidden"
                               >
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-2">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
                                   <div className="space-y-2">
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Latitude</label>
+                                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Latitude</label>
                                     <input 
                                       placeholder="Ex: 15121234" 
-                                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20" 
+                                      className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                                       value={getGMSDisplayValue('lat')} 
                                       onChange={(e) => handleGMSInputChange('lat', e.target.value)} 
                                       disabled={readOnly}
                                     />
                                   </div>
                                   <div className="space-y-2">
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Longitude</label>
+                                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Longitude</label>
                                     <input 
                                       placeholder="Ex: 56121234" 
-                                      className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20" 
+                                      className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                                       value={getGMSDisplayValue('long')} 
                                       onChange={(e) => handleGMSInputChange('long', e.target.value)} 
                                       disabled={readOnly}
@@ -1709,9 +1709,9 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Município</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Município</label>
                           <select 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.municipio}
                             onChange={(e) => handleInputChange('municipio', e.target.value)}
                             disabled={readOnly}
@@ -1721,9 +1721,9 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Situação do empreendimento</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Situação do empreendimento</label>
                           <select 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.situacaoEmpreendimento}
                             onChange={(e) => handleInputChange('situacaoEmpreendimento', e.target.value)}
                             disabled={readOnly}
@@ -1734,7 +1734,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                           {formData.situacaoEmpreendimento === 'Outro' && (
                             <input 
                               type="text" 
-                              className="w-full px-4 py-3 mt-2 bg-white border border-emerald-200 rounded-xl animate-in slide-in-from-top-2 duration-200"
+                              className="w-full min-h-[42px] px-4 py-2.5 mt-2 bg-white border-2 border-emerald-300 rounded-xl text-sm font-bold text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none animate-in slide-in-from-top-2 duration-200"
                               placeholder="Especifique a situação..."
                               value={formData.situacaoEmpreendimentoOutro}
                               onChange={(e) => handleInputChange('situacaoEmpreendimentoOutro', e.target.value)}
@@ -1744,9 +1744,9 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Tipo de Barragem</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Tipo de Barragem</label>
                           <select 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.tipoBarragem}
                             onChange={(e) => handleInputChange('tipoBarragem', e.target.value)}
                             disabled={readOnly}
@@ -1757,7 +1757,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                           {formData.tipoBarragem === 'OUTRO' && (
                             <input 
                               type="text" 
-                              className="w-full px-4 py-3 mt-2 bg-white border border-emerald-200 rounded-xl animate-in slide-in-from-top-2 duration-200"
+                              className="w-full min-h-[42px] px-4 py-2.5 mt-2 bg-white border-2 border-emerald-300 rounded-xl text-sm font-bold text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none animate-in slide-in-from-top-2 duration-200"
                               placeholder="Especifique o tipo..."
                               value={formData.tipoBarragemOutro}
                               onChange={(e) => handleInputChange('tipoBarragemOutro', e.target.value)}
@@ -1767,10 +1767,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Nome do curso d’agua barrado</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Nome do curso d’agua barrado</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.nomeCursoAguaBarrado}
                             onChange={(e) => handleInputChange('nomeCursoAguaBarrado', e.target.value)}
                             disabled={readOnly}
@@ -1778,9 +1778,9 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Uso Preponderante</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Uso Preponderante</label>
                           <select 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.usoPreponderante}
                             onChange={(e) => handleInputChange('usoPreponderante', e.target.value)}
                             disabled={readOnly}
@@ -1791,7 +1791,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                           {formData.usoPreponderante === 'Outro' && (
                             <input 
                               type="text" 
-                              className="w-full px-4 py-3 mt-2 bg-white border border-emerald-200 rounded-xl animate-in slide-in-from-top-2 duration-200"
+                              className="w-full min-h-[42px] px-4 py-2.5 mt-2 bg-white border-2 border-emerald-300 rounded-xl text-sm font-bold text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none animate-in slide-in-from-top-2 duration-200"
                               placeholder="Especifique o uso..."
                               value={formData.usoPreponderanteOutro}
                               onChange={(e) => handleInputChange('usoPreponderanteOutro', e.target.value)}
@@ -1801,10 +1801,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">N° CAR/MT</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">N° CAR/MT</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.numCarMt}
                             onChange={(e) => handleInputChange('numCarMt', e.target.value)}
                             disabled={readOnly}
@@ -1812,10 +1812,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Altura da Barragem (m)</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Altura da Barragem (m)</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.alturaBarragem}
                             onChange={(e) => handleInputChange('alturaBarragem', e.target.value)}
                             disabled={readOnly}
@@ -1823,10 +1823,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Volume da Barragem (hm³)</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Volume da Barragem (hm³)</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.volumeBarragem}
                             onChange={(e) => handleInputChange('volumeBarragem', e.target.value)}
                             disabled={readOnly}
@@ -1834,10 +1834,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Largura do Coroamento (m)</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Largura do Coroamento (m)</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.larguraCoroamento}
                             onChange={(e) => handleInputChange('larguraCoroamento', e.target.value)}
                             disabled={readOnly}
@@ -1845,10 +1845,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Comprimento do Coroamento (m)</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Comprimento do Coroamento (m)</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.comprimentoCoroamento}
                             onChange={(e) => handleInputChange('comprimentoCoroamento', e.target.value)}
                             disabled={readOnly}
@@ -1871,7 +1871,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                   type="button"
                                   disabled={registeringEntity !== null}
                                   onClick={() => void handleRegisterBarragem()}
-                                  className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50 cursor-pointer shrink-0"
+                                  className="min-h-[38px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50 cursor-pointer shrink-0"
                                 >
                                   {registeringEntity === 'barragem' ? (
                                     <Loader2 size={14} className="animate-spin" />
@@ -1896,11 +1896,11 @@ const CHECKLISTS: { [key: string]: string[] } = {
                   className="flex items-center justify-between cursor-pointer group"
                   onClick={() => toggleSection('responsabilidade')}
                 >
-                  <div className="flex items-center gap-2 text-emerald-600">
+                  <div className="flex items-center gap-2 text-emerald-700">
                     <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-black text-xs">3</div>
-                    <h3 className="text-sm font-black uppercase tracking-widest">Informações sobre a Responsabilidade Técnica</h3>
+                    <h3 className="text-sm font-black uppercase tracking-wider">Informações sobre a Responsabilidade Técnica</h3>
                   </div>
-                  <div className="p-2 rounded-full hover:bg-emerald-50 text-emerald-600 transition-colors">
+                  <div className="p-2 rounded-full hover:bg-emerald-50 text-emerald-700 transition-colors">
                     {expandedSections.responsabilidade ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                   </div>
                 </div>
@@ -1913,27 +1913,27 @@ const CHECKLISTS: { [key: string]: string[] } = {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3 }}
                     >
-                      <div className="grid grid-cols-1 gap-6 p-6 bg-slate-50/50 rounded-[2rem] border border-slate-100">
+                      <div className="grid grid-cols-1 gap-6 p-6 bg-slate-100/50 rounded-[2rem] border border-slate-200 shadow-inner">
                         {/* Responsável Técnico Selection */}
                         <div className="space-y-4">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                            <ClipboardList size={14} /> Responsável Técnico
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
+                            <ClipboardList size={14} className="text-slate-600" /> Responsável Técnico
                           </label>
                           
                           <div className="relative" ref={rtDropdownRef}>
                             <div 
                               onClick={() => !readOnly && setShowRTDropdown(!showRTDropdown)}
-                              className={`w-full px-4 py-3 bg-white border border-slate-200 rounded-xl cursor-pointer flex justify-between items-center min-h-[48px] transition-all ${readOnly ? 'opacity-50 cursor-not-allowed' : 'hover:border-emerald-300 focus:ring-2 focus:ring-emerald-500/20'}`}
+                              className={`w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl cursor-pointer flex justify-between items-center min-h-[48px] transition-all shadow-sm ${readOnly ? 'opacity-60 cursor-not-allowed' : 'hover:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10'}`}
                             >
                               <div className="flex flex-wrap gap-2">
                                 {(formData.responsaveisTecnicos || []).length > 0 ? (
                                   (formData.responsaveisTecnicos || []).map(name => (
-                                    <span key={name} className="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-2 animate-in zoom-in-95 duration-200">
+                                    <span key={name} className="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-2 animate-in zoom-in-95 duration-200">
                                       {name}
                                       {!readOnly && (
                                         <X 
                                           size={14} 
-                                          className="hover:text-emerald-900 cursor-pointer" 
+                                          className="hover:text-emerald-950 cursor-pointer" 
                                           onClick={(e) => {
                                             e.stopPropagation();
                                             handleRTToggle(name);
@@ -1943,20 +1943,20 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                     </span>
                                   ))
                                 ) : (
-                                  <span className="text-slate-400 text-sm italic">Clique para selecionar os responsáveis técnicos...</span>
+                                  <span className="text-slate-500 text-sm italic">Clique para selecionar os responsáveis técnicos...</span>
                                 )}
                               </div>
-                              <ChevronDown size={20} className={`text-slate-400 transition-transform duration-300 ${showRTDropdown ? 'rotate-180' : ''}`} />
+                              <ChevronDown size={20} className={`text-slate-600 transition-transform duration-300 ${showRTDropdown ? 'rotate-180' : ''}`} />
                             </div>
 
                             {showRTDropdown && (
-                              <div className="absolute z-50 w-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl max-h-80 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200 origin-top">
-                                <div className="p-3 border-b border-slate-100 bg-slate-50/50 flex items-center gap-2">
-                                  <Search size={16} className="text-slate-400" />
+                              <div className="absolute z-50 w-full mt-2 bg-white border border-slate-300 rounded-2xl shadow-2xl max-h-80 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200 origin-top">
+                                <div className="p-3 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
+                                  <Search size={16} className="text-slate-500" />
                                   <input 
-                                    type="text"
-                                    placeholder="Pesquisar responsável..."
-                                    className="flex-1 bg-transparent border-none focus:ring-0 text-sm text-slate-700 placeholder:text-slate-400"
+                                    type="text" 
+                                    placeholder="Pesquisar responsável..." 
+                                    className="flex-1 bg-transparent border-none focus:ring-0 text-sm text-slate-800 placeholder:text-slate-400 outline-none"
                                     value={rtSearch}
                                     onChange={(e) => setRtSearch(e.target.value)}
                                     onClick={(e) => e.stopPropagation()}
@@ -1970,10 +1970,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                       <div 
                                         key={name}
                                         onClick={() => handleRTToggle(name)}
-                                        className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all mb-1 ${isSelected ? 'bg-emerald-50 text-emerald-700' : 'hover:bg-slate-50 text-slate-600'}`}
+                                        className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all mb-1 ${isSelected ? 'bg-emerald-50 text-emerald-800' : 'hover:bg-slate-50 text-slate-700'}`}
                                       >
                                         <span className={`text-sm ${isSelected ? 'font-bold' : 'font-medium'}`}>{name}</span>
-                                        <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all ${isSelected ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-200 bg-white'}`}>
+                                        <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all ${isSelected ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 bg-white'}`}>
                                           {isSelected && <Check size={14} strokeWidth={3} />}
                                         </div>
                                       </div>
@@ -1981,12 +1981,12 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                   })}
                                   {filteredRTs.length === 0 && (
                                     <div className="p-8 text-center space-y-2">
-                                      <p className="text-sm text-slate-400 italic">Nenhum responsável encontrado.</p>
+                                      <p className="text-sm text-slate-500 italic">Nenhum responsável encontrado.</p>
                                     </div>
                                   )}
                                 </div>
-                                <div className="p-3 border-t border-slate-100 bg-slate-50/50">
-                                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-300 transition-all cursor-pointer group shadow-sm">
+                                <div className="p-3 border-t border-slate-100 bg-slate-50">
+                                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-300 hover:border-emerald-400 transition-all cursor-pointer group shadow-sm">
                                     <input
                                       type="checkbox"
                                       className="w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/20"
@@ -1999,7 +1999,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                       }}
                                       disabled={readOnly}
                                     />
-                                    <span className="text-sm font-bold text-emerald-600">Inserir Manualmente (Outro)</span>
+                                    <span className="text-sm font-bold text-emerald-700">Inserir Manualmente (Outro)</span>
                                   </label>
                                 </div>
                               </div>
@@ -2007,13 +2007,13 @@ const CHECKLISTS: { [key: string]: string[] } = {
                           </div>
 
                           {formData.temRTOutro && (
-                            <div className="mt-4 p-6 bg-emerald-50/50 rounded-2xl border border-emerald-100 space-y-4 animate-in slide-in-from-top-4 duration-300">
-                              <div className="flex items-center justify-between">
-                                <h4 className="text-[10px] font-black uppercase tracking-widest text-emerald-700">Outros Responsáveis Técnicos</h4>
+                            <div className="mt-4 p-6 bg-emerald-50/50 rounded-2xl border border-emerald-200 space-y-4 animate-in slide-in-from-top-4 duration-300">
+                              <div className="flex items-center justify-between gap-2">
+                                <h4 className="text-xs font-black uppercase tracking-wider text-emerald-800">Outros Responsáveis Técnicos</h4>
                                 <button
                                   type="button"
                                   onClick={addRTOutro}
-                                  className="flex items-center gap-2 px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 transition-all shadow-sm"
+                                  className="min-h-[36px] flex items-center gap-2 px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 transition-all shadow-sm"
                                   disabled={readOnly}
                                 >
                                   <Plus size={14} /> Adicionar Outro
@@ -2024,7 +2024,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                   <div key={index} className="flex gap-2 animate-in fade-in slide-in-from-left-2 duration-200">
                                     <input
                                       type="text"
-                                      className="flex-1 px-4 py-2 bg-white border border-emerald-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 text-sm"
+                                      className="flex-1 min-h-[40px] px-4 py-2 bg-white border-2 border-emerald-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 outline-none"
                                       placeholder="Nome do Responsável Técnico"
                                       value={name}
                                       onChange={(e) => handleRTOutroChange(index, e.target.value)}
@@ -2033,8 +2033,9 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                     <button
                                       type="button"
                                       onClick={() => removeRTOutro(index)}
-                                      className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-all"
+                                      className="min-w-[40px] min-h-[40px] flex items-center justify-center p-2 text-red-600 hover:bg-red-50 rounded-lg transition-all"
                                       disabled={readOnly}
+                                      aria-label="Remover Responsável Técnico"
                                     >
                                       <X size={18} />
                                     </button>
@@ -2047,10 +2048,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                           <div className="space-y-2">
-                            <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">CPF do RT (Administra)</label>
+                            <label className="text-xs font-bold uppercase tracking-wider text-slate-700">CPF do RT (Administra)</label>
                             <input 
                               type="text" 
-                              className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                              className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                               value={formData.cpfRT || ''}
                               onChange={(e) => handleInputChange('cpfRT', e.target.value)}
                               disabled={readOnly}
@@ -2059,10 +2060,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                           </div>
 
                           <div className="space-y-2">
-                            <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Formação Profissional (Administra)</label>
+                            <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Formação Profissional (Administra)</label>
                             <input 
                               type="text" 
-                              className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                              className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                               value={formData.formacaoProfissionalRT || ''}
                               onChange={(e) => handleInputChange('formacaoProfissionalRT', e.target.value)}
                               disabled={readOnly}
@@ -2071,10 +2072,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                           </div>
 
                           <div className="space-y-2">
-                            <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Registro Profissional / CREA (Administra)</label>
+                            <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Registro Profissional / CREA (Administra)</label>
                             <input 
                               type="text" 
-                              className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                              className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                               value={formData.registroProfissionalRT || ''}
                               onChange={(e) => handleInputChange('registroProfissionalRT', e.target.value)}
                               disabled={readOnly}
@@ -2083,10 +2084,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                           </div>
 
                           <div className="space-y-2">
-                            <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">n° ART</label>
+                            <label className="text-xs font-bold uppercase tracking-wider text-slate-700">n° ART</label>
                             <input 
                               type="text" 
-                              className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                              className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                               value={formData.artCreaMt}
                               onChange={(e) => handleInputChange('artCreaMt', e.target.value)}
                               disabled={readOnly}
@@ -2095,10 +2096,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                           </div>
 
                           <div className="space-y-2">
-                            <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">ART Atividade</label>
+                            <label className="text-xs font-bold uppercase tracking-wider text-slate-700">ART Atividade</label>
                             <input 
                               type="text" 
-                              className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                              className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                               value={formData.artAtividade}
                               onChange={(e) => handleInputChange('artAtividade', e.target.value)}
                               disabled={readOnly}
@@ -2106,10 +2107,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                           </div>
 
                           <div className="space-y-2">
-                            <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Data da Inspeção</label>
+                            <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Data da Inspeção</label>
                             <input 
                               type="date" 
-                              className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                              className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                               value={formData.dataInspecao}
                               onChange={(e) => handleInputChange('dataInspecao', e.target.value)}
                               disabled={readOnly}
@@ -2133,7 +2134,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                   type="button"
                                   disabled={registeringEntity !== null}
                                   onClick={() => void handleRegisterRTs()}
-                                  className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50 cursor-pointer shrink-0"
+                                  className="min-h-[38px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50 cursor-pointer shrink-0"
                                 >
                                   {registeringEntity === 'rt' ? (
                                     <Loader2 size={14} className="animate-spin" />
@@ -2158,11 +2159,11 @@ const CHECKLISTS: { [key: string]: string[] } = {
                   className="flex items-center justify-between cursor-pointer group"
                   onClick={() => toggleSection('classificacao')}
                 >
-                  <div className="flex items-center gap-2 text-emerald-600">
+                  <div className="flex items-center gap-2 text-emerald-700">
                     <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-black text-xs">4</div>
-                    <h3 className="text-sm font-black uppercase tracking-widest">Classificação e Protocolo</h3>
+                    <h3 className="text-sm font-black uppercase tracking-wider">Classificação e Protocolo</h3>
                   </div>
-                  <div className="p-2 rounded-full hover:bg-emerald-50 text-emerald-600 transition-colors">
+                  <div className="p-2 rounded-full hover:bg-emerald-50 text-emerald-700 transition-colors">
                     {expandedSections.classificacao ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                   </div>
                 </div>
@@ -2176,12 +2177,12 @@ const CHECKLISTS: { [key: string]: string[] } = {
                       transition={{ duration: 0.3 }}
                       className="overflow-hidden"
                     >
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-slate-50/50 rounded-[2rem] border border-slate-100">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-slate-100/50 rounded-[2rem] border border-slate-200 shadow-inner">
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Portaria de Classificação</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Portaria de Classificação</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.portariaClassificacao}
                             onChange={(e) => handleInputChange('portariaClassificacao', e.target.value)}
                             disabled={readOnly}
@@ -2189,10 +2190,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Parecer de Classificação</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Parecer de Classificação</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.parecerClassificacao}
                             onChange={(e) => handleInputChange('parecerClassificacao', e.target.value)}
                             disabled={readOnly}
@@ -2200,10 +2201,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">N° do Protocolo analisado</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">N° do Protocolo analisado</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.numProtocoloAnalisado}
                             onChange={(e) => handleInputChange('numProtocoloAnalisado', e.target.value)}
                             disabled={readOnly}
@@ -2211,10 +2212,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Data do protocolo</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Data do protocolo</label>
                           <input 
                             type="date" 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.dataProtocolo}
                             onChange={(e) => handleInputChange('dataProtocolo', e.target.value)}
                             disabled={readOnly}
@@ -2222,9 +2223,9 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Classificação do DPA</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Classificação do DPA</label>
                           <select 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.classificacaoDPA}
                             onChange={(e) => handleInputChange('classificacaoDPA', e.target.value)}
                             disabled={readOnly}
@@ -2235,9 +2236,9 @@ const CHECKLISTS: { [key: string]: string[] } = {
                         </div>
 
                         <div className="space-y-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Classificação da CRI</label>
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Classificação da CRI</label>
                           <select 
-                            className="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                             value={formData.classificacaoCRI}
                             onChange={(e) => handleInputChange('classificacaoCRI', e.target.value)}
                             disabled={readOnly}
@@ -2258,11 +2259,11 @@ const CHECKLISTS: { [key: string]: string[] } = {
                   className="flex items-center justify-between cursor-pointer group"
                   onClick={() => toggleSection('analistas')}
                 >
-                  <div className="flex items-center gap-2 text-emerald-600">
+                  <div className="flex items-center gap-2 text-emerald-700">
                     <Users size={18} />
-                    <h3 className="text-sm font-black uppercase tracking-widest">Analistas Responsáveis</h3>
+                    <h3 className="text-sm font-black uppercase tracking-wider">Analistas Responsáveis</h3>
                   </div>
-                  <div className="p-2 rounded-full hover:bg-emerald-50 text-emerald-600 transition-colors">
+                  <div className="p-2 rounded-full hover:bg-emerald-50 text-emerald-700 transition-colors">
                     {expandedSections.analistas ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
                   </div>
                 </div>
@@ -2275,28 +2276,28 @@ const CHECKLISTS: { [key: string]: string[] } = {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.3 }}
                     >
-                      <div className="grid grid-cols-1 gap-8 p-6 bg-slate-50/50 rounded-[2rem] border border-slate-100">
+                      <div className="grid grid-cols-1 gap-8 p-6 bg-slate-100/50 rounded-[2rem] border border-slate-200 shadow-inner">
                         <div className="md:col-span-2 space-y-4">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                            <ClipboardList size={14} /> Analistas Responsáveis
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
+                            <ClipboardList size={14} className="text-slate-600" /> Analistas Responsáveis
                           </label>
                           
                           <div className="relative" ref={analistaDropdownRef}>
                             <div 
                               onClick={() => !readOnly && setShowAnalistaDropdown(!showAnalistaDropdown)}
-                              className={`w-full px-4 py-3 bg-white border border-slate-200 rounded-xl cursor-pointer flex justify-between items-center min-h-[48px] transition-all ${readOnly ? 'opacity-50 cursor-not-allowed' : 'hover:border-emerald-300 focus:ring-2 focus:ring-emerald-500/20'}`}
+                              className={`w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl cursor-pointer flex justify-between items-center min-h-[48px] transition-all shadow-sm ${readOnly ? 'opacity-60 cursor-not-allowed' : 'hover:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10'}`}
                             >
                               <div className="flex flex-wrap gap-2">
                                 {(formData.analistas || []).length > 0 ? (
                                   (formData.analistas || []).map(fullName => {
                                     const name = fullName.split('/')[0];
                                     return (
-                                      <span key={fullName} className="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-2 animate-in zoom-in-95 duration-200">
+                                      <span key={fullName} className="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-2 animate-in zoom-in-95 duration-200">
                                         {name}
                                         {!readOnly && (
                                           <X 
                                             size={14} 
-                                            className="hover:text-emerald-900 cursor-pointer" 
+                                            className="hover:text-emerald-950 cursor-pointer" 
                                             onClick={(e) => {
                                               e.stopPropagation();
                                               handleAnalistaToggle(name);
@@ -2307,20 +2308,20 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                     );
                                   })
                                 ) : (
-                                  <span className="text-slate-400 text-sm italic">Clique para selecionar os analistas...</span>
+                                  <span className="text-slate-500 text-sm italic">Clique para selecionar os analistas...</span>
                                 )}
                               </div>
-                              <ChevronDown size={20} className={`text-slate-400 transition-transform duration-300 ${showAnalistaDropdown ? 'rotate-180' : ''}`} />
+                              <ChevronDown size={20} className={`text-slate-600 transition-transform duration-300 ${showAnalistaDropdown ? 'rotate-180' : ''}`} />
                             </div>
 
                             {showAnalistaDropdown && (
-                              <div className="absolute z-50 w-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl max-h-80 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200 origin-top">
-                                <div className="p-3 border-b border-slate-100 bg-slate-50/50 flex items-center gap-2">
-                                  <Search size={16} className="text-slate-400" />
+                              <div className="absolute z-50 w-full mt-2 bg-white border border-slate-300 rounded-2xl shadow-2xl max-h-80 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200 origin-top">
+                                <div className="p-3 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
+                                  <Search size={16} className="text-slate-500" />
                                   <input 
                                     type="text" 
-                                    placeholder="Pesquisar analista..."
-                                    className="flex-1 bg-transparent border-none focus:ring-0 text-sm text-slate-700 placeholder:text-slate-400"
+                                    placeholder="Pesquisar analista..." 
+                                    className="flex-1 bg-transparent border-none focus:ring-0 text-sm text-slate-800 placeholder:text-slate-400 outline-none"
                                     value={analistaSearch}
                                     onChange={(e) => setAnalistaSearch(e.target.value)}
                                     onClick={(e) => e.stopPropagation()}
@@ -2337,10 +2338,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                       <div 
                                         key={name}
                                         onClick={() => handleAnalistaToggle(name)}
-                                        className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all mb-1 ${isSelected ? 'bg-emerald-50 text-emerald-700' : 'hover:bg-slate-50 text-slate-600'}`}
+                                        className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all mb-1 ${isSelected ? 'bg-emerald-50 text-emerald-800' : 'hover:bg-slate-50 text-slate-700'}`}
                                       >
                                         <span className={`text-sm ${isSelected ? 'font-bold' : 'font-medium'}`}>{name}</span>
-                                        <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all ${isSelected ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-200 bg-white'}`}>
+                                        <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all ${isSelected ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-300 bg-white'}`}>
                                           {isSelected && <Check size={14} strokeWidth={3} />}
                                         </div>
                                       </div>
@@ -2348,12 +2349,12 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                   })}
                                   {filteredAnalistas.length === 0 && (
                                     <div className="p-8 text-center space-y-2">
-                                      <p className="text-sm text-slate-400 italic">Nenhum analista encontrado.</p>
+                                      <p className="text-sm text-slate-500 italic">Nenhum analista encontrado.</p>
                                     </div>
                                   )}
                                 </div>
-                                <div className="p-3 border-t border-slate-100 bg-slate-50/50">
-                                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-200 hover:border-emerald-300 transition-all cursor-pointer group shadow-sm">
+                                <div className="p-3 border-t border-slate-100 bg-slate-50">
+                                  <label className="flex items-center gap-3 p-3 bg-white rounded-xl border border-slate-300 hover:border-emerald-400 transition-all cursor-pointer group shadow-sm">
                                     <input
                                       type="checkbox"
                                       className="w-5 h-5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500/20"
@@ -2366,7 +2367,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                       }}
                                       disabled={readOnly}
                                     />
-                                    <span className="text-sm font-bold text-emerald-600">Inserir Manualmente (Outro)</span>
+                                    <span className="text-sm font-bold text-emerald-700">Inserir Manualmente (Outro)</span>
                                   </label>
                                 </div>
                               </div>
@@ -2374,13 +2375,13 @@ const CHECKLISTS: { [key: string]: string[] } = {
                           </div>
 
                           {formData.temAnalistaOutro && (
-                            <div className="p-6 bg-emerald-50/50 rounded-2xl border border-emerald-100 space-y-4 animate-in slide-in-from-top-4 duration-300">
-                              <div className="flex items-center justify-between">
-                                <h4 className="text-[10px] font-black uppercase tracking-widest text-emerald-700">Outros Analistas Responsáveis</h4>
+                            <div className="p-6 bg-emerald-50/50 rounded-2xl border border-emerald-200 space-y-4 animate-in slide-in-from-top-4 duration-300">
+                              <div className="flex items-center justify-between gap-2">
+                                <h4 className="text-xs font-black uppercase tracking-wider text-emerald-800">Outros Analistas Responsáveis</h4>
                                 <button
                                   type="button"
                                   onClick={addAnalistaOutro}
-                                  className="flex items-center gap-2 px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 transition-all shadow-sm"
+                                  className="min-h-[36px] flex items-center gap-2 px-3 py-1.5 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 transition-all shadow-sm"
                                   disabled={readOnly}
                                 >
                                   <Plus size={14} /> Adicionar Outro
@@ -2391,7 +2392,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                   <div key={index} className="flex gap-2 animate-in fade-in slide-in-from-left-2 duration-200">
                                     <input
                                       type="text"
-                                      className="flex-1 px-4 py-2 bg-white border border-emerald-200 rounded-xl focus:ring-2 focus:ring-emerald-500/20 text-sm"
+                                      className="flex-1 min-h-[40px] px-4 py-2 bg-white border-2 border-emerald-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 outline-none"
                                       placeholder="Nome do Analista Responsável"
                                       value={name}
                                       onChange={(e) => handleAnalistaOutroChange(index, e.target.value)}
@@ -2400,15 +2401,16 @@ const CHECKLISTS: { [key: string]: string[] } = {
                                     <button
                                       type="button"
                                       onClick={() => removeAnalistaOutro(index)}
-                                      className="p-2 text-red-500 hover:bg-red-50 rounded-lg transition-all"
+                                      className="min-w-[40px] min-h-[40px] flex items-center justify-center p-2 text-red-600 hover:bg-red-50 rounded-lg transition-all"
                                       disabled={readOnly}
+                                      aria-label="Remover Analista Responsável"
                                     >
                                       <X size={18} />
                                     </button>
                                   </div>
                                 ))}
                                 {(!formData.analistasOutros || formData.analistasOutros.length === 0) && (
-                                  <p className="text-xs text-emerald-600 italic">Clique em "Adicionar Outro" para inserir nomes manualmente.</p>
+                                  <p className="text-xs text-emerald-700 italic">Clique em "Adicionar Outro" para inserir nomes manualmente.</p>
                                 )}
                               </div>
                             </div>
@@ -2433,11 +2435,11 @@ const CHECKLISTS: { [key: string]: string[] } = {
 
               <div className="space-y-6">
                 {['ISR – Inspeção de Segurança Regular', 'ISE – Inspeção de Segurança Especial', 'PSB – Plano de Segurança da Barragem', 'PAE – Plano de Ação de Emergência', 'RPSB – Relatório de Periodicidade de Segurança de Barragens', 'Obras de Adequações', 'Outros documentos'].map(peca => (
-                  <div key={peca} className="p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-4">
+                  <div key={peca} className="p-5 sm:p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-4">
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input 
                         type="checkbox" 
-                        className="w-5 h-5 text-emerald-600 rounded"
+                        className="w-5 h-5 text-emerald-600 rounded border-slate-300"
                         checked={formData.pecasTecnicas?.includes(peca)}
                         onChange={() => handlePecaToggle(peca)}
                       />
@@ -2445,32 +2447,32 @@ const CHECKLISTS: { [key: string]: string[] } = {
                     </label>
 
                     {formData.pecasTecnicas?.includes(peca) && (
-                      <div className="pl-8 space-y-6 animate-in slide-in-from-top-2 duration-300">
+                      <div className="pl-2 sm:pl-8 space-y-6 animate-in slide-in-from-top-2 duration-300">
                         {peca === 'Outros documentos' && (
                           <input 
                             placeholder="Nome do documento..."
-                            className="w-full px-4 py-2 border rounded-lg text-sm"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none"
                             value={formData.pecasTecnicasOutro}
                             onChange={(e) => handleInputChange('pecasTecnicasOutro', e.target.value)}
                           />
                         )}
                         
                         <div className="space-y-3">
-                          <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Checklist Mínimo</p>
-                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          <p className="text-xs font-bold uppercase text-slate-700 tracking-wider">Checklist Mínimo</p>
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             {(CHECKLISTS[peca] || ['Documentação completa', 'Assinatura do responsável', 'ART vinculada']).map(item => (
-                              <label key={item} className="flex items-center gap-2 p-2 bg-white rounded-lg border border-slate-100 text-[11px] text-slate-600">
-                                <input type="checkbox" className="rounded text-emerald-600" />
-                                {item}
+                              <label key={item} className="flex items-center gap-2.5 min-h-[40px] p-2.5 bg-white rounded-lg border border-slate-200 text-xs font-medium text-slate-700 cursor-pointer hover:border-emerald-300 transition-colors">
+                                <input type="checkbox" className="w-4 h-4 rounded border-slate-300 text-emerald-600 shrink-0" />
+                                <span>{item}</span>
                               </label>
                             ))}
                           </div>
                         </div>
 
                         <div className="space-y-2">
-                          <p className="text-[10px] font-black uppercase text-slate-400 tracking-widest">Análise do Fiscalizador</p>
+                          <p className="text-xs font-bold uppercase text-slate-700 tracking-wider">Análise do Fiscalizador</p>
                           <textarea 
-                            className="w-full p-4 bg-white border border-slate-200 rounded-xl text-sm min-h-[100px] focus:ring-2 focus:ring-emerald-500/20"
+                            className="w-full p-4 bg-white border-2 border-slate-300 rounded-xl text-sm text-slate-800 leading-relaxed min-h-[110px] focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none"
                             placeholder={`Descreva a análise técnica para ${peca}...`}
                           />
                         </div>
@@ -2491,25 +2493,25 @@ const CHECKLISTS: { [key: string]: string[] } = {
                 <h2 className="text-xl font-black text-slate-900 tracking-tight">3. Ofício de Pendências</h2>
               </div>
 
-              <div className="p-8 bg-slate-50 rounded-[2rem] border border-slate-200 text-center space-y-6">
+              <div className="p-6 sm:p-8 bg-slate-50 rounded-[2rem] border border-slate-200 text-center space-y-6">
                 <div className="w-16 h-16 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center mx-auto">
                   <AlertTriangle size={32} />
                 </div>
                 <div className="space-y-2">
                   <h3 className="text-lg font-black text-slate-900">Necessário emitir pendências?</h3>
-                  <p className="text-sm text-slate-500 max-w-md mx-auto">
+                  <p className="text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
                     Ao selecionar esta opção, o formulário será salvo como rascunho e você será redirecionado para a criação do Ofício de Pendências.
                   </p>
                 </div>
 
-                <label className="inline-flex items-center gap-3 px-6 py-3 bg-white border border-slate-200 rounded-2xl cursor-pointer hover:border-emerald-500 transition-all">
+                <label className="inline-flex items-center gap-3 min-h-[44px] px-6 py-3 bg-white border-2 border-slate-300 rounded-2xl cursor-pointer hover:border-emerald-500 transition-all text-sm">
                   <input 
                     type="checkbox" 
-                    className="w-5 h-5 text-emerald-600 rounded"
+                    className="w-5 h-5 text-emerald-600 rounded border-slate-300"
                     checked={formData.temOficioPendencia}
                     onChange={(e) => handleInputChange('temOficioPendencia', e.target.checked)}
                   />
-                  <span className="font-bold text-slate-700">Sim, lavrar Ofício de Pendências</span>
+                  <span className="font-bold text-slate-800">Sim, lavrar Ofício de Pendências</span>
                 </label>
 
                 {!readOnly && formData.temOficioPendencia && (
@@ -2518,7 +2520,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                       type="button"
                       onClick={() => handleSave('Ofício de Pendências')}
                       disabled={loading || readOnly}
-                      className="w-full py-4 bg-amber-600 text-white rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-amber-700 transition-all shadow-xl shadow-amber-600/20 disabled:opacity-50"
+                      className="w-full min-h-[46px] py-3.5 bg-amber-600 text-white rounded-2xl font-black uppercase tracking-wider text-xs hover:bg-amber-700 transition-all shadow-xl shadow-amber-600/20 disabled:opacity-50"
                     >
                       Gerar Ofício e Salvar Rascunho
                     </button>
@@ -2538,9 +2540,9 @@ const CHECKLISTS: { [key: string]: string[] } = {
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Parecer Técnico Detalhado</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Parecer Técnico Detalhado</label>
                 <textarea 
-                  className="w-full p-6 bg-slate-50 border border-slate-200 rounded-[2rem] min-h-[300px] focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                  className="w-full p-6 bg-white border-2 border-slate-300 rounded-[2rem] min-h-[300px] text-sm text-slate-800 leading-relaxed focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none transition-all shadow-sm"
                   value={formData.analiseTecnica}
                   onChange={(e) => handleInputChange('analiseTecnica', e.target.value)}
                   placeholder="Insira aqui a análise técnica completa..."
@@ -2559,9 +2561,9 @@ const CHECKLISTS: { [key: string]: string[] } = {
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Considerações Finais</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Considerações Finais</label>
                 <textarea 
-                  className="w-full p-6 bg-slate-50 border border-slate-200 rounded-[2rem] min-h-[200px] focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                  className="w-full p-6 bg-white border-2 border-slate-300 rounded-[2rem] min-h-[200px] text-sm text-slate-800 leading-relaxed focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none transition-all shadow-sm"
                   value={formData.conclusao}
                   onChange={(e) => handleInputChange('conclusao', e.target.value)}
                   placeholder="Insira a conclusão do parecer..."
@@ -2580,8 +2582,8 @@ const CHECKLISTS: { [key: string]: string[] } = {
               </div>
 
               <div className="space-y-6">
-                <div className="bg-white border border-slate-200 shadow-2xl rounded-[2rem] overflow-hidden max-w-4xl mx-auto">
-                  <div className="p-12 text-slate-800 font-serif leading-relaxed text-sm space-y-6">
+                <div className="bg-white border border-slate-300 shadow-2xl rounded-[2rem] overflow-hidden max-w-4xl mx-auto">
+                  <div className="p-5 sm:p-10 md:p-12 text-slate-800 font-serif leading-relaxed text-sm space-y-6">
                       {/* Header Simulation */}
                     <div className="text-center space-y-1 mb-8">
                       <p className="font-bold uppercase">Estado de Mato Grosso</p>
@@ -2634,10 +2636,10 @@ const CHECKLISTS: { [key: string]: string[] } = {
                           No estado de Mato Grosso, os critérios técnicos a serem aplicados e os procedimentos administrativos estão estabelecidos na Resolução CNRH nº 241/2024, Resolução ANA nº 132/2016, Instrução Normativa nº 08, de 18 de dezembro de 2023 e na Resolução nº 163/2023 do CEHIDRO.
                         </p>
                         
-                        <div className="space-y-2 py-2">
-                          <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Particularidade na Introdução</label>
+                        <div className="space-y-2 py-2 font-sans">
+                          <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Particularidade na Introdução</label>
                           <textarea 
-                            className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-serif"
+                            className="w-full p-4 bg-white border-2 border-slate-300 rounded-xl text-sm font-serif text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none"
                             value={formData.introducaoParticularidade}
                             onChange={(e) => handleInputChange('introducaoParticularidade', e.target.value)}
                             placeholder={`Ex: O empreendimento conta com a Portaria de Classificação n° ${formData.portariaClassificacao || '___'} que define que ...`}
@@ -2667,20 +2669,20 @@ const CHECKLISTS: { [key: string]: string[] } = {
                           </p>
                           
                           {formData.classificacaoDPA.toLowerCase().includes('não enquadrado') && (
-                            <div className="space-y-2 py-2">
-                              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Nota DPA (Não Enquadrado)</label>
+                            <div className="space-y-2 py-2 font-sans">
+                              <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Nota DPA (Não Enquadrado)</label>
                               <textarea 
-                                className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-serif"
+                                className="w-full p-4 bg-white border-2 border-slate-300 rounded-xl text-sm font-serif text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none"
                                 value={formData.dpaNaoPnsbTexto}
                                 onChange={(e) => handleInputChange('dpaNaoPnsbTexto', e.target.value)}
                               />
                             </div>
                           )}
 
-                          <div className="space-y-2 py-2">
-                            <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Conclusão do Relatório de {peca}</label>
+                          <div className="space-y-2 py-2 font-sans">
+                            <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Conclusão do Relatório de {peca}</label>
                             <textarea 
-                              className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-serif"
+                              className="w-full p-4 bg-white border-2 border-slate-300 rounded-xl text-sm font-serif text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none"
                               value={formData.apresentacaoRelatorioConclusao}
                               onChange={(e) => handleInputChange('apresentacaoRelatorioConclusao', e.target.value)}
                             />
@@ -2707,30 +2709,33 @@ const CHECKLISTS: { [key: string]: string[] } = {
 
                       {/* TÓPICOS EXTRAS */}
                       {formData.topicosExtras.map((topico, tIdx) => (
-                        <div key={topico.id} className="space-y-4 pt-4 relative group">
-                          <button 
-                            type="button"
-                            onClick={() => {
-                              const newTopicos = formData.topicosExtras.filter(t => t.id !== topico.id);
-                              handleInputChange('topicosExtras', newTopicos);
-                            }}
-                            className="absolute -right-12 top-4 p-2 text-red-500 opacity-0 group-hover:opacity-100 transition-all"
-                          >
-                            <X size={16} />
-                          </button>
+                        <div key={topico.id} className="space-y-3 pt-4 relative group">
                           <div className="space-y-2">
-                            <input 
-                              className="w-full bg-transparent font-bold uppercase border-b border-slate-200 focus:border-emerald-500 outline-none"
-                              value={topico.titulo}
-                              onChange={(e) => {
-                                const newTopicos = [...formData.topicosExtras];
-                                newTopicos[tIdx].titulo = e.target.value;
-                                handleInputChange('topicosExtras', newTopicos);
-                              }}
-                              placeholder="TÍTULO DO TÓPICO EXTRA"
-                            />
+                            <div className="flex items-center justify-between gap-2">
+                              <input 
+                                className="flex-1 bg-transparent font-bold uppercase border-b-2 border-slate-300 focus:border-emerald-600 py-1 outline-none"
+                                value={topico.titulo}
+                                onChange={(e) => {
+                                  const newTopicos = [...formData.topicosExtras];
+                                  newTopicos[tIdx].titulo = e.target.value;
+                                  handleInputChange('topicosExtras', newTopicos);
+                                }}
+                                placeholder="TÍTULO DO TÓPICO EXTRA"
+                              />
+                              <button 
+                                type="button"
+                                onClick={() => {
+                                  const newTopicos = formData.topicosExtras.filter(t => t.id !== topico.id);
+                                  handleInputChange('topicosExtras', newTopicos);
+                                }}
+                                className="min-w-[36px] min-h-[36px] flex items-center justify-center p-1.5 text-red-600 hover:bg-red-50 rounded-lg opacity-90 sm:opacity-75 group-hover:opacity-100 transition-all shrink-0"
+                                aria-label="Remover tópico extra"
+                              >
+                                <X size={16} />
+                              </button>
+                            </div>
                             <textarea 
-                              className="w-full p-4 bg-slate-50 border border-slate-200 rounded-xl text-sm font-serif"
+                              className="w-full p-4 bg-white border-2 border-slate-300 rounded-xl text-sm font-serif text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none"
                               value={topico.conteudo}
                               onChange={(e) => {
                                 const newTopicos = [...formData.topicosExtras];
@@ -2749,7 +2754,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                           const newTopicos = [...formData.topicosExtras, { id: crypto.randomUUID(), titulo: 'CONDICIONANTES', conteudo: '' }];
                           handleInputChange('topicosExtras', newTopicos);
                         }}
-                        className="w-full py-2 border-2 border-dashed border-slate-200 rounded-xl text-slate-400 text-xs font-bold uppercase tracking-widest hover:border-emerald-500 hover:text-emerald-500 transition-all mt-4"
+                        className="w-full min-h-[42px] py-2.5 border-2 border-dashed border-slate-300 rounded-xl text-slate-600 font-sans text-xs font-bold uppercase tracking-wider hover:border-emerald-600 hover:text-emerald-700 transition-all mt-4"
                       >
                         + Adicionar Tópico Extra (ex: Condicionantes)
                       </button>
@@ -2777,24 +2782,24 @@ const CHECKLISTS: { [key: string]: string[] } = {
                 
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">
+                    <label className="text-xs font-bold uppercase tracking-wider text-slate-700">
                       Edição Manual da Revisão Final (Opcional — deixe vazio para usar o texto dinâmico em código)
                     </label>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         onClick={() => handleInputChange('revisaoParecer', dynamicParecerText)}
                         disabled={readOnly}
-                        className="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-black uppercase tracking-wider hover:bg-emerald-100 flex items-center gap-1 transition-colors"
+                        className="min-h-[36px] px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold hover:bg-emerald-100 flex items-center gap-1.5 transition-colors"
                       >
-                        <RefreshCw size={11} /> Carregar Texto Dinâmico para Edição
+                        <RefreshCw size={12} /> Carregar Texto Dinâmico para Edição
                       </button>
                       {formData.revisaoParecer && (
                         <button
                           type="button"
                           onClick={() => handleInputChange('revisaoParecer', '')}
                           disabled={readOnly}
-                          className="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-600 text-[10px] font-black uppercase tracking-wider hover:bg-slate-200 transition-colors"
+                          className="min-h-[36px] px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-slate-700 text-xs font-bold hover:bg-slate-200 transition-colors"
                         >
                           Usar Padrão Automático
                         </button>
@@ -2802,7 +2807,7 @@ const CHECKLISTS: { [key: string]: string[] } = {
                     </div>
                   </div>
                   <textarea 
-                    className="w-full p-6 bg-white border border-slate-200 rounded-[2rem] min-h-[220px] font-serif text-sm text-slate-800"
+                    className="w-full p-6 bg-white border-2 border-slate-300 rounded-[2rem] min-h-[220px] font-serif text-sm text-slate-800 leading-relaxed focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 outline-none shadow-sm"
                     value={formData.revisaoParecer}
                     onChange={(e) => handleInputChange('revisaoParecer', e.target.value)}
                     disabled={readOnly}
@@ -2820,8 +2825,8 @@ const CHECKLISTS: { [key: string]: string[] } = {
                   <CheckCircle size={48} />
                 </div>
                 <div className="space-y-2">
-                  <h2 className="text-3xl font-black text-slate-900 tracking-tight">7. Conclusão Final</h2>
-                  <p className="text-slate-500 max-w-md mx-auto">
+                  <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">7. Conclusão Final</h2>
+                  <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-md mx-auto">
                     Documento pronto para emissão. Verifique todos os dados antes de concluir.
                   </p>
                 </div>
@@ -2831,13 +2836,13 @@ const CHECKLISTS: { [key: string]: string[] } = {
                     <>
                       <button 
                         onClick={() => handleSave('Concluído')} 
-                        className="py-4 bg-emerald-600 text-white rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-emerald-700 transition-all shadow-xl shadow-emerald-600/20"
+                        className="min-h-[46px] py-3.5 bg-emerald-600 text-white rounded-2xl font-black uppercase tracking-wider text-xs hover:bg-emerald-700 transition-all shadow-xl shadow-emerald-600/20"
                       >
                         Concluir e Finalizar
                       </button>
                       <button 
                         onClick={() => handleSave('Rascunho')}
-                        className="py-4 bg-white border border-slate-200 text-slate-700 rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-slate-50 transition-all"
+                        className="min-h-[46px] py-3.5 bg-white border border-slate-300 text-slate-700 rounded-2xl font-black uppercase tracking-wider text-xs hover:bg-slate-50 transition-all"
                       >
                         Salvar Rascunho
                       </button>
@@ -2845,13 +2850,13 @@ const CHECKLISTS: { [key: string]: string[] } = {
                   )}
                   <button 
                     onClick={handleDownloadPDF}
-                    className="py-4 bg-rose-600 text-white rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-rose-700 transition-all shadow-xl shadow-rose-600/20 flex items-center justify-center gap-2"
+                    className="min-h-[46px] py-3.5 bg-rose-600 text-white rounded-2xl font-black uppercase tracking-wider text-xs hover:bg-rose-700 transition-all shadow-xl shadow-rose-600/20 flex items-center justify-center gap-2"
                   >
                     <Download size={16} /> Exportar PDF
                   </button>
                   <button 
                     onClick={handleDownloadDocx}
-                    className="py-4 bg-blue-600 text-white rounded-2xl font-black uppercase tracking-widest text-xs hover:bg-blue-700 transition-all shadow-xl shadow-blue-600/20 flex items-center justify-center gap-2"
+                    className="min-h-[46px] py-3.5 bg-blue-600 text-white rounded-2xl font-black uppercase tracking-wider text-xs hover:bg-blue-700 transition-all shadow-xl shadow-blue-600/20 flex items-center justify-center gap-2"
                   >
                     <Download size={16} /> Exportar DOCX
                   </button>
@@ -2861,18 +2866,18 @@ const CHECKLISTS: { [key: string]: string[] } = {
           )}
 
           {/* Navigation Buttons */}
-          <div className="mt-12 pt-8 border-t border-slate-100 flex justify-between">
+          <div className="mt-12 pt-8 border-t border-slate-200 flex justify-between gap-4">
             <button
               onClick={() => setActiveStep(prev => Math.max(1, prev - 1))}
               disabled={activeStep === 1}
-              className="flex items-center gap-2 px-6 py-3 text-slate-400 font-bold hover:text-slate-600 disabled:opacity-0 transition-all"
+              className="flex items-center gap-2 min-h-[44px] px-5 sm:px-6 py-3 text-slate-700 font-bold hover:text-slate-900 hover:bg-slate-100 rounded-xl disabled:opacity-0 transition-all"
             >
               <ChevronLeft size={20} /> Anterior
             </button>
             {activeStep < 7 ? (
               <button
                 onClick={() => setActiveStep(prev => Math.min(7, prev + 1))}
-                className="flex items-center gap-2 px-8 py-3 bg-slate-900 text-white rounded-xl font-bold hover:bg-emerald-600 transition-all shadow-lg"
+                className="flex items-center gap-2 min-h-[44px] px-6 sm:px-8 py-3 bg-slate-900 text-white rounded-xl font-bold hover:bg-emerald-600 transition-all shadow-lg"
               >
                 Próximo <ChevronRight size={20} />
               </button>

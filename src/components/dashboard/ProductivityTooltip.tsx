@@ -15,28 +15,28 @@ export const ProductivityTooltip = ({ active, payload, label }: any) => {
     ].filter(item => item.value > 0);
 
     return (
-      <div className="bg-white p-4 rounded-xl shadow-2xl border border-slate-100 min-w-[240px] animate-in fade-in zoom-in duration-200">
-        <p className="text-xs font-black text-slate-900 uppercase tracking-widest mb-3 border-b border-slate-50 pb-2">
+      <div className="bg-white p-4 rounded-xl shadow-2xl border border-slate-200 min-w-[260px] animate-in fade-in zoom-in duration-200">
+        <p className="text-sm font-extrabold text-slate-900 uppercase tracking-wide mb-3 border-b border-slate-200 pb-2">
           {data.full || label}
         </p>
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           {items.map((item, idx) => (
-            <div key={idx} className="flex justify-between items-center">
+            <div key={idx} className="flex justify-between items-center gap-3">
               <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full" style={{ backgroundColor: item.color }}></div>
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-tighter">{item.label}</span>
+                <div className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: item.color }}></div>
+                <span className="text-xs font-semibold text-slate-700">{item.label}</span>
               </div>
-              <div className="text-right">
-                <span className="text-xs font-black text-slate-900 block leading-none">{item.value}</span>
-                <span className="text-[9px] text-slate-400 font-bold uppercase tracking-tighter">
+              <div className="text-right tabular-nums">
+                <span className="text-sm font-extrabold text-slate-900 block leading-none">{item.value}</span>
+                <span className="text-xs text-slate-500 font-semibold">
                   {total > 0 ? ((item.value / total) * 100).toFixed(1) : "0.0"}%
                 </span>
               </div>
             </div>
           ))}
-          <div className="pt-2 border-t border-slate-50 flex justify-between items-center">
-            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Produção Total</span>
-            <span className="text-sm font-black text-emerald-600">{total}</span>
+          <div className="pt-2.5 border-t border-slate-200 flex justify-between items-center">
+            <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Produção Total</span>
+            <span className="text-base font-black text-emerald-700 tabular-nums">{total}</span>
           </div>
         </div>
       </div>

@@ -86,23 +86,23 @@ export const ProductivityCharts = React.memo<ProductivityChartsProps>(({
   return (
     <div className="space-y-8">
       {/* Produtividade Mensal */}
-      <div className="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
-        <h3 className="font-bold text-slate-800 text-sm uppercase tracking-widest mb-8 flex items-center justify-between">
+      <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+        <h3 className="font-extrabold text-slate-900 text-sm sm:text-base uppercase tracking-wider mb-6 flex flex-wrap items-center justify-between gap-2">
           <span>Produtividade Mensal</span>
           {selectedAnalyst && (
-            <span className="text-[10px] text-blue-600 lowercase bg-blue-50 px-2 py-0.5 rounded-full">
+            <span className="text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
               Filtrado: {selectedAnalyst.split(' ')[0]}
             </span>
           )}
         </h3>
-        <div className="h-[400px] md:h-[500px] lg:h-[600px]">
+        <div className="h-[380px] md:h-[480px] lg:h-[560px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={sectorProductivityData}>
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="month" />
-              <YAxis />
+              <XAxis dataKey="month" tick={{ fontSize: 12, fill: '#475569', fontWeight: 600 }} />
+              <YAxis tick={{ fontSize: 12, fill: '#475569', fontWeight: 600 }} />
               <Tooltip content={<ProductivityTooltip />} />
-              <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px', fontSize: '10px', fontWeight: 'bold', textTransform: 'uppercase' }} />
+              <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px', fontSize: '12px', fontWeight: 700 }} />
               <Bar dataKey="parecerConcluido" name="Parecer (Concluído)" stackId="a" fill="#0000CD" />
               <Bar dataKey="parecerRascunho" name="Parecer (Rascunho)" stackId="a" fill="#87CEEB" />
               <Bar dataKey="oficioCumprido" name="Ofício (Cumprido)" stackId="a" fill="#10b981" />
@@ -117,36 +117,36 @@ export const ProductivityCharts = React.memo<ProductivityChartsProps>(({
       </div>
 
       {/* Produtividade por Analista */}
-      <div className="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+      <div className="bg-white p-5 sm:p-8 rounded-2xl shadow-sm border border-slate-200">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
           <div className="flex flex-col gap-1">
-            <h3 className="font-bold text-slate-800 text-sm uppercase tracking-widest">Produtividade por Analista</h3>
-            <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
+            <h3 className="font-extrabold text-slate-900 text-sm sm:text-base uppercase tracking-wider">Produtividade por Analista</h3>
+            <p className="text-xs text-slate-600 font-semibold">
               {analystViewMode === 'total' ? 'Visualizando Total Acumulado' : `Visualizando Mês: ${selectedMonth}`}
             </p>
           </div>
 
-          <div className="flex items-center gap-3 w-full md:w-auto">
+          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
             <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200">
               <button
                 onClick={() => setAnalystViewMode('total')}
-                className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 ${
+                className={`min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wide transition-all flex items-center gap-2 cursor-pointer ${
                   analystViewMode === 'total' 
-                    ? 'bg-white text-emerald-600 shadow-sm' 
-                    : 'text-slate-400 hover:text-slate-600'
+                    ? 'bg-white text-emerald-700 shadow-xs' 
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <Filter size={12} /> Geral
+                <Filter size={14} /> Geral
               </button>
               <button
                 onClick={() => setAnalystViewMode('monthly')}
-                className={`px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 ${
+                className={`min-h-[36px] px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wide transition-all flex items-center gap-2 cursor-pointer ${
                   analystViewMode === 'monthly' 
-                    ? 'bg-white text-emerald-600 shadow-sm' 
-                    : 'text-slate-400 hover:text-slate-600'
+                    ? 'bg-white text-emerald-700 shadow-xs' 
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <Calendar size={12} /> Por Mês
+                <Calendar size={14} /> Por Mês
               </button>
             </div>
 
@@ -154,7 +154,7 @@ export const ProductivityCharts = React.memo<ProductivityChartsProps>(({
               <select
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
-                className="bg-white border-2 border-slate-200 rounded-xl px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-slate-700 outline-none focus:border-emerald-500 transition-all"
+                className="min-h-[38px] bg-white border border-slate-300 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-bold text-slate-800 outline-none focus:border-emerald-600 transition-all"
               >
                 {availableMonths.map(m => (
                   <option key={m} value={m}>{m}</option>
@@ -165,7 +165,7 @@ export const ProductivityCharts = React.memo<ProductivityChartsProps>(({
             {selectedAnalyst && (
               <button 
                 onClick={() => setSelectedAnalyst(null)}
-                className="text-[10px] font-bold text-blue-600 uppercase hover:underline ml-auto md:ml-0"
+                className="text-xs font-bold text-blue-700 uppercase hover:underline ml-auto md:ml-0 cursor-pointer"
               >
                 Limpar Filtro
               </button>
@@ -173,7 +173,7 @@ export const ProductivityCharts = React.memo<ProductivityChartsProps>(({
           </div>
         </div>
 
-        <div className="h-[400px] md:h-[500px]">
+        <div className="h-[380px] md:h-[480px]">
           <ResponsiveContainer width="100%" height="100%">
             <BarChart 
               data={displayAnalystData} 
@@ -186,10 +186,10 @@ export const ProductivityCharts = React.memo<ProductivityChartsProps>(({
               }}
             >
               <CartesianGrid strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="name" tick={{ fontSize: 10, fontWeight: 'bold' }} />
-              <YAxis />
+              <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#475569', fontWeight: 700 }} />
+              <YAxis tick={{ fontSize: 12, fill: '#475569', fontWeight: 600 }} />
               <Tooltip content={<ProductivityTooltip />} cursor={{ fill: '#f8fafc' }} />
-              <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px', fontSize: '10px', fontWeight: 'bold', textTransform: 'uppercase' }} />
+              <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px', fontSize: '12px', fontWeight: 700 }} />
               <Bar dataKey="parecerConcluido" name="Parecer (Concluído)" stackId="a" fill="#0000CD" className="cursor-pointer" />
               <Bar dataKey="parecerRascunho" name="Parecer (Rascunho)" stackId="a" fill="#87CEEB" className="cursor-pointer" />
               <Bar dataKey="oficioCumprido" name="Ofício (Cumprido)" stackId="a" fill="#10b981" className="cursor-pointer" />

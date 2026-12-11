@@ -277,8 +277,8 @@ export const AuditLogs: React.FC = () => {
     }
 
     return (
-      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider border ${badgeStyle}`}>
-        <IconComponent size={10} /> {displayLabel}
+      <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border ${badgeStyle}`}>
+        <IconComponent size={12} /> {displayLabel}
       </span>
     );
   };
@@ -324,7 +324,7 @@ export const AuditLogs: React.FC = () => {
   if (authLoading) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 flex items-center justify-center">
-        <p className="text-xs font-black uppercase tracking-widest text-slate-400">
+        <p className="text-sm font-bold uppercase tracking-wider text-slate-600">
           Verificando permissões...
         </p>
       </div>
@@ -358,33 +358,33 @@ export const AuditLogs: React.FC = () => {
             <Shield size={14} className="animate-pulse" /> Registro Local
           </div>
           <h2 className="text-2xl font-black text-slate-900 tracking-tight leading-none">Log de Auditoria & Atividades</h2>
-          <p className="text-xs text-slate-500 max-w-xl">Histórico geral de auditoria técnica e operações realizadas no sistema.</p>
+          <p className="text-sm text-slate-600 max-w-xl">Histórico geral de auditoria técnica e operações realizadas no sistema.</p>
         </div>
         <div className="flex flex-wrap items-center gap-3 relative z-10">
           <button 
             onClick={fetchLogs} 
             disabled={loading}
-            className="flex items-center gap-2 bg-slate-50 hover:bg-slate-100 active:scale-95 text-xs font-bold text-slate-700 px-4 py-2.5 rounded-2xl transition-all border border-slate-200"
+            className="flex items-center gap-2 bg-slate-50 hover:bg-slate-100 active:scale-95 text-sm font-bold text-slate-700 px-4 py-2.5 min-h-[40px] rounded-2xl transition-all border border-slate-300 cursor-pointer"
           >
-            <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
+            <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
             Atualizar
           </button>
           
           <button 
             onClick={handleDownloadCSV}
             disabled={filteredLogs.length === 0}
-            className="flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 active:scale-95 text-xs font-black text-white px-4 py-2.5 rounded-2xl transition-all disabled:opacity-50"
+            className="flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-sm font-bold text-white px-4 py-2.5 min-h-[40px] rounded-2xl transition-all disabled:opacity-50 cursor-pointer"
           >
-            <Download size={14} />
+            <Download size={15} />
             Exportar CSV
           </button>
 
           <button 
             onClick={handleClearLocalLogs}
-            className="flex items-center gap-2 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 active:scale-95 text-xs font-bold text-slate-500 px-4 py-2.5 rounded-2xl transition-all"
+            className="flex items-center gap-2 bg-slate-100 hover:bg-rose-50 hover:text-rose-700 active:scale-95 text-sm font-bold text-slate-700 px-4 py-2.5 min-h-[40px] rounded-2xl transition-all cursor-pointer"
             title="Limpar logs locais"
           >
-            <Trash2 size={14} />
+            <Trash2 size={15} />
             Limpar buffer local
           </button>
         </div>
@@ -394,12 +394,12 @@ export const AuditLogs: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         
         <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-md flex items-center gap-4 hover:shadow-lg transition-all">
-          <div className="bg-emerald-50 p-3.5 rounded-2xl text-emerald-500 shrink-0">
+          <div className="bg-emerald-50 p-3.5 rounded-2xl text-emerald-600 shrink-0">
             <Shield size={24} />
           </div>
           <div className="space-y-1">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Total de Eventos</p>
-            <p className="text-2xl font-black text-slate-900">{stats.total}</p>
+            <p className="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Total de Eventos</p>
+            <p className="text-2xl font-black text-slate-900 tabular-nums">{stats.total}</p>
           </div>
         </div>
 
@@ -408,18 +408,18 @@ export const AuditLogs: React.FC = () => {
             <CheckCircle size={24} />
           </div>
           <div className="space-y-1">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Acessos com Sucesso</p>
-            <p className="text-2xl font-black text-slate-900">{stats.loginsSuccess}</p>
+            <p className="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Acessos com Sucesso</p>
+            <p className="text-2xl font-black text-slate-900 tabular-nums">{stats.loginsSuccess}</p>
           </div>
         </div>
 
         <div className="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-md flex items-center gap-4 hover:shadow-lg transition-all">
-          <div className="bg-rose-50 p-3.5 rounded-2xl text-rose-500 shrink-0">
+          <div className="bg-rose-50 p-3.5 rounded-2xl text-rose-600 shrink-0">
             <AlertCircle size={24} />
           </div>
           <div className="space-y-1">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Tentativas com Falha</p>
-            <p className="text-2xl font-black text-rose-600">{stats.loginsFail}</p>
+            <p className="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Tentativas com Falha</p>
+            <p className="text-2xl font-black text-rose-600 tabular-nums">{stats.loginsFail}</p>
           </div>
         </div>
 
@@ -427,41 +427,41 @@ export const AuditLogs: React.FC = () => {
           <div className="bg-purple-50 p-3.5 rounded-2xl text-purple-600 shrink-0">
             <Award size={24} />
           </div>
-          <div className="space-y-1">
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Mais Ativo</p>
-            <p className="text-base font-black text-slate-900 truncate max-w-[140px]" title={stats.mostActiveUser}>{stats.mostActiveUser}</p>
-            <p className="text-[9px] font-bold text-slate-400 uppercase">{stats.mostActiveCount} ações registradas</p>
+          <div className="space-y-1 min-w-0">
+            <p className="text-xs font-extrabold text-slate-500 uppercase tracking-wider">Mais Ativo</p>
+            <p className="text-base font-black text-slate-900 truncate max-w-[160px]" title={stats.mostActiveUser}>{stats.mostActiveUser}</p>
+            <p className="text-xs font-semibold text-slate-600">{stats.mostActiveCount} ações registradas</p>
           </div>
         </div>
 
       </div>
 
       {/* Main Grid: Filters & Search with Log List */}
-      <div className="bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden">
+      <div className="bg-white rounded-[2.5rem] shadow-xl border border-slate-200/80 overflow-hidden">
         
         {/* Search Bar / Filtering controls bar */}
-        <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex flex-col md:flex-row items-center gap-4">
+        <div className="p-6 border-b border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row items-stretch lg:items-center gap-4">
           <div className="relative flex-1 w-full">
-            <Search className="absolute left-4 top-3 text-slate-400" size={18} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
             <input 
               type="text" 
               placeholder="Pesquisar por usuário, ação, IP, detalhes..."
               value={searchTerm}
               onChange={e => { setSearchTerm(e.target.value); setCurrentPage(1); }}
-              className="w-full pl-11 pr-4 py-2.5 text-sm font-medium border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent bg-white shadow-inner"
+              className="w-full pl-11 pr-4 py-2.5 min-h-[42px] text-sm font-medium text-slate-900 placeholder:text-slate-500 border border-slate-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white shadow-inner"
             />
           </div>
           
-          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
+          <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
             <div className="flex items-center gap-2">
-              <Filter className="text-slate-400 shrink-0" size={14} />
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">FILTRAR AÇÕES:</span>
+              <Filter className="text-slate-500 shrink-0" size={15} />
+              <span className="text-xs font-extrabold text-slate-600 uppercase tracking-wider">FILTRAR AÇÕES:</span>
             </div>
             
             <select 
               value={actionFilter} 
               onChange={e => { setActionFilter(e.target.value); setCurrentPage(1); }}
-              className="text-xs font-bold border border-slate-200 focus:border-emerald-500 rounded-xl px-4 py-2.5 bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-sm transition-all duration-200 cursor-pointer min-w-[200px]"
+              className="text-sm font-semibold border border-slate-300 focus:border-emerald-500 rounded-xl px-4 py-2.5 min-h-[42px] bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-sm transition-all duration-200 cursor-pointer min-w-[200px]"
             >
               <option value="ALL">Todas as Ações</option>
               <option value="LOGIN_SUCCESS">Login Sucesso</option>
@@ -481,7 +481,7 @@ export const AuditLogs: React.FC = () => {
             <select 
               value={roleFilter} 
               onChange={e => { setRoleFilter(e.target.value); setCurrentPage(1); }}
-              className="text-xs font-bold border border-slate-200 rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500"
+              className="text-sm font-semibold border border-slate-300 rounded-xl px-3.5 py-2.5 min-h-[42px] bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
             >
               <option value="ALL">Quaisquer Perfis</option>
               <option value="Administrador">Administrador</option>
@@ -493,15 +493,15 @@ export const AuditLogs: React.FC = () => {
 
         {/* Logs List - Table & Mobile View */}
         {loading ? (
-          <div className="p-20 flex flex-col items-center justify-center gap-3 text-slate-400">
+          <div className="p-20 flex flex-col items-center justify-center gap-3 text-slate-600">
             <RefreshCw size={36} className="animate-spin text-emerald-500" />
-            <p className="text-xs font-black uppercase tracking-widest animate-pulse">Carregando logs de auditoria...</p>
+            <p className="text-sm font-bold uppercase tracking-wider animate-pulse">Carregando logs de auditoria...</p>
           </div>
         ) : filteredLogs.length === 0 ? (
           <div className="p-20 text-center space-y-2">
-            <AlertCircle size={40} className="mx-auto text-slate-300" />
-            <h4 className="text-sm font-black text-slate-500 uppercase tracking-wider">Nenhum evento registrado</h4>
-            <p className="text-xs text-slate-400 max-w-md mx-auto">Nenhum log de auditoria foi encontrado correspondente aos filtros de pesquisa aplicados.</p>
+            <AlertCircle size={40} className="mx-auto text-slate-400" />
+            <h4 className="text-base font-black text-slate-700 uppercase tracking-wider">Nenhum evento registrado</h4>
+            <p className="text-sm text-slate-600 max-w-md mx-auto">Nenhum log de auditoria foi encontrado correspondente aos filtros de pesquisa aplicados.</p>
           </div>
         ) : (
           <div>
@@ -509,7 +509,7 @@ export const AuditLogs: React.FC = () => {
             <div className="hidden md:block overflow-x-auto">
               <table className="w-full">
                 <thead>
-                  <tr className="bg-slate-50/50 text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-200">
+                  <tr className="bg-slate-50/80 text-xs font-extrabold text-slate-600 uppercase tracking-wider border-b border-slate-200">
                     <th className="px-6 py-4 text-left">Data/Hora</th>
                     <th className="px-6 py-4 text-left">Usuário</th>
                     <th className="px-6 py-4 text-left">Perfil</th>
@@ -521,37 +521,37 @@ export const AuditLogs: React.FC = () => {
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {paginatedLogs.map((log) => (
-                    <tr key={log.id} className="hover:bg-slate-50/50 transition-colors text-xs">
-                      <td className="px-6 py-4 whitespace-nowrap text-slate-500 font-medium">
+                    <tr key={log.id} className="hover:bg-slate-50/70 transition-colors text-sm">
+                      <td className="px-6 py-4 whitespace-nowrap text-slate-600 text-xs sm:text-sm font-medium tabular-nums">
                         {new Date(log.created_at).toLocaleString('pt-BR')}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="flex items-center gap-2">
-                          <div className="w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 font-bold">
+                        <div className="flex items-center gap-2.5">
+                          <div className="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-700 font-bold text-xs">
                             {(log.name || log.username || 'S').charAt(0).toUpperCase()}
                           </div>
                           <div>
-                            <p className="font-bold text-slate-900 leading-none">{log.name || 'Desconhecido'}</p>
-                            <p className="text-[10px] font-mono text-slate-400">{log.username}</p>
+                            <p className="font-bold text-slate-900 text-sm leading-tight">{log.name || 'Desconhecido'}</p>
+                            <p className="text-xs font-mono text-slate-600">{log.username}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-slate-600 font-bold uppercase tracking-wider text-[10px]">
+                      <td className="px-6 py-4 whitespace-nowrap text-slate-700 font-bold uppercase tracking-wider text-xs">
                         {log.role || '---'}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         {getActionBadge(log.action)}
                       </td>
-                      <td className="px-6 py-4 max-w-xs truncate font-medium text-slate-600" title={log.details}>
+                      <td className="px-6 py-4 max-w-xs truncate font-medium text-slate-700 text-sm" title={log.details}>
                         {log.details}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-slate-500 font-mono text-[10px]" title={log.ip_address}>
+                      <td className="px-6 py-4 whitespace-nowrap text-slate-600 font-mono text-xs" title={log.ip_address}>
                         {getSimplifiedDevice(log.ip_address)}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-center">
                         <button 
                           onClick={() => setSelectedLog(log)}
-                          className="p-1 px-2.5 rounded-lg text-[10px] font-black uppercase text-emerald-600 hover:bg-emerald-50 transition-all border border-transparent hover:border-emerald-200"
+                          className="px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-bold uppercase text-emerald-700 hover:bg-emerald-50 transition-all border border-transparent hover:border-emerald-200 cursor-pointer"
                         >
                           Detalhes
                         </button>
@@ -565,19 +565,19 @@ export const AuditLogs: React.FC = () => {
             {/* Mobile Cards List View */}
             <div className="md:hidden divide-y divide-slate-100">
               {paginatedLogs.map((log) => (
-                <div key={log.id} className="p-5 space-y-3" onClick={() => setSelectedLog(log)}>
-                  <div className="flex justify-between items-center">
-                    <span className="text-[11px] font-mono text-slate-400">
+                <div key={log.id} className="p-5 space-y-3 cursor-pointer" onClick={() => setSelectedLog(log)}>
+                  <div className="flex flex-wrap justify-between items-center gap-2">
+                    <span className="text-xs font-mono text-slate-600 tabular-nums">
                       {new Date(log.created_at).toLocaleString('pt-BR')}
                     </span>
                     {getActionBadge(log.action)}
                   </div>
                   <div>
                     <h5 className="font-bold text-slate-900 text-sm leading-tight">{log.name || 'Desconhecido'}</h5>
-                    <p className="text-[10px] text-slate-400 mt-0.5">{log.username} • {log.role || '---'}</p>
+                    <p className="text-xs text-slate-600 mt-0.5">{log.username} • {log.role || '---'}</p>
                   </div>
-                  <p className="text-xs text-slate-600 leading-normal">{log.details}</p>
-                  <p className="text-[9px] font-mono text-slate-400 border-t border-slate-50 pt-2">
+                  <p className="text-sm text-slate-700 leading-normal">{log.details}</p>
+                  <p className="text-xs font-mono text-slate-500 border-t border-slate-100 pt-2">
                     {getSimplifiedDevice(log.ip_address)}
                   </p>
                 </div>
@@ -585,8 +585,8 @@ export const AuditLogs: React.FC = () => {
             </div>
 
             {/* Pagination block */}
-            <div className="p-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">
+            <div className="p-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">
                 Mostrando {paginatedLogs.length} de {filteredLogs.length} logs
               </span>
               
@@ -594,17 +594,17 @@ export const AuditLogs: React.FC = () => {
                 <button 
                   onClick={() => setCurrentPage(c => Math.max(1, c - 1))}
                   disabled={currentPage === 1}
-                  className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40 transition-colors"
+                  className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg border border-slate-300 hover:bg-slate-50 disabled:opacity-40 transition-colors cursor-pointer"
                 >
                   <ChevronLeft size={16} />
                 </button>
-                <span className="text-xs font-bold text-slate-700">
+                <span className="text-sm font-bold text-slate-700">
                   Página {currentPage} de {totalPages || 1}
                 </span>
                 <button 
                   onClick={() => setCurrentPage(c => Math.min(totalPages, c + 1))}
                   disabled={currentPage === totalPages || totalPages === 0}
-                  className="p-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40 transition-colors"
+                  className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg border border-slate-300 hover:bg-slate-50 disabled:opacity-40 transition-colors cursor-pointer"
                 >
                   <ChevronRight size={16} />
                 </button>
@@ -619,16 +619,16 @@ export const AuditLogs: React.FC = () => {
       {/* Log Details Modal */}
       {selectedLog && (
         <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[2000] flex items-center justify-center p-4">
-          <div className="bg-white max-w-lg w-full rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-150 animate-scale-up">
+          <div className="bg-white max-w-lg w-full rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-200 animate-scale-up">
             
-            <div className="p-6 border-b border-slate-100 bg-slate-50/80 flex items-center justify-between">
+            <div className="p-6 border-b border-slate-200 bg-slate-50/80 flex items-center justify-between">
               <div>
-                <span className="text-[9px] font-black uppercase tracking-widest text-slate-400">Auditoria Detalhada</span>
-                <h4 className="text-base font-black text-slate-900 uppercase tracking-tight">Registro de Auditoria</h4>
+                <span className="text-xs font-extrabold uppercase tracking-wider text-slate-500">Auditoria Detalhada</span>
+                <h4 className="text-lg font-black text-slate-900 uppercase tracking-tight">Registro de Auditoria</h4>
               </div>
               <button 
                 onClick={() => setSelectedLog(null)}
-                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-400 hover:text-slate-900 transition-colors"
+                className="px-3 py-1.5 min-h-[36px] rounded-xl hover:bg-slate-200 text-slate-700 hover:text-slate-900 text-sm font-semibold transition-colors cursor-pointer"
               >
                 Fechar
               </button>
@@ -636,36 +636,36 @@ export const AuditLogs: React.FC = () => {
 
             <div className="p-6 space-y-4">
               
-              <div className="grid grid-cols-2 gap-4 text-xs">
+              <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Data e Hora</p>
+                  <p className="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1">Data e Hora</p>
                   <p className="font-bold text-slate-800">{new Date(selectedLog.created_at).toLocaleString('pt-BR')}</p>
                 </div>
                 <div>
-                  <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Status da Ação</p>
+                  <p className="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1">Status da Ação</p>
                   <div>{getActionBadge(selectedLog.action)}</div>
                 </div>
               </div>
 
               <div className="border-t border-slate-100 pt-3">
-                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Usuário Responsável</p>
-                <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100">
+                <p className="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">Usuário Responsável</p>
+                <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-200">
                   <p className="font-bold text-slate-900 text-sm">{selectedLog.name || 'Usuário Não Identificado'}</p>
-                  <p className="text-[10px] font-mono text-slate-400">Username: {selectedLog.username}</p>
-                  <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wider mt-1">Cargo/Perfil: {selectedLog.role || 'Sem cargo'}</p>
+                  <p className="text-xs font-mono text-slate-600 mt-0.5">Username: {selectedLog.username}</p>
+                  <p className="text-xs font-bold text-slate-600 uppercase tracking-wider mt-1">Cargo/Perfil: {selectedLog.role || 'Sem cargo'}</p>
                 </div>
               </div>
 
               <div className="border-t border-slate-100 pt-3">
-                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Detalhes do Evento</p>
-                <div className="p-3 bg-slate-900 rounded-2xl border border-slate-950 font-mono text-[11px] text-emerald-400 leading-normal select-text whitespace-pre-wrap">
+                <p className="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">Detalhes do Evento</p>
+                <div className="p-3.5 bg-slate-900 rounded-2xl border border-slate-950 font-mono text-xs sm:text-sm text-emerald-300 leading-relaxed select-text whitespace-pre-wrap">
                   {selectedLog.details}
                 </div>
               </div>
 
               <div className="border-t border-slate-100 pt-3">
-                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-1">Identificação do Dispositivo</p>
-                <p className="text-xs text-slate-600 font-mono font-medium leading-normal bg-slate-50 p-2.5 rounded-xl border border-slate-100 max-h-[80px] overflow-y-auto select-text">
+                <p className="text-xs font-extrabold text-slate-500 uppercase tracking-wider mb-1.5">Identificação do Dispositivo</p>
+                <p className="text-xs sm:text-sm text-slate-700 font-mono font-medium leading-normal bg-slate-50 p-3 rounded-xl border border-slate-200 max-h-[80px] overflow-y-auto select-text">
                   {selectedLog.ip_address}
                 </p>
               </div>
@@ -675,7 +675,7 @@ export const AuditLogs: React.FC = () => {
             <div className="p-6 border-t border-slate-100 bg-slate-50/50 flex justify-end">
               <button 
                 onClick={() => setSelectedLog(null)}
-                className="px-5 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-black uppercase tracking-wider rounded-2xl transition-all"
+                className="px-5 py-2.5 min-h-[40px] bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold uppercase tracking-wider rounded-2xl transition-all cursor-pointer"
               >
                 Concluído
               </button>

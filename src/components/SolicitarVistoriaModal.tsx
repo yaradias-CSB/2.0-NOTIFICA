@@ -406,7 +406,7 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                       ? 'Resultado do Envio'
                       : 'Solicitar Vistoria (Fiscaliza CSB)'}
               </h2>
-              <p className="text-xs text-slate-500 truncate">
+              <p className="text-xs sm:text-sm text-slate-600 truncate">
                 {tipoDocLabel} · {selectedTargets.length} destino(s) selecionado(s)
               </p>
             </div>
@@ -415,7 +415,7 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
             type="button"
             onClick={onClose}
             disabled={submitting}
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+            className="p-2 min-w-[36px] min-h-[36px] rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer flex items-center justify-center"
             aria-label="Fechar"
           >
             <X size={18} />
@@ -425,7 +425,7 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
         {step === 'form' && (
           <form onSubmit={handleContinueToPreview} className="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
             {formError && (
-              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2">
+              <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium flex items-start gap-2">
                 <AlertCircle size={16} className="shrink-0 mt-0.5 text-rose-600" />
                 <span>{formError}</span>
               </div>
@@ -434,25 +434,25 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
             {!isEditing && (
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-3.5 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-slate-800">
+                  <span className="text-xs sm:text-sm font-bold text-slate-800">
                     Destinos / Barragens ({selectedTargets.length}/{targets.length})
                   </span>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2.5">
                     <button
                       type="button"
                       onClick={() =>
                         setTargets((prev) => prev.map((t) => ({ ...t, selected: true })))
                       }
-                      className="text-[11px] font-semibold text-emerald-700 hover:underline cursor-pointer"
+                      className="text-xs font-semibold text-emerald-700 hover:underline cursor-pointer"
                     >
                       Selecionar todas
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowAddPicker((prev) => !prev)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[34px] rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer"
                     >
-                      <Plus size={12} />
+                      <Plus size={13} />
                       Adicionar barragem
                     </button>
                   </div>
@@ -461,13 +461,13 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                 {showAddPicker && (
                   <div className="rounded-lg border border-slate-200 bg-white p-2.5 space-y-2">
                     <div className="relative">
-                      <Search size={13} className="absolute left-2.5 top-2.5 text-slate-400" />
+                      <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                       <input
                         type="text"
                         value={addSearchQuery}
                         onChange={(e) => setAddSearchQuery(e.target.value)}
                         placeholder="Buscar barragem no Administra (nome, SNISB, município, ID)..."
-                        className="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-600"
+                        className="w-full pl-9 pr-3 py-2 min-h-[38px] text-sm text-slate-900 border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-600"
                       />
                     </div>
                     <div className="max-h-40 overflow-y-auto divide-y divide-slate-100">
@@ -478,17 +478,17 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                             key={bar.id}
                             type="button"
                             onClick={() => handleAddEcosystemBarragem(bar)}
-                            className="w-full text-left px-2.5 py-1.5 hover:bg-emerald-50 text-xs flex items-center justify-between gap-2 cursor-pointer"
+                            className="w-full text-left px-3 py-2 hover:bg-emerald-50 text-sm flex items-center justify-between gap-2 cursor-pointer"
                           >
                             <div className="min-w-0">
                               <p className="font-semibold text-slate-900 truncate">
                                 {bar.nomeBarragem || bar.id}
                               </p>
-                              <p className="text-[10px] text-slate-500 truncate">
+                              <p className="text-xs text-slate-600 truncate">
                                 {bar.municipio || 'Sem município'} · {rel.label} · {rel.coordinatesLabel}
                               </p>
                             </div>
-                            <span className="text-[11px] font-bold text-emerald-700 shrink-0">
+                            <span className="text-xs font-bold text-emerald-700 shrink-0">
                               Incluir
                             </span>
                           </button>
@@ -503,7 +503,7 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                     {targets.map((target, idx) => (
                       <div
                         key={target.key}
-                        className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs"
+                        className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-white border border-slate-200 text-sm"
                       >
                         <label className="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer">
                           <input
@@ -518,7 +518,7 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                             <p className="font-semibold text-slate-900 truncate">
                               {idx + 1}. {target.nomeBarragem || target.empreendedorNome || 'Destino sem nome'}
                             </p>
-                            <p className="text-[11px] text-slate-500 truncate">
+                            <p className="text-xs text-slate-600 truncate">
                               {target.municipio || 'Município não informado'}
                               {target.coordenadas ? ` · ${target.coordenadas}` : ' · coord. indisponíveis'}
                             </p>
@@ -530,10 +530,10 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                             onClick={() =>
                               setTargets((prev) => prev.filter((item) => item.key !== target.key))
                             }
-                            className="p-1 text-slate-400 hover:text-rose-600 cursor-pointer"
+                            className="p-1.5 text-slate-500 hover:text-rose-600 cursor-pointer"
                             aria-label="Remover destino"
                           >
-                            <Trash2 size={13} />
+                            <Trash2 size={14} />
                           </button>
                         )}
                       </div>
@@ -547,58 +547,58 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
             {targets.length === 1 && singleTarget && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Nome da Barragem
                   </label>
                   <div className="relative">
-                    <Building2 size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <Building2 size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                     <input
                       type="text"
                       value={singleTarget.nomeBarragem}
                       onChange={(e) => updateTarget(singleTarget.key, { nomeBarragem: e.target.value })}
                       maxLength={300}
                       placeholder="Informe o nome da barragem"
-                      className="w-full pl-9 pr-3 py-2 text-sm text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                      className="w-full pl-9 pr-3 py-2.5 min-h-[42px] text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Município
                   </label>
                   <div className="relative">
-                    <MapPin size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <MapPin size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                     <input
                       type="text"
                       value={singleTarget.municipio}
                       onChange={(e) => updateTarget(singleTarget.key, { municipio: e.target.value })}
                       maxLength={300}
                       placeholder="Ex.: Cuiabá"
-                      className="w-full pl-9 pr-3 py-2 text-sm text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                      className="w-full pl-9 pr-3 py-2.5 min-h-[42px] text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Curso d&apos;água
                   </label>
                   <div className="relative">
-                    <Droplets size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <Droplets size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                     <input
                       type="text"
                       value={singleTarget.cursoAgua}
                       onChange={(e) => updateTarget(singleTarget.key, { cursoAgua: e.target.value })}
                       maxLength={300}
                       placeholder="Nome do curso d'água barrado"
-                      className="w-full pl-9 pr-3 py-2 text-sm text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                      className="w-full pl-9 pr-3 py-2.5 min-h-[42px] text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Coordenadas
                   </label>
                   <input
@@ -607,12 +607,12 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                     onChange={(e) => updateTarget(singleTarget.key, { coordenadas: e.target.value })}
                     maxLength={300}
                     placeholder="Ex.: 15°35'42,10&quot; S / 56°05'12,30&quot; W"
-                    className="w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-200 rounded-xl tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                    className="w-full px-3.5 py-2.5 min-h-[42px] text-sm text-slate-900 bg-white border border-slate-300 rounded-xl tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Empreendedor (nome)
                   </label>
                   <input
@@ -621,23 +621,23 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                     onChange={(e) => updateTarget(singleTarget.key, { empreendedorNome: e.target.value })}
                     maxLength={300}
                     placeholder="Nome do empreendedor (sem CPF/CNPJ)"
-                    className="w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                    className="w-full px-3.5 py-2.5 min-h-[42px] text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                     Processo
                   </label>
                   <div className="relative">
-                    <FileText size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <FileText size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                     <input
                       type="text"
                       value={singleTarget.processo}
                       onChange={(e) => updateTarget(singleTarget.key, { processo: e.target.value })}
                       maxLength={300}
                       placeholder="Ex.: 123456/2026"
-                      className="w-full pl-9 pr-3 py-2 text-sm text-slate-900 bg-white border border-slate-200 rounded-xl tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                      className="w-full pl-9 pr-3 py-2.5 min-h-[42px] text-sm text-slate-900 bg-white border border-slate-300 rounded-xl tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
                     />
                   </div>
                 </div>
@@ -649,7 +649,7 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setJustificationMode('geral')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     justificationMode === 'geral'
                       ? 'bg-white text-slate-900 shadow-xs border border-slate-200'
                       : 'text-slate-600 hover:text-slate-900'
@@ -660,7 +660,7 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setJustificationMode('individual')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  className={`px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                     justificationMode === 'individual'
                       ? 'bg-white text-slate-900 shadow-xs border border-slate-200'
                       : 'text-slate-600 hover:text-slate-900'
@@ -673,8 +673,8 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
 
             {(justificationMode === 'geral' || isEditing || targets.length === 1) && (
               <div>
-                <div className="flex items-center justify-between gap-2 mb-1">
-                  <label className="block text-xs font-semibold text-slate-700">
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                     Relato / Justificativa da solicitação <span className="text-rose-600">*</span>
                   </label>
                   <span
@@ -683,7 +683,7 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                         ? 'text-rose-600'
                         : relatoCount >= 900
                           ? 'text-amber-600'
-                          : 'text-slate-500'
+                          : 'text-slate-600'
                     }`}
                   >
                     {relatoCount} / {SOLICITACAO_RELATO_MAX} caracteres
@@ -696,7 +696,7 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                   rows={4}
                   required
                   placeholder="Descreva objetivamente os pontos que motivam a vistoria em campo (não informe CPF/CNPJ)."
-                  className="w-full px-3 py-2.5 text-sm text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-y"
+                  className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 resize-y"
                 />
               </div>
             )}
@@ -704,12 +704,12 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
             {!isEditing && targets.length > 1 && justificationMode === 'individual' && (
               <div className="space-y-3">
                 {selectedTargets.map((item) => (
-                  <div key={item.key} className="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-1.5">
-                    <div className="flex items-center justify-between text-xs">
+                  <div key={item.key} className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2">
+                    <div className="flex items-center justify-between text-xs sm:text-sm">
                       <span className="font-bold text-slate-800">
                         {item.nomeBarragem || item.empreendedorNome || 'Destino'}
                       </span>
-                      <span className="text-[11px] text-slate-500 tabular-nums">
+                      <span className="text-xs text-slate-600 tabular-nums">
                         {item.relatoIndividual.length} / {SOLICITACAO_RELATO_MAX}
                       </span>
                     </div>
@@ -720,7 +720,7 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                       rows={2}
                       required
                       placeholder={`Justificativa específica para ${item.nomeBarragem || 'este destino'}...`}
-                      className="w-full px-3 py-2 text-xs text-slate-900 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-500 resize-y"
+                      className="w-full px-3.5 py-2 text-sm text-slate-900 bg-white border border-slate-300 rounded-lg focus:outline-none focus:border-emerald-500 resize-y"
                     />
                   </div>
                 ))}
@@ -732,16 +732,16 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                 type="button"
                 onClick={onClose}
                 disabled={submitting}
-                className="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
+                className="px-4 py-2 min-h-[40px] text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={submitting || selectedTargets.length === 0}
-                className="px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors flex items-center gap-1.5 shadow-sm disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
+                className="px-4 py-2 min-h-[40px] text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors flex items-center gap-1.5 shadow-sm disabled:opacity-50 cursor-pointer whitespace-nowrap shrink-0"
               >
-                <ClipboardCheck size={14} />
+                <ClipboardCheck size={15} />
                 <span>Revisar prévia ({selectedTargets.length})</span>
               </button>
             </div>
@@ -750,11 +750,11 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
 
         {step === 'preview' && (
           <div className="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
-            <div className="p-3 rounded-xl border border-sky-200 bg-sky-50 text-sky-900 text-xs">
+            <div className="p-3.5 rounded-xl border border-sky-200 bg-sky-50 text-sky-900 text-sm">
               <p className="font-semibold">
                 Prévia de envio para o Fiscaliza CSB: {selectedTargets.length} solicitação(ões) serão registradas.
               </p>
-              <p className="text-[11px] text-sky-800 mt-0.5">
+              <p className="text-xs sm:text-sm text-sky-800 mt-1">
                 Confira os destinos e justificativas abaixo antes de confirmar o disparo.
               </p>
             </div>
@@ -768,21 +768,21 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                 return (
                   <div
                     key={item.key}
-                    className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5 text-xs"
+                    className="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1.5 text-sm"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-bold text-slate-900">
                         {idx + 1}. {item.nomeBarragem || item.empreendedorNome || 'Solicitação avulsa'}
                       </span>
-                      <span className="text-[11px] text-slate-500">
+                      <span className="text-xs text-slate-600">
                         {item.municipio || 'Município não informado'}
                         {item.processo ? ` · Proc. ${item.processo}` : ''}
                       </span>
                     </div>
                     {item.coordenadas && (
-                      <p className="text-[11px] font-mono text-slate-600">Coord.: {item.coordenadas}</p>
+                      <p className="text-xs font-mono text-slate-600">Coord.: {item.coordenadas}</p>
                     )}
-                    <p className="text-slate-700 bg-white border border-slate-200 rounded-lg p-2.5 whitespace-pre-wrap">
+                    <p className="text-slate-800 bg-white border border-slate-200 rounded-lg p-3 whitespace-pre-wrap leading-relaxed">
                       {text}
                     </p>
                   </div>
@@ -795,7 +795,7 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                 type="button"
                 disabled={submitting}
                 onClick={() => setStep('form')}
-                className="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer"
+                className="px-4 py-2 min-h-[40px] text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 cursor-pointer"
               >
                 Voltar e editar
               </button>
@@ -803,16 +803,16 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                 type="button"
                 disabled={submitting}
                 onClick={() => void handleConfirmSend()}
-                className="px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
+                className="px-4 py-2 min-h-[40px] text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
               >
                 {submitting ? (
                   <>
-                    <Loader2 size={14} className="animate-spin" />
+                    <Loader2 size={15} className="animate-spin" />
                     <span>Enviando...</span>
                   </>
                 ) : (
                   <>
-                    <ClipboardCheck size={14} />
+                    <ClipboardCheck size={15} />
                     <span>
                       {isEditing
                         ? 'Confirmar e salvar alterações'
@@ -831,7 +831,7 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
               {dispatchResults.map((resItem) => (
                 <div
                   key={resItem.key}
-                  className={`p-3 rounded-xl border text-xs flex items-start gap-2.5 ${
+                  className={`p-3.5 rounded-xl border text-sm flex items-start gap-2.5 ${
                     resItem.ok
                       ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
                       : 'bg-rose-50 border-rose-200 text-rose-900'
@@ -844,7 +844,7 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
                   )}
                   <div>
                     <p className="font-bold">{resItem.label}</p>
-                    <p className="text-[11px]">{resItem.message}</p>
+                    <p className="text-xs sm:text-sm mt-0.5">{resItem.message}</p>
                   </div>
                 </div>
               ))}
@@ -854,7 +854,7 @@ export const SolicitarVistoriaModal: React.FC<SolicitarVistoriaModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl cursor-pointer"
+                className="px-5 py-2 min-h-[40px] text-sm font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl cursor-pointer"
               >
                 Fechar
               </button>

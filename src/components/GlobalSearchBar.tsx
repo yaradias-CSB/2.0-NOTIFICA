@@ -329,7 +329,7 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
           onFocus={() => setIsOpen(true)}
           onKeyDown={handleKeyDown}
           placeholder="Buscar por documentos, notificações, nº de ofício, processo, interessado..."
-          className="w-full py-2.5 pr-20 text-xs sm:text-sm font-medium text-slate-800 placeholder-slate-400 bg-transparent outline-none border-none focus:ring-0"
+          className="w-full py-2.5 pr-20 text-sm font-medium text-slate-900 placeholder-slate-500 bg-transparent outline-none border-none focus:ring-0"
         />
 
         {/* Clear and Hotkey Badge */}
@@ -340,13 +340,13 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                 setQuery('');
                 inputRef.current?.focus();
               }}
-              className="p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition-colors"
+              className="p-1.5 text-slate-500 hover:text-slate-700 rounded-lg hover:bg-slate-100 transition-colors"
               title="Limpar busca"
             >
-              <X size={15} />
+              <X size={16} />
             </button>
           ) : (
-            <kbd className="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 text-[10px] font-bold text-slate-400 bg-slate-100 border border-slate-200 rounded-md shadow-2xs pointer-events-none uppercase tracking-wider">
+            <kbd className="hidden sm:inline-flex items-center gap-0.5 px-2 py-0.5 text-xs font-bold text-slate-500 bg-slate-100 border border-slate-200 rounded-md shadow-2xs pointer-events-none uppercase tracking-wider">
               <span>Ctrl</span>
               <span>K</span>
             </kbd>
@@ -359,19 +359,19 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
         <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-[100] animate-in fade-in-0 zoom-in-95 duration-150">
           
           {/* Header with filter tabs */}
-          <div className="p-2 sm:p-2.5 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between gap-2 overflow-x-auto custom-scrollbar">
-            <div className="flex items-center gap-1">
+          <div className="p-2.5 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2 overflow-x-auto custom-scrollbar">
+            <div className="flex items-center gap-1.5">
               <button
                 onClick={() => setActiveTab('todos')}
-                className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap ${
                   activeTab === 'todos'
                     ? 'bg-emerald-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:bg-slate-200/70'
+                    : 'text-slate-700 hover:bg-slate-200/70'
                 }`}
               >
                 <span>Todos</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${
-                  activeTab === 'todos' ? 'bg-emerald-700/60 text-white' : 'bg-slate-200 text-slate-700'
+                <span className={`text-xs px-1.5 py-0.5 rounded-full font-bold tabular-nums ${
+                  activeTab === 'todos' ? 'bg-emerald-700 text-white' : 'bg-slate-200 text-slate-700'
                 }`}>
                   {counts.todos}
                 </span>
@@ -379,16 +379,16 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
 
               <button
                 onClick={() => setActiveTab('parecer')}
-                className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap ${
                   activeTab === 'parecer'
                     ? 'bg-blue-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:bg-slate-200/70'
+                    : 'text-slate-700 hover:bg-slate-200/70'
                 }`}
               >
-                <FileText size={13} />
+                <FileText size={14} />
                 <span>Pareceres</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${
-                  activeTab === 'parecer' ? 'bg-blue-700/60 text-white' : 'bg-slate-200 text-slate-700'
+                <span className={`text-xs px-1.5 py-0.5 rounded-full font-bold tabular-nums ${
+                  activeTab === 'parecer' ? 'bg-blue-700 text-white' : 'bg-slate-200 text-slate-700'
                 }`}>
                   {counts.parecer}
                 </span>
@@ -396,16 +396,16 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
 
               <button
                 onClick={() => setActiveTab('oficio')}
-                className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap ${
                   activeTab === 'oficio'
                     ? 'bg-amber-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:bg-slate-200/70'
+                    : 'text-slate-700 hover:bg-slate-200/70'
                 }`}
               >
-                <FileWarning size={13} />
+                <FileWarning size={14} />
                 <span>Ofícios</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${
-                  activeTab === 'oficio' ? 'bg-amber-700/60 text-white' : 'bg-slate-200 text-slate-700'
+                <span className={`text-xs px-1.5 py-0.5 rounded-full font-bold tabular-nums ${
+                  activeTab === 'oficio' ? 'bg-amber-700 text-white' : 'bg-slate-200 text-slate-700'
                 }`}>
                   {counts.oficio}
                 </span>
@@ -413,23 +413,23 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
 
               <button
                 onClick={() => setActiveTab('notificacao')}
-                className={`px-2.5 py-1 text-xs font-bold rounded-lg transition-colors flex items-center gap-1.5 ${
+                className={`px-3 py-1.5 text-xs sm:text-sm font-bold rounded-lg transition-colors flex items-center gap-1.5 whitespace-nowrap ${
                   activeTab === 'notificacao'
                     ? 'bg-violet-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:bg-slate-200/70'
+                    : 'text-slate-700 hover:bg-slate-200/70'
                 }`}
               >
-                <Bell size={13} />
+                <Bell size={14} />
                 <span>Notificações</span>
-                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-black ${
-                  activeTab === 'notificacao' ? 'bg-violet-700/60 text-white' : 'bg-slate-200 text-slate-700'
+                <span className={`text-xs px-1.5 py-0.5 rounded-full font-bold tabular-nums ${
+                  activeTab === 'notificacao' ? 'bg-violet-700 text-white' : 'bg-slate-200 text-slate-700'
                 }`}>
                   {counts.notificacao}
                 </span>
               </button>
             </div>
 
-            <span className="hidden sm:inline-block text-[10px] text-slate-400 font-bold uppercase tracking-wider pr-1">
+            <span className="hidden sm:inline-block text-xs text-slate-500 font-bold uppercase tracking-wider pr-1 whitespace-nowrap">
               ESC para fechar
             </span>
           </div>
@@ -438,21 +438,21 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
           <div ref={listRef} className="max-h-[380px] sm:max-h-[460px] overflow-y-auto divide-y divide-slate-100 custom-scrollbar">
             {filteredResults.length === 0 ? (
               <div className="p-8 text-center space-y-2">
-                <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-slate-400">
+                <div className="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-slate-500">
                   <Search size={22} />
                 </div>
-                <p className="text-sm font-bold text-slate-700">
+                <p className="text-base font-bold text-slate-800">
                   Nenhum registro encontrado para "{query}"
                 </p>
-                <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-                  Tente buscar pelo número exato do ofício (ex: <span className="font-semibold text-slate-700">12/2024</span>), parecer, notificação, número de processo ou nome do empreendedor.
+                <p className="text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
+                  Tente buscar pelo número exato do ofício (ex: <span className="font-semibold text-slate-800">12/2024</span>), parecer, notificação, número de processo ou nome do empreendedor.
                 </p>
               </div>
             ) : (
               <div>
                 {!query.trim() && (
-                  <div className="px-4 py-2 bg-slate-50/50 text-[10px] font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                    <Clock size={12} />
+                  <div className="px-4 py-2.5 bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
+                    <Clock size={14} />
                     <span>Registros Recentes no Banco de Dados:</span>
                   </div>
                 )}
@@ -463,18 +463,18 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                   // Category styling
                   const categoryMeta = {
                     parecer: {
-                      icon: <FileText size={16} className="text-blue-600" />,
-                      badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
+                      icon: <FileText size={17} className="text-blue-600" />,
+                      badgeClass: 'bg-blue-50 text-blue-800 border-blue-200',
                       tagLabel: 'Parecer Técnico'
                     },
                     oficio: {
-                      icon: <FileWarning size={16} className="text-amber-600" />,
-                      badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+                      icon: <FileWarning size={17} className="text-amber-600" />,
+                      badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
                       tagLabel: 'Ofício de Pendências'
                     },
                     notificacao: {
-                      icon: <Bell size={16} className="text-violet-600" />,
-                      badgeClass: 'bg-violet-50 text-violet-700 border-violet-200',
+                      icon: <Bell size={17} className="text-violet-600" />,
+                      badgeClass: 'bg-violet-50 text-violet-800 border-violet-200',
                       tagLabel: 'Notificação'
                     }
                   }[item.category];
@@ -488,8 +488,8 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                       key={item.id}
                       onClick={() => handleSelect(item, !canEdit)}
                       className={`
-                        search-result-row px-4 py-3 cursor-pointer transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 group
-                        ${isSelected ? 'bg-emerald-50/70 border-l-4 border-emerald-500 pl-3' : 'hover:bg-slate-50/80'}
+                        search-result-row px-4 py-3.5 cursor-pointer transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-3 group
+                        ${isSelected ? 'bg-emerald-50/70 border-l-4 border-emerald-600 pl-3' : 'hover:bg-slate-50'}
                       `}
                     >
                       {/* Left: Document info */}
@@ -498,25 +498,25 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                           {categoryMeta.icon}
                         </div>
 
-                        <div className="space-y-1 min-w-0 flex-1">
+                        <div className="space-y-1.5 min-w-0 flex-1">
                           {/* Tags row */}
                           <div className="flex flex-wrap items-center gap-1.5">
-                            <span className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-md border tracking-wider ${categoryMeta.badgeClass}`}>
+                            <span className={`text-xs font-bold uppercase px-2 py-0.5 rounded-md border tracking-wide ${categoryMeta.badgeClass}`}>
                               {item.tipo || categoryMeta.tagLabel}
                             </span>
 
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md border ${
+                            <span className={`text-xs font-bold px-2 py-0.5 rounded-md border ${
                               isConcluido
-                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
                                 : isPendente
-                                ? 'bg-amber-50 text-amber-700 border-amber-200'
-                                : 'bg-rose-50 text-rose-700 border-rose-200'
+                                ? 'bg-amber-50 text-amber-800 border-amber-200'
+                                : 'bg-rose-50 text-rose-800 border-rose-200'
                             }`}>
                               {item.status}
                             </span>
 
                             {item.data && (
-                              <span className="text-[10px] text-slate-400 font-medium">
+                              <span className="text-xs text-slate-500 font-medium tabular-nums">
                                 • {item.data}
                               </span>
                             )}
@@ -524,34 +524,34 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
 
                           {/* Identifier & Process */}
                           <div className="flex flex-wrap items-baseline gap-2">
-                            <h4 className="text-sm font-black text-slate-900 group-hover:text-emerald-700 transition-colors">
+                            <h4 className="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-emerald-700 transition-colors">
                               {renderHighlighted(item.numeroIdentificador)}
                             </h4>
                             {item.processo && (
-                              <span className="text-xs font-bold text-slate-500 font-mono">
+                              <span className="text-xs font-bold text-slate-600 font-mono">
                                 Proc: {renderHighlighted(item.processo)}
                               </span>
                             )}
                           </div>
 
                           {/* Details line */}
-                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600">
+                          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm text-slate-700">
                             {item.interessado && (
-                              <div className="flex items-center gap-1 truncate max-w-xs" title={item.interessado}>
-                                <Building2 size={12} className="text-slate-400 shrink-0" />
+                              <div className="flex items-center gap-1.5 truncate max-w-xs" title={item.interessado}>
+                                <Building2 size={14} className="text-slate-500 shrink-0" />
                                 <span className="font-semibold truncate">{renderHighlighted(item.interessado)}</span>
                               </div>
                             )}
 
                             {item.municipio && (
-                              <div className="flex items-center gap-1 text-slate-500">
-                                <MapPin size={12} className="text-slate-400 shrink-0" />
+                              <div className="flex items-center gap-1.5 text-slate-600">
+                                <MapPin size={14} className="text-slate-500 shrink-0" />
                                 <span>{renderHighlighted(item.municipio)}</span>
                               </div>
                             )}
 
                             {item.empreendimento && (
-                              <div className="text-[11px] text-slate-400 truncate max-w-xs italic hidden md:block">
+                              <div className="text-xs text-slate-600 truncate max-w-xs italic hidden md:block">
                                 {renderHighlighted(item.empreendimento)}
                               </div>
                             )}
@@ -560,17 +560,17 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                       </div>
 
                       {/* Right: Action buttons */}
-                      <div className="flex items-center gap-1.5 self-end sm:self-center shrink-0 pt-1 sm:pt-0">
+                      <div className="flex items-center gap-2 self-end sm:self-center shrink-0 pt-1 sm:pt-0">
                         <button
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
                             handleSelect(item, true);
                           }}
-                          className="px-2.5 py-1.5 text-xs font-bold text-slate-600 hover:text-emerald-700 hover:bg-emerald-100/50 rounded-lg border border-slate-200 hover:border-emerald-300 transition-colors flex items-center gap-1 shadow-2xs"
+                          className="min-h-[36px] px-3 py-1.5 text-xs font-bold text-slate-700 hover:text-emerald-800 hover:bg-emerald-50 rounded-lg border border-slate-300 hover:border-emerald-300 transition-colors flex items-center gap-1.5 shadow-2xs"
                           title="Visualizar documento"
                         >
-                          <Eye size={13} />
+                          <Eye size={14} />
                           <span className="hidden sm:inline">Visualizar</span>
                         </button>
 
@@ -581,10 +581,10 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
                               e.stopPropagation();
                               handleSelect(item, false);
                             }}
-                            className="px-2.5 py-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors flex items-center gap-1 shadow-2xs"
+                            className="min-h-[36px] px-3 py-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs"
                             title="Editar / Abrir documento"
                           >
-                            <Edit3 size={13} />
+                            <Edit3 size={14} />
                             <span>Abrir</span>
                           </button>
                         )}
@@ -597,25 +597,25 @@ export const GlobalSearchBar: React.FC<GlobalSearchBarProps> = ({
           </div>
 
           {/* Footer with keyboard hints */}
-          <div className="p-2 sm:px-4 sm:py-2.5 bg-slate-50 border-t border-slate-100 text-[11px] text-slate-500 flex flex-wrap items-center justify-between gap-2">
+          <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-xs text-slate-600 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-bold text-[10px]">↑</kbd>
-                <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-bold text-[10px]">↓</kbd>
-                <span className="text-slate-400">navegar</span>
+                <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-bold text-xs">↑</kbd>
+                <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-bold text-xs">↓</kbd>
+                <span className="text-slate-600">navegar</span>
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-bold text-[10px]">Enter</kbd>
-                <span className="text-slate-400">abrir</span>
+                <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-bold text-xs">Enter</kbd>
+                <span className="text-slate-600">abrir</span>
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 py-0.5 bg-white border border-slate-200 rounded font-bold text-[10px]">Esc</kbd>
-                <span className="text-slate-400">fechar</span>
+                <kbd className="px-1.5 py-0.5 bg-white border border-slate-300 rounded font-bold text-xs">Esc</kbd>
+                <span className="text-slate-600">fechar</span>
               </span>
             </div>
 
-            <div className="text-[10px] text-slate-400 font-medium">
-              Total no banco: <span className="font-bold text-slate-600">{searchIndex.length}</span> documentos
+            <div className="text-xs text-slate-600 font-medium">
+              Total no banco: <span className="font-bold text-slate-800 tabular-nums">{searchIndex.length}</span> documentos
             </div>
           </div>
 

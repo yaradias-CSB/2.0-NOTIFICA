@@ -425,13 +425,13 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
       {/* Header & Tabs */}
       <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <h2 className="text-xl font-black text-slate-900 tracking-tight">Mesa Virtual CSB</h2>
-            <span className="px-2 py-0.5 rounded border border-slate-200 bg-slate-50 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">Mesa Virtual CSB</h2>
+            <span className="px-2.5 py-0.5 rounded border border-slate-300 bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-700">
               Notifica CSB
             </span>
           </div>
-          <p className="text-xs text-slate-500">
+          <p className="text-sm text-slate-600">
             Conferência de documentos do Notifica CSB, solicitações de vistoria ao Fiscaliza e histórico relacionado de barragens.
           </p>
         </div>
@@ -447,10 +447,10 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
               role="tab"
               aria-selected={activeTab === 'meus'}
               onClick={() => setActiveTab('meus')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`px-3.5 py-2 min-h-[36px] rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 activeTab === 'meus'
                   ? 'bg-slate-900 text-white'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-700 hover:text-slate-900'
               }`}
             >
               Meus documentos
@@ -460,10 +460,10 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
               role="tab"
               aria-selected={activeTab === 'todos'}
               onClick={() => setActiveTab('todos')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`px-3.5 py-2 min-h-[36px] rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 activeTab === 'todos'
                   ? 'bg-slate-900 text-white'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-700 hover:text-slate-900'
               }`}
             >
               Todos documentos CSB
@@ -473,10 +473,10 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
               role="tab"
               aria-selected={activeTab === 'cadastros'}
               onClick={() => setActiveTab('cadastros')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`px-3.5 py-2 min-h-[36px] rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 activeTab === 'cadastros'
                   ? 'bg-slate-900 text-white'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-700 hover:text-slate-900'
               }`}
             >
               Cadastros do ecossistema
@@ -490,37 +490,37 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
                 void refreshData();
                 void loadSolicitacoes();
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer whitespace-nowrap shrink-0"
             >
-              <RefreshCw size={14} className={docsLoading || solicitacoesLoading ? 'animate-spin' : ''} />
+              <RefreshCw size={15} className={docsLoading || solicitacoesLoading ? 'animate-spin' : ''} />
               <span>Atualizar</span>
             </button>
           )}
 
           {canEdit && (
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => onCreateDocument('form')}
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1 px-3.5 py-2 min-h-[38px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold cursor-pointer"
               >
-                <Plus size={14} />
+                <Plus size={15} />
                 <span>Parecer</span>
               </button>
               <button
                 type="button"
                 onClick={() => onCreateDocument('oficio')}
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1 px-3.5 py-2 min-h-[38px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer"
               >
-                <Plus size={14} />
+                <Plus size={15} />
                 <span>Ofício</span>
               </button>
               <button
                 type="button"
                 onClick={() => onCreateDocument('notificacao')}
-                className="inline-flex items-center gap-1 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-bold cursor-pointer"
+                className="inline-flex items-center gap-1 px-3.5 py-2 min-h-[38px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold cursor-pointer"
               >
-                <Plus size={14} />
+                <Plus size={15} />
                 <span>Notificação</span>
               </button>
             </div>
@@ -534,32 +534,32 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
         <>
           {/* KPI Summary Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-        <div className="bg-white border border-slate-200 rounded-xl p-3">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total na aba</p>
+        <div className="bg-white border border-slate-200 rounded-xl p-3.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-600">Total na aba</p>
           <p className="text-xl font-black text-slate-900 tabular-nums mt-0.5">{summary.total}</p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-3">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pareceres</p>
+        <div className="bg-white border border-slate-200 rounded-xl p-3.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-600">Pareceres</p>
           <p className="text-xl font-black text-slate-900 tabular-nums mt-0.5">{summary.pareceresCount}</p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-3">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Ofícios</p>
+        <div className="bg-white border border-slate-200 rounded-xl p-3.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-600">Ofícios</p>
           <p className="text-xl font-black text-slate-900 tabular-nums mt-0.5">{summary.oficiosCount}</p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-3">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Notificações</p>
+        <div className="bg-white border border-slate-200 rounded-xl p-3.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-600">Notificações</p>
           <p className="text-xl font-black text-slate-900 tabular-nums mt-0.5">{summary.notificacoesCount}</p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-3">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Rascunho</p>
-          <p className="text-xl font-black text-slate-700 tabular-nums mt-0.5">{summary.rascunho}</p>
+        <div className="bg-white border border-slate-200 rounded-xl p-3.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-600">Rascunho</p>
+          <p className="text-xl font-black text-slate-800 tabular-nums mt-0.5">{summary.rascunho}</p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-3">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-amber-600">Solic. pendente</p>
+        <div className="bg-white border border-slate-200 rounded-xl p-3.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-amber-700">Solic. pendente</p>
           <p className="text-xl font-black text-amber-700 tabular-nums mt-0.5">{summary.solicitacaoPendente}</p>
         </div>
-        <div className="bg-white border border-slate-200 rounded-xl p-3">
-          <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600">Resp. / Concl.</p>
+        <div className="bg-white border border-slate-200 rounded-xl p-3.5">
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-700">Resp. / Concl.</p>
           <p className="text-xl font-black text-emerald-700 tabular-nums mt-0.5">
             {summary.respostaRecebida} / {summary.concluido}
           </p>
@@ -570,13 +570,13 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
       <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
         <div className="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
           <div className="relative flex-1">
-            <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
               type="text"
               value={freeQuery}
               onChange={(e) => setFreeQuery(e.target.value)}
               placeholder="Busca livre: processo, número, barragem, empreendedor, município ou analista..."
-              className="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-medium text-slate-800 outline-none focus:border-emerald-500 focus:bg-white"
+              className="w-full pl-10 pr-3 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 placeholder:text-slate-500 outline-none focus:border-emerald-500 focus:bg-white"
             />
           </div>
 
@@ -584,7 +584,7 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as DocTypeFilter)}
             aria-label="Filtrar por tipo de documento"
-            className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none"
+            className="px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 outline-none"
           >
             <option value="ALL">Todos os tipos</option>
             <option value="parecer">Parecer Técnico</option>
@@ -596,7 +596,7 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
             value={stateFilter}
             onChange={(e) => setStateFilter(e.target.value as StateFilter)}
             aria-label="Filtrar por estado"
-            className="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-700 outline-none"
+            className="px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-800 outline-none"
           >
             <option value="ALL">Todos os estados</option>
             <option value="Rascunho">Rascunho</option>
@@ -608,16 +608,16 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
           <button
             type="button"
             onClick={() => setShowFilters((p) => !p)}
-            className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-bold text-slate-700 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer"
           >
-            <Filter size={14} />
+            <Filter size={15} />
             <span>{showFilters ? 'Ocultar filtros' : 'Mais filtros'}</span>
           </button>
 
           <button
             type="button"
             onClick={clearFilters}
-            className="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-500 cursor-pointer"
+            className="px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer"
           >
             Limpar
           </button>
@@ -630,49 +630,49 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
               value={numeroFilter}
               onChange={(e) => setNumeroFilter(e.target.value)}
               placeholder="Número"
-              className="px-3 py-2 rounded-lg border border-slate-200 text-xs outline-none focus:border-emerald-500"
+              className="px-3 py-2 min-h-[40px] rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-500 outline-none focus:border-emerald-500"
             />
             <input
               type="text"
               value={processoFilter}
               onChange={(e) => setProcessoFilter(e.target.value)}
               placeholder="Processo / Protocolo"
-              className="px-3 py-2 rounded-lg border border-slate-200 text-xs outline-none focus:border-emerald-500"
+              className="px-3 py-2 min-h-[40px] rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-500 outline-none focus:border-emerald-500"
             />
             <input
               type="text"
               value={barragemFilter}
               onChange={(e) => setBarragemFilter(e.target.value)}
               placeholder="Barragem"
-              className="px-3 py-2 rounded-lg border border-slate-200 text-xs outline-none focus:border-emerald-500"
+              className="px-3 py-2 min-h-[40px] rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-500 outline-none focus:border-emerald-500"
             />
             <input
               type="text"
               value={empreendedorFilter}
               onChange={(e) => setEmpreendedorFilter(e.target.value)}
               placeholder="Empreendedor"
-              className="px-3 py-2 rounded-lg border border-slate-200 text-xs outline-none focus:border-emerald-500"
+              className="px-3 py-2 min-h-[40px] rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-500 outline-none focus:border-emerald-500"
             />
             <input
               type="text"
               value={municipioFilter}
               onChange={(e) => setMunicipioFilter(e.target.value)}
               placeholder="Município"
-              className="px-3 py-2 rounded-lg border border-slate-200 text-xs outline-none focus:border-emerald-500"
+              className="px-3 py-2 min-h-[40px] rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-500 outline-none focus:border-emerald-500"
             />
             <input
               type="date"
               value={dateStart}
               onChange={(e) => setDateStart(e.target.value)}
               aria-label="Data inicial"
-              className="px-3 py-2 rounded-lg border border-slate-200 text-xs outline-none focus:border-emerald-500"
+              className="px-3 py-2 min-h-[40px] rounded-lg border border-slate-300 text-sm text-slate-900 outline-none focus:border-emerald-500"
             />
             <input
               type="date"
               value={dateEnd}
               onChange={(e) => setDateEnd(e.target.value)}
               aria-label="Data final"
-              className="px-3 py-2 rounded-lg border border-slate-200 text-xs outline-none focus:border-emerald-500"
+              className="px-3 py-2 min-h-[40px] rounded-lg border border-slate-300 text-sm text-slate-900 outline-none focus:border-emerald-500"
             />
           </div>
         )}
@@ -681,22 +681,22 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
       {/* Main Split: Document Table + Contextual Panel */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
         <div className="xl:col-span-7 bg-white border border-slate-200 rounded-2xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700">
+          <div className="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+            <span className="text-xs sm:text-sm font-bold text-slate-800">
               {activeTab === 'meus' ? 'Meus documentos no Notifica CSB' : 'Todos documentos do Notifica CSB'}
             </span>
-            <span className="text-[11px] font-bold text-slate-500 tabular-nums">
+            <span className="text-xs font-bold text-slate-600 tabular-nums">
               {filteredDocuments.length} registro(s) • Pág. {paginated.page} de {paginated.totalPages}
             </span>
           </div>
 
           {docsLoading ? (
-            <div className="p-10 flex items-center justify-center gap-2 text-xs text-slate-500">
-              <Loader2 size={16} className="animate-spin text-emerald-600" />
+            <div className="p-10 flex items-center justify-center gap-2 text-sm text-slate-600">
+              <Loader2 size={18} className="animate-spin text-emerald-600" />
               <span>Carregando documentos...</span>
             </div>
           ) : paginated.items.length === 0 ? (
-            <div className="p-10 text-center text-xs text-slate-500">
+            <div className="p-10 text-center text-sm text-slate-600">
               Nenhum documento encontrado para os filtros aplicados nesta aba.
             </div>
           ) : (
@@ -730,30 +730,30 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="px-2 py-0.5 rounded border border-slate-200 bg-white text-[10px] font-bold uppercase text-slate-700">
+                          <span className="px-2 py-0.5 rounded border border-slate-300 bg-white text-xs font-bold uppercase text-slate-700">
                             {getDocTypeLabel(doc)}
                           </span>
-                          <span className="text-xs font-black text-slate-900 font-mono tabular-nums">
+                          <span className="text-sm font-black text-slate-900 font-mono tabular-nums">
                             {docNum}
                           </span>
                           <span
-                            className={`px-2 py-0.5 rounded border text-[10px] font-bold ${getStateClass(state)}`}
+                            className={`px-2 py-0.5 rounded border text-xs font-bold ${getStateClass(state)}`}
                           >
                             {state}
                           </span>
                           {(doc as any).retificadoDeId && (
-                            <span className="px-2 py-0.5 rounded border border-sky-200 bg-sky-50 text-sky-800 text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded border border-sky-200 bg-sky-50 text-sky-800 text-xs font-bold">
                               Retificação v{(doc as any).versaoRetificacao || 2}
                             </span>
                           )}
                         </div>
-                        <p className="text-xs font-bold text-slate-800 truncate">{docEmp}</p>
-                        <p className="text-[11px] text-slate-600 truncate">
+                        <p className="text-sm font-bold text-slate-900 truncate">{docEmp}</p>
+                        <p className="text-xs text-slate-600 truncate">
                           Barragem: {docBar} • Processo: <span className="font-mono">{docProc}</span>
                         </p>
-                        <p className="text-[11px] text-slate-500 flex flex-wrap items-center gap-x-3 gap-y-0.5">
+                        <p className="text-xs text-slate-600 flex flex-wrap items-center gap-x-3 gap-y-0.5">
                           <span className="inline-flex items-center gap-1">
-                            <User size={11} />
+                            <User size={12} />
                             {authorName}
                           </span>
                           <span>{docMun}</span>
@@ -762,55 +762,55 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
                       </div>
 
                       <div
-                        className="flex items-center gap-1 shrink-0"
+                        className="flex items-center gap-1.5 shrink-0"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <button
                           type="button"
                           onClick={() => onOpenDocument(doc, true)}
-                          className="p-2 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-emerald-700 hover:border-emerald-300 cursor-pointer"
+                          className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:text-emerald-700 hover:border-emerald-300 cursor-pointer"
                           title="Visualizar"
                         >
-                          <Eye size={14} />
+                          <Eye size={15} />
                         </button>
                         {docEditAllowed && (
                           <button
                             type="button"
                             onClick={() => onOpenDocument(doc, false)}
-                            className="p-2 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-blue-700 hover:border-blue-300 cursor-pointer"
+                            className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:text-blue-700 hover:border-blue-300 cursor-pointer"
                             title="Editar rascunho"
                           >
-                            <Edit size={14} />
+                            <Edit size={15} />
                           </button>
                         )}
                         {docRectifyAllowed && (
                           <button
                             type="button"
                             onClick={() => setRectifyTarget(doc)}
-                            className="p-2 rounded-lg border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer"
+                            className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 cursor-pointer"
                             title="Abrir retificação auditável"
                           >
-                            <RefreshCw size={14} />
+                            <RefreshCw size={15} />
                           </button>
                         )}
                         {canEdit && (
                           <button
                             type="button"
                             onClick={() => setVistoriaTarget(doc)}
-                            className="p-2 rounded-lg border border-slate-200 bg-white text-slate-600 hover:text-slate-900 hover:border-slate-400 cursor-pointer"
+                            className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-700 hover:text-slate-900 hover:border-slate-400 cursor-pointer"
                             title="Solicitar vistoria ao Fiscaliza"
                           >
-                            <Send size={14} />
+                            <Send size={15} />
                           </button>
                         )}
                         {docDeleteAllowed && (
                           <button
                             type="button"
                             onClick={() => setDeleteTarget(doc)}
-                            className="p-2 rounded-lg border border-slate-200 bg-white text-slate-500 hover:text-rose-700 hover:border-rose-300 cursor-pointer"
+                            className="p-2 min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-600 hover:text-rose-700 hover:border-rose-300 cursor-pointer"
                             title="Excluir rascunho"
                           >
-                            <Trash2 size={14} />
+                            <Trash2 size={15} />
                           </button>
                         )}
                       </div>
@@ -823,7 +823,7 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
 
           {paginated.totalPages > 1 && (
             <div className="px-4 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
-              <span className="text-[11px] font-medium text-slate-500 tabular-nums">
+              <span className="text-xs font-medium text-slate-600 tabular-nums">
                 Exibindo {paginated.items.length} de {paginated.total}
               </span>
               <div className="flex items-center gap-1.5">
@@ -831,7 +831,7 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
                   type="button"
                   disabled={paginated.page <= 1}
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[34px] rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronLeft size={14} />
                   <span>Anterior</span>
@@ -840,7 +840,7 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
                   type="button"
                   disabled={paginated.page >= paginated.totalPages}
                   onClick={() => setPage((p) => Math.min(paginated.totalPages, p + 1))}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[34px] rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer"
                 >
                   <span>Próxima</span>
                   <ChevronRight size={14} />
@@ -854,21 +854,21 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
         <div className="xl:col-span-5 space-y-4">
           {selectedDoc ? (
             <>
-              <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+              <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-3.5">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
                       Conferência contextual • {getDocTypeLabel(selectedDoc)}
                     </p>
-                    <h3 className="text-base font-black text-slate-900 truncate">
+                    <h3 className="text-base sm:text-lg font-black text-slate-900 truncate mt-0.5">
                       {getDocumentNumberValue(selectedDoc) || 'Documento sem numeração'}
                     </h3>
-                    <p className="text-xs text-slate-600 truncate">
+                    <p className="text-sm text-slate-600 truncate">
                       {getDocumentEmpreendedorValue(selectedDoc) || 'Empreendedor não informado'}
                     </p>
                   </div>
                   <span
-                    className={`px-2 py-0.5 rounded border text-[10px] font-bold shrink-0 ${getStateClass(
+                    className={`px-2.5 py-1 rounded border text-xs font-bold shrink-0 ${getStateClass(
                       getNormalizedMesaState(selectedDoc, solicitacoes)
                     )}`}
                   >
@@ -876,35 +876,35 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-xl p-3">
+                <div className="grid grid-cols-2 gap-3 text-sm bg-slate-50 border border-slate-200 rounded-xl p-3.5">
                   <div>
-                    <p className="text-[10px] font-bold uppercase text-slate-400">Processo</p>
-                    <p className="font-mono font-bold text-slate-800 break-all">
+                    <p className="text-xs font-bold uppercase text-slate-500">Processo</p>
+                    <p className="font-mono font-bold text-slate-900 break-all">
                       {getDocumentProcessValue(selectedDoc) || '—'}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase text-slate-400">Município</p>
-                    <p className="font-bold text-slate-800">
+                    <p className="text-xs font-bold uppercase text-slate-500">Município</p>
+                    <p className="font-bold text-slate-900">
                       {getDocumentMunicipioValue(selectedDoc) || '—'}
                     </p>
                   </div>
                   <div className="col-span-2">
-                    <p className="text-[10px] font-bold uppercase text-slate-400">Barragem(ns)</p>
-                    <p className="font-semibold text-slate-800">
+                    <p className="text-xs font-bold uppercase text-slate-500">Barragem(ns)</p>
+                    <p className="font-semibold text-slate-900">
                       {getDocumentBarragemValue(selectedDoc) || 'Sem vínculo com barragem'}
                     </p>
                   </div>
                 </div>
 
                 {(selectedDoc as any).retificadoDeId && (
-                  <div className="p-2.5 rounded-xl border border-sky-200 bg-sky-50 text-xs text-sky-900">
+                  <div className="p-3 rounded-xl border border-sky-200 bg-sky-50 text-xs sm:text-sm text-sky-900">
                     <p className="font-bold">
                       Retificação auditável v{(selectedDoc as any).versaoRetificacao || 2} • Origem:{' '}
                       <span className="font-mono">{(selectedDoc as any).retificadoDeId}</span>
                     </p>
                     {(selectedDoc as any).retificacaoJustificativa && (
-                      <p className="mt-0.5 text-[11px]">
+                      <p className="mt-1 text-xs sm:text-sm">
                         Justificativa: {(selectedDoc as any).retificacaoJustificativa}
                       </p>
                     )}
@@ -912,8 +912,8 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
                 )}
 
                 {!canUserEditDraft(selectedDoc, currentActor) && (
-                  <div className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[11px] text-slate-600 flex items-start gap-2">
-                    <Lock size={14} className="shrink-0 mt-0.5 text-slate-500" />
+                  <div className="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm text-slate-700 flex items-start gap-2">
+                    <Lock size={15} className="shrink-0 mt-0.5 text-slate-500" />
                     <span>
                       {selectedDoc.status === 'Concluído'
                         ? 'Documento concluído protegido contra edição silenciosa. Para alterar, abra uma retificação auditável.'
@@ -926,18 +926,18 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenDocument(selectedDoc, true)}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer"
                   >
-                    <Eye size={13} />
+                    <Eye size={14} />
                     <span>Visualizar</span>
                   </button>
                   {canUserEditDraft(selectedDoc, currentActor) && (
                     <button
                       type="button"
                       onClick={() => onOpenDocument(selectedDoc, false)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] rounded-lg bg-emerald-600 hover:bg-emerald-700 text-xs sm:text-sm font-bold text-white cursor-pointer"
                     >
-                      <Edit size={13} />
+                      <Edit size={14} />
                       <span>Editar rascunho</span>
                     </button>
                   )}
@@ -945,9 +945,9 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setRectifyTarget(selectedDoc)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-xs font-bold text-white cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] rounded-lg bg-amber-600 hover:bg-amber-700 text-xs sm:text-sm font-bold text-white cursor-pointer"
                     >
-                      <RefreshCw size={13} />
+                      <RefreshCw size={14} />
                       <span>Retificar</span>
                     </button>
                   )}
@@ -955,9 +955,9 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
                     <button
                       type="button"
                       onClick={() => setVistoriaTarget(selectedDoc)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-bold text-white cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] rounded-lg bg-slate-900 hover:bg-slate-800 text-xs sm:text-sm font-bold text-white cursor-pointer"
                     >
-                      <ClipboardList size={13} />
+                      <ClipboardList size={14} />
                       <span>Solicitar vistoria</span>
                     </button>
                   )}
@@ -965,25 +965,25 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
               </div>
 
               {/* Linked Fiscaliza Requests */}
-              <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-2.5">
+              <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-                    <FileCheck size={14} className="text-emerald-600" />
+                  <h4 className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                    <FileCheck size={15} className="text-emerald-600" />
                     <span>Solicitações vinculadas (Fiscaliza)</span>
                   </h4>
-                  <span className="text-[11px] font-bold text-slate-500 tabular-nums">
+                  <span className="text-xs font-bold text-slate-600 tabular-nums">
                     {selectedDocRequests.length}
                   </span>
                 </div>
 
                 {solicitacoesError && (
-                  <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2">
+                  <p className="text-xs sm:text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2.5">
                     {solicitacoesError}
                   </p>
                 )}
 
                 {selectedDocRequests.length === 0 ? (
-                  <p className="text-xs text-slate-500">
+                  <p className="text-sm text-slate-600">
                     Nenhuma solicitação de vistoria vinculada a este documento ou barragem/processo.
                   </p>
                 ) : (
@@ -991,21 +991,21 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
                     {selectedDocRequests.map((sol) => (
                       <div
                         key={sol.id}
-                        className="p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs space-y-1"
+                        className="p-3 rounded-xl border border-slate-200 bg-slate-50 text-xs sm:text-sm space-y-1.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-bold text-slate-900 truncate">
                             {sol.nome_barragem || 'Barragem'}
                           </span>
-                          <span className="px-2 py-0.5 rounded border border-slate-200 bg-white text-[10px] font-bold text-slate-700 uppercase">
+                          <span className="px-2 py-0.5 rounded border border-slate-300 bg-white text-xs font-bold text-slate-700 uppercase">
                             {sol.status || 'solicitada'}
                           </span>
                         </div>
                         {sol.relato && (
-                          <p className="text-[11px] text-slate-600">Solicitação: {sol.relato}</p>
+                          <p className="text-xs sm:text-sm text-slate-700">Solicitação: {sol.relato}</p>
                         )}
                         {sol.observacao_campo && (
-                          <p className="text-[11px] text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-1.5">
+                          <p className="text-xs sm:text-sm text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-lg p-2">
                             Resposta de campo: {sol.observacao_campo}
                           </p>
                         )}
@@ -1032,7 +1032,7 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
               />
             </>
           ) : (
-            <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center text-xs text-slate-500">
+            <div className="bg-white border border-slate-200 rounded-2xl p-6 text-center text-sm text-slate-600">
               Selecione um documento na lista para abrir a conferência contextual.
             </div>
           )}
@@ -1045,21 +1045,21 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
                 Ações entre sistemas — Indisponível (contrato pendente)
               </h4>
             </div>
-            <div className="space-y-2 text-[11px] text-slate-600">
-              <div className="p-2.5 rounded-xl bg-white border border-slate-200">
+            <div className="space-y-2 text-xs text-slate-700">
+              <div className="p-3 rounded-xl bg-white border border-slate-200">
                 <p className="font-bold text-slate-800">
                   Classifica CSB — Solicitar análise: <span className="text-amber-700">Indisponível</span>
                 </p>
-                <p className="mt-0.5">
+                <p className="mt-1 leading-relaxed">
                   Contrato pendente: a integração atual com o Classifica é somente leitura (consulta PostgREST); não há endpoint confirmado para criação/envio de solicitações de classificação.
                 </p>
               </div>
-              <div className="p-2.5 rounded-xl bg-white border border-slate-200">
+              <div className="p-3 rounded-xl bg-white border border-slate-200">
                 <p className="font-bold text-slate-800">
                   Caixa de Entrada/Saída cross-system e Redistribuição (<span className="font-mono">GERAL</span>):{' '}
                   <span className="text-amber-700">Indisponível</span>
                 </p>
-                <p className="mt-0.5">
+                <p className="mt-1 leading-relaxed">
                   Contratos pendentes: listagem de usuários ativos para perfis não-administradores, roteamento de caixa compartilhada cross-system e aprovação remota de revisão cadastral no Administra não possuem rotas confirmadas neste repositório.
                 </p>
               </div>

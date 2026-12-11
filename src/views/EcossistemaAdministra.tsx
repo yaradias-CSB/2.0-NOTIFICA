@@ -920,19 +920,19 @@ export const EcossistemaAdministra: React.FC = () => {
       <div className="bg-slate-900 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 text-white shadow-xl border border-slate-800 relative overflow-hidden">
         <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5 sm:gap-6">
-          <div className="space-y-2 max-w-3xl">
+          <div className="space-y-2.5 max-w-3xl">
             <div className="flex items-center gap-2 flex-wrap">
-              <span className="px-2.5 sm:px-3 py-1 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-[10px] font-black uppercase tracking-widest rounded-lg">
+              <span className="px-3 py-1 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold uppercase tracking-wider rounded-lg">
                 Arquitetura Federada CSB
               </span>
-              <span className="px-2.5 sm:px-3 py-1 bg-slate-800 border border-slate-700 text-slate-300 text-[10px] font-bold uppercase tracking-wider rounded-lg">
+              <span className="px-3 py-1 bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold uppercase tracking-wider rounded-lg">
                 Leitura Integrada • Administra, Classifica, Fiscaliza &amp; Notifica
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight">
               Ecossistema CSB &amp; Base <span className="text-emerald-400">Administra Barragens</span>
             </h1>
-            <p className="text-xs md:text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-slate-200 leading-relaxed">
               Leitura unificada de <strong>Empreendedor</strong>, <strong>Barragem Cadastrada</strong> e{' '}
               <strong>Responsável Técnico</strong> diretamente dos sistemas integrados (<strong>Administra</strong>,{' '}
               <strong>Classifica</strong>, <strong>Fiscaliza</strong> e <strong>Notifica</strong>), com importação
@@ -945,9 +945,9 @@ export const EcossistemaAdministra: React.FC = () => {
               type="button"
               onClick={() => handlePullIntegratedSystems()}
               disabled={isPullingExternal}
-              className="px-4 py-2.5 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-sky-600/20 transition-all disabled:opacity-50"
+              className="min-h-[40px] px-4 py-2.5 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-sky-600/20 transition-all disabled:opacity-50 cursor-pointer"
             >
-              <Download size={14} className={isPullingExternal ? 'animate-bounce' : ''} />
+              <Download size={15} className={isPullingExternal ? 'animate-bounce' : ''} />
               {isPullingExternal ? 'Puxando Sistemas...' : 'Puxar dos Demais Sistemas'}
             </button>
             {canEdit && (
@@ -955,9 +955,9 @@ export const EcossistemaAdministra: React.FC = () => {
                 type="button"
                 onClick={handleSyncExistingLocalDocs}
                 disabled={isSyncingExisting}
-                className="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-bold flex items-center gap-2 transition-colors disabled:opacity-50"
+                className="min-h-[40px] px-4 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-xs font-bold flex items-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
               >
-                <RefreshCw size={14} className={isSyncingExisting ? 'animate-spin' : ''} />
+                <RefreshCw size={15} className={isSyncingExisting ? 'animate-spin' : ''} />
                 Sincronizar Docs do Notifica
               </button>
             )}
@@ -965,9 +965,9 @@ export const EcossistemaAdministra: React.FC = () => {
               type="button"
               onClick={() => refreshEcosystem()}
               disabled={loading}
-              className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-emerald-600/20 transition-all"
+              className="min-h-[40px] px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-emerald-600/20 transition-all cursor-pointer"
             >
-              <Database size={14} />
+              <Database size={15} />
               Atualizar Base
             </button>
           </div>
@@ -981,17 +981,17 @@ export const EcossistemaAdministra: React.FC = () => {
               setActiveTab('empreendedores');
               setSystemFilter('TODOS');
             }}
-            className={`text-left rounded-2xl p-3.5 transition-all cursor-pointer border ${
+            className={`text-left rounded-2xl p-4 transition-all cursor-pointer border ${
               activeTab === 'empreendedores' && systemFilter === 'TODOS'
                 ? 'bg-emerald-500/15 border-emerald-400/60 ring-1 ring-emerald-400/30'
                 : 'bg-slate-800/60 hover:bg-slate-800 border-slate-700/80 hover:border-slate-500'
             }`}
           >
-            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Empreendedor</p>
-            <div className="flex items-baseline gap-2 mt-0.5">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-300">Empreendedor</p>
+            <div className="flex items-baseline gap-2 mt-1">
               <p className="text-2xl font-black text-white">{empreendedores.length}</p>
               {externalEmpreendedores.length > 0 && (
-                <span className="text-[11px] font-bold text-sky-300">
+                <span className="text-xs font-bold text-sky-300">
                   +{externalEmpreendedores.length} externos
                 </span>
               )}
@@ -1003,17 +1003,17 @@ export const EcossistemaAdministra: React.FC = () => {
               setActiveTab('barragens');
               setSystemFilter('TODOS');
             }}
-            className={`text-left rounded-2xl p-3.5 transition-all cursor-pointer border ${
+            className={`text-left rounded-2xl p-4 transition-all cursor-pointer border ${
               activeTab === 'barragens' && systemFilter === 'TODOS'
                 ? 'bg-emerald-500/15 border-emerald-400/60 ring-1 ring-emerald-400/30'
                 : 'bg-slate-800/60 hover:bg-slate-800 border-slate-700/80 hover:border-slate-500'
             }`}
           >
-            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Barragem Cadastrada</p>
-            <div className="flex items-baseline gap-2 mt-0.5">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-300">Barragem Cadastrada</p>
+            <div className="flex items-baseline gap-2 mt-1">
               <p className="text-2xl font-black text-white">{barragens.length}</p>
               {externalBarragens.length > 0 && (
-                <span className="text-[11px] font-bold text-sky-300">
+                <span className="text-xs font-bold text-sky-300">
                   +{externalBarragens.length} externas
                 </span>
               )}
@@ -1025,17 +1025,17 @@ export const EcossistemaAdministra: React.FC = () => {
               setActiveTab('rts');
               setSystemFilter('TODOS');
             }}
-            className={`text-left rounded-2xl p-3.5 transition-all cursor-pointer border ${
+            className={`text-left rounded-2xl p-4 transition-all cursor-pointer border ${
               activeTab === 'rts' && systemFilter === 'TODOS'
                 ? 'bg-emerald-500/15 border-emerald-400/60 ring-1 ring-emerald-400/30'
                 : 'bg-slate-800/60 hover:bg-slate-800 border-slate-700/80 hover:border-slate-500'
             }`}
           >
-            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">Responsável Técnico</p>
-            <div className="flex items-baseline gap-2 mt-0.5">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-300">Responsável Técnico</p>
+            <div className="flex items-baseline gap-2 mt-1">
               <p className="text-2xl font-black text-white">{responsaveisTecnicos.length}</p>
               {externalResponsaveisTecnicos.length > 0 && (
-                <span className="text-[11px] font-bold text-sky-300">
+                <span className="text-xs font-bold text-sky-300">
                   +{externalResponsaveisTecnicos.length} externos
                 </span>
               )}
@@ -1053,22 +1053,22 @@ export const EcossistemaAdministra: React.FC = () => {
                 });
               });
             }}
-            className={`text-left rounded-2xl p-3.5 transition-all cursor-pointer border ${
+            className={`text-left rounded-2xl p-4 transition-all cursor-pointer border ${
               activeTab === 'integracao' && systemFilter === 'TODOS'
                 ? 'bg-emerald-500/15 border-emerald-400/60 ring-1 ring-emerald-400/30'
                 : 'bg-slate-800/60 hover:bg-slate-800 border-slate-700/80 hover:border-slate-500'
             }`}
           >
-            <p className="text-[10px] font-black uppercase tracking-widest text-slate-400">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-300">
               Produtos no Ecossistema
             </p>
-            <p className="text-2xl font-black text-emerald-400 mt-0.5">{allEcosystemProducts.length}</p>
+            <p className="text-2xl font-black text-emerald-400 mt-1">{allEcosystemProducts.length}</p>
           </button>
         </div>
 
         {/* Aviso de bloqueio temporário de escrita no Administra */}
-        <div className="relative z-10 mt-5 rounded-2xl border border-amber-400/40 bg-amber-500/15 px-4 py-3 text-xs text-amber-100 flex items-start gap-2.5">
-          <AlertCircle size={16} className="shrink-0 mt-0.5 text-amber-300" />
+        <div className="relative z-10 mt-5 rounded-2xl border border-amber-400/40 bg-amber-500/15 px-4 py-3 text-sm text-amber-100 flex items-start gap-2.5 leading-relaxed">
+          <AlertCircle size={18} className="shrink-0 mt-0.5 text-amber-300" />
           <span>
             <strong>Modo somente leitura para cadastros no Administra:</strong> criações, edições, vínculos de ART e exclusões na base central do Administra estão temporariamente bloqueados até a liberação da API oficial de escrita com validação híbrida. A consulta de empreendedores, barragens e RTs permanece funcionando normalmente.
           </span>
@@ -1107,15 +1107,15 @@ export const EcossistemaAdministra: React.FC = () => {
                     }
                   }
                 }}
-                className={`w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-xs transition-all cursor-pointer ${
+                className={`w-full min-h-[52px] text-left flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border text-xs transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-slate-800 border-sky-400 ring-1 ring-sky-400/40'
                     : 'bg-slate-800/80 hover:bg-slate-800 border-slate-700/80 hover:border-slate-500'
                 }`}
               >
                 <div className="min-w-0">
-                  <p className="font-black text-white truncate">{ECOSYSTEM_SYSTEM_LABELS[conn.systemId].shortName}</p>
-                  <p className="text-[10px] text-slate-400 truncate">
+                  <p className="font-black text-white text-sm truncate">{ECOSYSTEM_SYSTEM_LABELS[conn.systemId].shortName}</p>
+                  <p className="text-xs text-slate-300 truncate mt-0.5">
                     {diag?.authDenied
                       ? 'Permissão RLS negada'
                       : conn.mode === 'remote-configured'
@@ -1131,7 +1131,7 @@ export const EcossistemaAdministra: React.FC = () => {
                       ? 'bg-amber-400'
                       : conn.mode === 'remote-configured'
                         ? 'bg-emerald-400'
-                        : 'bg-slate-500'
+                        : 'bg-slate-400'
                   }`}
                 />
               </button>
@@ -1147,48 +1147,48 @@ export const EcossistemaAdministra: React.FC = () => {
             <button
               type="button"
               onClick={() => setActiveTab('empreendedores')}
-              className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all ${
+              className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer ${
                 activeTab === 'empreendedores'
                   ? 'bg-emerald-600 text-white shadow-md'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
-              <Building2 size={14} /> Empreendedor ({combinedEmpreendedores.length})
+              <Building2 size={15} /> Empreendedor ({combinedEmpreendedores.length})
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('barragens')}
-              className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all ${
+              className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer ${
                 activeTab === 'barragens'
                   ? 'bg-emerald-600 text-white shadow-md'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
-              <Waves size={14} /> Barragem Cadastrada ({combinedBarragens.length})
+              <Waves size={15} /> Barragem Cadastrada ({combinedBarragens.length})
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('rts')}
-              className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all ${
+              className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer ${
                 activeTab === 'rts'
                   ? 'bg-emerald-600 text-white shadow-md'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
-              <UserCheck size={14} /> Responsável Técnico ({combinedRTs.length})
+              <UserCheck size={15} /> Responsável Técnico ({combinedRTs.length})
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('integracao')}
-              className={`px-4 py-2 rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 transition-all ${
+              className={`min-h-[40px] px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer ${
                 activeTab === 'integracao'
                   ? 'bg-emerald-600 text-white shadow-md'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  : 'text-slate-700 hover:bg-slate-100'
               }`}
             >
-              <GitPullRequest size={14} /> Solicitações &amp; Integração
+              <GitPullRequest size={15} /> Solicitações &amp; Integração
               {pendingIncomingCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-md bg-amber-400 text-slate-900 text-[10px] font-black">
+                <span className="px-2 py-0.5 rounded-md bg-amber-400 text-slate-900 text-xs font-black">
                   {pendingIncomingCount}
                 </span>
               )}
@@ -1197,13 +1197,13 @@ export const EcossistemaAdministra: React.FC = () => {
 
           <div className="flex flex-wrap items-center gap-2">
             <div className="relative flex-1 md:w-64">
-              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Filtrar registros..."
-                className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:border-emerald-600 outline-none shadow-xs"
+                className="w-full min-h-[40px] pl-10 pr-4 py-2 bg-white border border-slate-300 rounded-xl text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:border-emerald-600 outline-none shadow-xs"
               />
             </div>
 
@@ -1212,9 +1212,9 @@ export const EcossistemaAdministra: React.FC = () => {
                 type="button"
                 onClick={handleBatchImportTab}
                 disabled={isBatchImporting}
-                className="px-3.5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm shrink-0 disabled:opacity-50"
+                className="min-h-[40px] px-3.5 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm shrink-0 disabled:opacity-50 cursor-pointer"
               >
-                <Download size={14} /> Importar {unimportedCountInTab} p/ Administra
+                <Download size={15} /> Importar {unimportedCountInTab} p/ Administra
               </button>
             )}
 
@@ -1222,7 +1222,7 @@ export const EcossistemaAdministra: React.FC = () => {
               <button
                 type="button"
                 onClick={openNewEmpreendedor}
-                className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm shrink-0"
+                className="min-h-[40px] px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm shrink-0 cursor-pointer"
               >
                 <Plus size={15} /> Novo Empreendedor
               </button>
@@ -1231,7 +1231,7 @@ export const EcossistemaAdministra: React.FC = () => {
               <button
                 type="button"
                 onClick={openNewBarragem}
-                className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm shrink-0"
+                className="min-h-[40px] px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm shrink-0 cursor-pointer"
               >
                 <Plus size={15} /> Nova Barragem
               </button>
@@ -1240,7 +1240,7 @@ export const EcossistemaAdministra: React.FC = () => {
               <button
                 type="button"
                 onClick={openNewRT}
-                className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 shadow-sm shrink-0"
+                className="min-h-[40px] px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-sm shrink-0 cursor-pointer"
               >
                 <Plus size={15} /> Novo RT
               </button>
@@ -1251,7 +1251,7 @@ export const EcossistemaAdministra: React.FC = () => {
         {/* Origin System Filter Bar */}
         <div className="flex flex-wrap items-center justify-between gap-3 bg-white px-4 py-2.5 rounded-2xl border border-slate-200 shadow-xs">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 mr-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-600 mr-1">
               Origem dos Dados:
             </span>
             {(['TODOS', 'ADMINISTRA', 'CLASSIFICA', 'FISCALIZA', 'NOTIFICA'] as const).map((sys) => (
@@ -1259,10 +1259,10 @@ export const EcossistemaAdministra: React.FC = () => {
                 key={sys}
                 type="button"
                 onClick={() => setSystemFilter(sys)}
-                className={`px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-wider transition-colors ${
+                className={`min-h-[34px] px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
                   systemFilter === sys
                     ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 }`}
               >
                 {sys === 'TODOS' ? 'Todos os Sistemas' : ECOSYSTEM_SYSTEM_LABELS[sys].shortName}
@@ -1270,7 +1270,7 @@ export const EcossistemaAdministra: React.FC = () => {
             ))}
           </div>
 
-          <div className="flex items-center gap-2 text-[11px] text-slate-500">
+          <div className="flex items-center gap-2 text-xs text-slate-600">
             {lastExternalSyncAt && (
               <span>
                 Última leitura integrada: <strong>{new Date(lastExternalSyncAt).toLocaleTimeString('pt-BR')}</strong>
@@ -1282,9 +1282,9 @@ export const EcossistemaAdministra: React.FC = () => {
                 handlePullIntegratedSystems(systemFilter === 'TODOS' ? undefined : systemFilter)
               }
               disabled={isPullingExternal}
-              className="px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 font-bold flex items-center gap-1 disabled:opacity-50"
+              className="min-h-[34px] px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 font-bold text-xs flex items-center gap-1.5 disabled:opacity-50 cursor-pointer"
             >
-              <RefreshCw size={12} className={isPullingExternal ? 'animate-spin' : ''} />
+              <RefreshCw size={13} className={isPullingExternal ? 'animate-spin' : ''} />
               Puxar {systemFilter === 'TODOS' ? 'Todos' : ECOSYSTEM_SYSTEM_LABELS[systemFilter].shortName}
             </button>
           </div>
@@ -1295,12 +1295,12 @@ export const EcossistemaAdministra: React.FC = () => {
       {activeTab === 'empreendedores' && (
         <div className="space-y-4">
           {filteredEmpreendedores.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-12 text-center space-y-2">
-              <Building2 size={32} className="mx-auto text-slate-300" />
-              <p className="text-sm font-bold text-slate-600">
+            <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-12 text-center space-y-2.5">
+              <Building2 size={32} className="mx-auto text-slate-400" />
+              <p className="text-base font-bold text-slate-700">
                 Nenhum empreendedor localizado para o filtro atual.
               </p>
-              <p className="text-xs text-slate-400">
+              <p className="text-sm text-slate-600">
                 Clique em <strong>Puxar dos Demais Sistemas</strong> para buscar no Classifica e Fiscaliza ou
                 cadastre um novo empreendedor aqui.
               </p>
@@ -1324,39 +1324,39 @@ export const EcossistemaAdministra: React.FC = () => {
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span
-                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase border ${SYSTEM_BADGE_CLASSES[emp.sourceSystem]}`}
+                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[emp.sourceSystem]}`}
                             >
-                              {editable ? <ShieldCheck size={11} /> : <Lock size={11} />}
+                              {editable ? <ShieldCheck size={12} /> : <Lock size={12} />}
                               Origem: {ECOSYSTEM_SYSTEM_LABELS[emp.sourceSystem].shortName}
                             </span>
                             <span
-                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase border ${
+                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-black uppercase border ${
                                 linkedBarragens.length > 0
                                   ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                                  : 'bg-slate-100 text-slate-600 border-slate-200'
+                                  : 'bg-slate-100 text-slate-700 border-slate-300'
                               }`}
                             >
-                              <Waves size={11} />
+                              <Waves size={12} />
                               {linkedBarragens.length > 0
                                 ? `Barragem vinculada: Sim (${linkedBarragens.length})`
                                 : 'Barragem vinculada: Não (0)'}
                             </span>
                             {isExternalPreview && (
                               <span
-                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold ${
+                                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold ${
                                   alreadyInAdministra
-                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                    : 'bg-sky-50 text-sky-700 border border-sky-200'
+                                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                    : 'bg-sky-50 text-sky-800 border border-sky-200'
                                 }`}
                               >
                                 {alreadyInAdministra ? 'Já vinculado ao Administra' : 'Lido de sistema integrado'}
                               </span>
                             )}
                           </div>
-                          <h3 className="text-base font-black text-slate-900 mt-1.5">{emp.nome}</h3>
+                          <h3 className="text-base font-black text-slate-900 mt-2">{emp.nome}</h3>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="px-2.5 py-1 bg-slate-100 rounded-lg text-[11px] font-bold text-slate-700">
+                          <span className="px-2.5 py-1 bg-slate-100 rounded-lg text-xs font-bold text-slate-700">
                             {emp.cpfCnpj || 'S/Doc'}
                           </span>
                           <button
@@ -1370,49 +1370,49 @@ export const EcossistemaAdministra: React.FC = () => {
                                 linkedProducts,
                               })
                             }
-                            className="p-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-colors"
+                            className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-colors"
                           >
-                            <Eye size={15} />
+                            <Eye size={16} />
                           </button>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2 text-xs text-slate-600 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                      <div className="grid grid-cols-2 gap-2.5 text-sm text-slate-700 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
                         <div>
-                          <span className="block text-[9px] font-black uppercase text-slate-400">
+                          <span className="block text-xs font-bold uppercase text-slate-600">
                             Município/UF
                           </span>
-                          <span className="font-bold text-slate-700">
+                          <span className="font-bold text-slate-800">
                             {emp.municipio || '---'} / {emp.uf || 'MT'}
                           </span>
                         </div>
                         <div>
-                          <span className="block text-[9px] font-black uppercase text-slate-400">CAR/MT</span>
-                          <span className="font-bold text-slate-700">{emp.carMt || '---'}</span>
+                          <span className="block text-xs font-bold uppercase text-slate-600">CAR/MT</span>
+                          <span className="font-bold text-slate-800">{emp.carMt || '---'}</span>
                         </div>
                         <div>
-                          <span className="block text-[9px] font-black uppercase text-slate-400">
+                          <span className="block text-xs font-bold uppercase text-slate-600">
                             Barragens Vinculadas
                           </span>
-                          <span className="font-bold text-slate-700">
+                          <span className="font-bold text-slate-800">
                             {linkedBarragens.length > 0
                               ? `${linkedBarragens.length} ${linkedBarragens.length === 1 ? 'barragem' : 'barragens'}`
                               : 'Nenhuma'}
                           </span>
                         </div>
                         <div>
-                          <span className="block text-[9px] font-black uppercase text-slate-400">
+                          <span className="block text-xs font-bold uppercase text-slate-600">
                             Docs no Ecossistema
                           </span>
-                          <span className="font-bold text-slate-700">
+                          <span className="font-bold text-slate-800">
                             {linkedProducts.length > 0 ? `Sim (${linkedProducts.length})` : 'Nenhum (0)'}
                           </span>
                         </div>
                         <div className="col-span-2">
-                          <span className="block text-[9px] font-black uppercase text-slate-400">
+                          <span className="block text-xs font-bold uppercase text-slate-600">
                             Endereço
                           </span>
-                          <span className="font-semibold text-slate-700">
+                          <span className="font-semibold text-slate-800">
                             {[emp.logradouro, emp.numero, emp.bairro].filter(Boolean).join(', ') || '---'}
                           </span>
                         </div>
@@ -1420,7 +1420,7 @@ export const EcossistemaAdministra: React.FC = () => {
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
-                      <div className="flex flex-wrap items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
                         <button
                           type="button"
                           onClick={() =>
@@ -1431,9 +1431,9 @@ export const EcossistemaAdministra: React.FC = () => {
                               linkedProducts,
                             })
                           }
-                          className="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-bold flex items-center gap-1.5 transition-colors"
+                          className="px-3 py-2 min-h-[36px] rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold flex items-center gap-1.5 transition-colors"
                         >
-                          <Eye size={13} /> Detalhes ({linkedBarragens.length} bar • {linkedProducts.length} doc)
+                          <Eye size={14} /> Detalhes ({linkedBarragens.length} bar • {linkedProducts.length} doc)
                         </button>
                         <button
                           type="button"
@@ -1444,14 +1444,14 @@ export const EcossistemaAdministra: React.FC = () => {
                               products: linkedProducts,
                             })
                           }
-                          className="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-[11px] font-bold flex items-center gap-1.5 transition-colors"
+                          className="px-3 py-2 min-h-[36px] rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold flex items-center gap-1.5 transition-colors"
                         >
-                          <FileCheck2 size={13} /> Produtos ({linkedProducts.length})
+                          <FileCheck2 size={14} /> Produtos ({linkedProducts.length})
                         </button>
                       </div>
 
                       {canEdit && (
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           {isExternalPreview ? (
                             <button
                               type="button"
@@ -1460,18 +1460,18 @@ export const EcossistemaAdministra: React.FC = () => {
                                 if (!res.success) toast.error(res.message || 'Erro ao puxar empreendedor.');
                                 else toast.success(`"${emp.nome}" puxado e salvo na base central do Administra!`);
                               }}
-                              className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5"
+                              className="px-3.5 py-2 min-h-[36px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
                             >
-                              <Download size={13} /> {alreadyInAdministra ? 'Atualizar no Administra' : 'Puxar para Administra'}
+                              <Download size={14} /> {alreadyInAdministra ? 'Atualizar no Administra' : 'Puxar para Administra'}
                             </button>
                           ) : editable ? (
                             <>
                               <button
                                 type="button"
                                 onClick={() => openEditEmpreendedor(emp)}
-                                className="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-[11px] font-bold flex items-center gap-1"
+                                className="px-3 py-2 min-h-[36px] rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5"
                               >
-                                <Edit3 size={13} /> Editar
+                                <Edit3 size={14} /> Editar
                               </button>
                               {canDelete && (
                                 <button
@@ -1488,9 +1488,9 @@ export const EcossistemaAdministra: React.FC = () => {
                                       },
                                     })
                                   }
-                                  className="px-3 py-1.5 rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-600 text-[11px] font-bold flex items-center gap-1"
+                                  className="px-3 py-2 min-h-[36px] rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-700 text-xs font-bold flex items-center gap-1.5"
                                 >
-                                  <Trash2 size={13} /> Excluir
+                                  <Trash2 size={14} /> Excluir
                                 </button>
                               )}
                             </>
@@ -1504,9 +1504,9 @@ export const EcossistemaAdministra: React.FC = () => {
                                   record: emp,
                                 })
                               }
-                              className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5"
+                              className="px-3.5 py-2 min-h-[36px] rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
                             >
-                              <GitPullRequest size={13} /> Solicitar Alteração
+                              <GitPullRequest size={14} /> Solicitar Alteração
                             </button>
                           )}
                         </div>
@@ -1524,12 +1524,12 @@ export const EcossistemaAdministra: React.FC = () => {
       {activeTab === 'barragens' && (
         <div className="space-y-4">
           {filteredBarragens.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-12 text-center space-y-2">
-              <Waves size={32} className="mx-auto text-slate-300" />
-              <p className="text-sm font-bold text-slate-600">
+            <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-12 text-center space-y-2.5">
+              <Waves size={32} className="mx-auto text-slate-400" />
+              <p className="text-base font-bold text-slate-700">
                 Nenhuma barragem cadastrada localizada para o filtro atual.
               </p>
-              <p className="text-xs text-slate-400">
+              <p className="text-sm text-slate-600">
                 Clique em <strong>Puxar dos Demais Sistemas</strong> para buscar barragens no Classifica e Fiscaliza
                 ou conclua um documento no Notifica CSB.
               </p>
@@ -1559,31 +1559,31 @@ export const EcossistemaAdministra: React.FC = () => {
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span
-                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase border ${SYSTEM_BADGE_CLASSES[bar.sourceSystem]}`}
+                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[bar.sourceSystem]}`}
                             >
-                              {editable ? <ShieldCheck size={11} /> : <Lock size={11} />}
+                              {editable ? <ShieldCheck size={12} /> : <Lock size={12} />}
                               Origem: {ECOSYSTEM_SYSTEM_LABELS[bar.sourceSystem].shortName}
                             </span>
                             {isExternalPreview && (
                               <span
-                                className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold ${
+                                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold ${
                                   alreadyInAdministra
-                                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                    : 'bg-sky-50 text-sky-700 border border-sky-200'
+                                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                    : 'bg-sky-50 text-sky-800 border border-sky-200'
                                 }`}
                               >
                                 {alreadyInAdministra ? 'Já vinculada ao Administra' : 'Lida de sistema integrado'}
                               </span>
                             )}
                           </div>
-                          <h3 className="text-base font-black text-slate-900 mt-1.5">
+                          <h3 className="text-base font-black text-slate-900 mt-2">
                             {bar.nomeBarragem}
                           </h3>
-                          <p className="text-xs font-semibold text-slate-600 mt-0.5 flex items-center gap-1.5">
-                            <Building2 size={12} className="text-slate-400 shrink-0" />
+                          <p className="text-sm font-semibold text-slate-600 mt-1 flex items-center gap-1.5">
+                            <Building2 size={14} className="text-slate-500 shrink-0" />
                             <span>
                               Empreendedor vinculado:{' '}
-                              <strong className={linkedEmpName ? 'text-slate-800' : 'text-slate-400'}>
+                              <strong className={linkedEmpName ? 'text-slate-800' : 'text-slate-600'}>
                                 {linkedEmpName || 'Não vinculado'}
                               </strong>
                               {linkedEmpDoc ? ` (${linkedEmpDoc})` : ''}
@@ -1592,7 +1592,7 @@ export const EcossistemaAdministra: React.FC = () => {
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
                           {bar.codigoSnisb && (
-                            <span className="px-2.5 py-1 bg-slate-100 rounded-lg text-[11px] font-bold text-slate-700">
+                            <span className="px-2.5 py-1 bg-slate-100 rounded-lg text-xs font-bold text-slate-700">
                               SNISB: {bar.codigoSnisb}
                             </span>
                           )}
@@ -1607,29 +1607,29 @@ export const EcossistemaAdministra: React.FC = () => {
                                 linkedProducts,
                               })
                             }
-                            className="p-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-colors"
+                            className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-colors"
                           >
-                            <Eye size={15} />
+                            <Eye size={16} />
                           </button>
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs bg-slate-50 p-3 rounded-2xl border border-slate-100">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
                         <div>
-                          <span className="block text-[9px] font-black uppercase text-slate-400">Município</span>
-                          <span className="font-bold text-slate-700">{bar.municipio || '---'}</span>
+                          <span className="block text-xs font-bold uppercase text-slate-600">Município</span>
+                          <span className="font-bold text-slate-800">{bar.municipio || '---'}</span>
                         </div>
                         <div>
-                          <span className="block text-[9px] font-black uppercase text-slate-400">DPA / CRI</span>
-                          <span className="font-bold text-slate-700">
+                          <span className="block text-xs font-bold uppercase text-slate-600">DPA / CRI</span>
+                          <span className="font-bold text-slate-800">
                             {bar.classificacaoDPA || '--'} / {bar.classificacaoCRI || '--'}
                           </span>
                         </div>
                         <div>
-                          <span className="block text-[9px] font-black uppercase text-slate-400">
+                          <span className="block text-xs font-bold uppercase text-slate-600">
                             Altura / Volume
                           </span>
-                          <span className="font-bold text-slate-700">
+                          <span className="font-bold text-slate-800">
                             {bar.altura ? `${bar.altura}m` : '--'} / {bar.volume ? `${bar.volume}hm³` : '--'}
                           </span>
                         </div>
@@ -1637,7 +1637,7 @@ export const EcossistemaAdministra: React.FC = () => {
                     </div>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
-                      <div className="flex flex-wrap items-center gap-1.5">
+                      <div className="flex flex-wrap items-center gap-2">
                         <button
                           type="button"
                           onClick={() =>
@@ -1648,9 +1648,9 @@ export const EcossistemaAdministra: React.FC = () => {
                               linkedProducts,
                             })
                           }
-                          className="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-bold flex items-center gap-1.5 transition-colors"
+                          className="px-3 py-2 min-h-[36px] rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold flex items-center gap-1.5 transition-colors"
                         >
-                          <Eye size={13} /> Detalhes
+                          <Eye size={14} /> Detalhes
                         </button>
                         <button
                           type="button"
@@ -1661,14 +1661,14 @@ export const EcossistemaAdministra: React.FC = () => {
                               products: linkedProducts,
                             })
                           }
-                          className="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-[11px] font-bold flex items-center gap-1.5 transition-colors"
+                          className="px-3 py-2 min-h-[36px] rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold flex items-center gap-1.5 transition-colors"
                         >
-                          <FileCheck2 size={13} /> Produtos ({linkedProducts.length})
+                          <FileCheck2 size={14} /> Produtos ({linkedProducts.length})
                         </button>
                       </div>
 
                       {canEdit && (
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           {isExternalPreview ? (
                             <button
                               type="button"
@@ -1677,18 +1677,18 @@ export const EcossistemaAdministra: React.FC = () => {
                                 if (!res.success) toast.error(res.message || 'Erro ao puxar barragem.');
                                 else toast.success(`Barragem "${bar.nomeBarragem}" puxada e salva no Administra!`);
                               }}
-                              className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5"
+                              className="px-3.5 py-2 min-h-[36px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
                             >
-                              <Download size={13} /> {alreadyInAdministra ? 'Atualizar no Administra' : 'Puxar para Administra'}
+                              <Download size={14} /> {alreadyInAdministra ? 'Atualizar no Administra' : 'Puxar para Administra'}
                             </button>
                           ) : editable ? (
                             <>
                               <button
                                 type="button"
                                 onClick={() => openEditBarragem(bar)}
-                                className="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-[11px] font-bold flex items-center gap-1"
+                                className="px-3 py-2 min-h-[36px] rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5"
                               >
-                                <Edit3 size={13} /> Editar
+                                <Edit3 size={14} /> Editar
                               </button>
                               {canDelete && (
                                 <button
@@ -1705,9 +1705,9 @@ export const EcossistemaAdministra: React.FC = () => {
                                       },
                                     })
                                   }
-                                  className="px-3 py-1.5 rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-600 text-[11px] font-bold flex items-center gap-1"
+                                  className="px-3 py-2 min-h-[36px] rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-700 text-xs font-bold flex items-center gap-1.5"
                                 >
-                                  <Trash2 size={13} /> Excluir
+                                  <Trash2 size={14} /> Excluir
                                 </button>
                               )}
                             </>
@@ -1721,9 +1721,9 @@ export const EcossistemaAdministra: React.FC = () => {
                                   record: bar,
                                 })
                               }
-                              className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5"
+                              className="px-3.5 py-2 min-h-[36px] rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
                             >
-                              <GitPullRequest size={13} /> Solicitar Alteração
+                              <GitPullRequest size={14} /> Solicitar Alteração
                             </button>
                           )}
                         </div>
@@ -1741,12 +1741,12 @@ export const EcossistemaAdministra: React.FC = () => {
       {activeTab === 'rts' && (
         <div className="space-y-4">
           {filteredRTs.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-12 text-center space-y-2">
-              <UserCheck size={32} className="mx-auto text-slate-300" />
-              <p className="text-sm font-bold text-slate-600">
+            <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-12 text-center space-y-2.5">
+              <UserCheck size={32} className="mx-auto text-slate-400" />
+              <p className="text-base font-bold text-slate-700">
                 Nenhum Responsável Técnico localizado para o filtro atual.
               </p>
-              <p className="text-xs text-slate-400">
+              <p className="text-sm text-slate-600">
                 Clique em <strong>Puxar dos Demais Sistemas</strong> ou vincule RTs ao salvar Pareceres e Ofícios.
               </p>
             </div>
@@ -1761,20 +1761,20 @@ export const EcossistemaAdministra: React.FC = () => {
                       isExternalPreview && !alreadyInAdministra ? 'border-sky-300 ring-1 ring-sky-100' : 'border-slate-200'
                     }`}
                   >
-                    <div className="space-y-2">
+                    <div className="space-y-2.5">
                       <div className="flex flex-wrap items-center gap-1.5">
                         <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase border ${SYSTEM_BADGE_CLASSES[rt.sourceSystem]}`}
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[rt.sourceSystem]}`}
                         >
-                          {editable ? <ShieldCheck size={11} /> : <Lock size={11} />}
+                          {editable ? <ShieldCheck size={12} /> : <Lock size={12} />}
                           Origem: {ECOSYSTEM_SYSTEM_LABELS[rt.sourceSystem].shortName}
                         </span>
                         {isExternalPreview && (
                           <span
-                            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold ${
+                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold ${
                               alreadyInAdministra
-                                ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                                : 'bg-sky-50 text-sky-700 border border-sky-200'
+                                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                : 'bg-sky-50 text-sky-800 border border-sky-200'
                             }`}
                           >
                             {alreadyInAdministra ? 'Já no Administra' : 'Sistema integrado'}
@@ -1782,12 +1782,12 @@ export const EcossistemaAdministra: React.FC = () => {
                         )}
                       </div>
                       <h3 className="text-base font-black text-slate-900">{rt.nome}</h3>
-                      <p className="text-xs font-bold text-slate-600">
+                      <p className="text-sm font-bold text-slate-700">
                         {rt.formacaoProfissional || 'Formação não informada'}
                       </p>
-                      <p className="text-xs text-slate-500">
-                        Registro: <strong>{rt.registroProfissional || '---'}</strong> • CPF:{' '}
-                        <strong>{rt.cpf || '---'}</strong>
+                      <p className="text-sm text-slate-600">
+                        Registro: <strong className="text-slate-800">{rt.registroProfissional || '---'}</strong> • CPF:{' '}
+                        <strong className="text-slate-800">{rt.cpf || '---'}</strong>
                       </p>
                       {(rt.art || (rt.artsVinculadas && rt.artsVinculadas.length > 0)) && (
                         <div className="pt-1 flex flex-wrap gap-1.5">
@@ -1801,7 +1801,7 @@ export const EcossistemaAdministra: React.FC = () => {
                             .map((entry, idx) => (
                               <span
                                 key={`${rt.id}-art-${idx}`}
-                                className="inline-flex items-center px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold"
+                                className="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold"
                                 title={entry.barragemNome || undefined}
                               >
                                 ART: {entry.art}
@@ -1813,7 +1813,7 @@ export const EcossistemaAdministra: React.FC = () => {
                     </div>
 
                     {canEdit && (
-                      <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                      <div className="flex flex-wrap justify-end gap-2 pt-3 border-t border-slate-100">
                         {isExternalPreview ? (
                           <button
                             type="button"
@@ -1822,18 +1822,18 @@ export const EcossistemaAdministra: React.FC = () => {
                               if (!res.success) toast.error(res.message || 'Erro ao puxar RT.');
                               else toast.success(`"${rt.nome}" puxado e salvo na base central do Administra!`);
                             }}
-                            className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5"
+                            className="px-3.5 py-2 min-h-[36px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
                           >
-                            <Download size={13} /> {alreadyInAdministra ? 'Atualizar no Administra' : 'Puxar para Administra'}
+                            <Download size={14} /> {alreadyInAdministra ? 'Atualizar no Administra' : 'Puxar para Administra'}
                           </button>
                         ) : editable ? (
                           <>
                             <button
                               type="button"
                               onClick={() => openEditRT(rt)}
-                              className="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 text-[11px] font-bold flex items-center gap-1"
+                              className="px-3 py-2 min-h-[36px] rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5"
                             >
-                              <Edit3 size={13} /> Editar
+                              <Edit3 size={14} /> Editar
                             </button>
                             {canDelete && (
                               <button
@@ -1850,9 +1850,9 @@ export const EcossistemaAdministra: React.FC = () => {
                                     },
                                   })
                                 }
-                                className="px-3 py-1.5 rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-600 text-[11px] font-bold flex items-center gap-1"
+                                className="px-3 py-2 min-h-[36px] rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-700 text-xs font-bold flex items-center gap-1.5"
                               >
-                                <Trash2 size={13} /> Excluir
+                                <Trash2 size={14} /> Excluir
                               </button>
                             )}
                           </>
@@ -1866,9 +1866,9 @@ export const EcossistemaAdministra: React.FC = () => {
                                 record: rt,
                               })
                             }
-                            className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-black uppercase tracking-wider flex items-center gap-1.5"
+                            className="px-3.5 py-2 min-h-[36px] rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
                           >
-                            <GitPullRequest size={13} /> Solicitar Alteração
+                            <GitPullRequest size={14} /> Solicitar Alteração
                           </button>
                         )}
                       </div>
@@ -1886,8 +1886,8 @@ export const EcossistemaAdministra: React.FC = () => {
         <div className="space-y-8">
           {/* Ecosystem Systems Topology */}
           <div className="space-y-3">
-            <h2 className="text-sm font-black uppercase tracking-widest text-slate-500 flex items-center gap-2">
-              <Globe size={15} className="text-emerald-600" /> Sistemas do Ecossistema CSB &amp; Leitura Remota
+            <h2 className="text-sm font-black uppercase tracking-widest text-slate-700 flex items-center gap-2">
+              <Globe size={16} className="text-emerald-600" /> Sistemas do Ecossistema CSB &amp; Leitura Remota
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               {connections.map((conn) => {
@@ -1902,19 +1902,19 @@ export const EcossistemaAdministra: React.FC = () => {
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between gap-2 mb-2">
+                      <div className="flex items-center justify-between gap-2 mb-2.5">
                         <span
-                          className={`px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase border ${SYSTEM_BADGE_CLASSES[conn.systemId]}`}
+                          className={`px-2.5 py-0.5 rounded-lg text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[conn.systemId]}`}
                         >
                           {conn.systemId}
                         </span>
                         <span
-                          className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
+                          className={`px-2.5 py-0.5 rounded-md text-xs font-bold ${
                             diag?.authDenied
                               ? 'bg-amber-100 text-amber-800'
                               : conn.mode === 'remote-configured'
                                 ? 'bg-emerald-100 text-emerald-800'
-                                : 'bg-slate-100 text-slate-600'
+                                : 'bg-slate-100 text-slate-700'
                           }`}
                         >
                           {diag?.authDenied
@@ -1924,47 +1924,47 @@ export const EcossistemaAdministra: React.FC = () => {
                               : 'Chave Pendente'}
                         </span>
                       </div>
-                      <h3 className="text-sm font-black text-slate-900">{conn.name}</h3>
-                      <p className="text-xs text-slate-600 mt-1 leading-relaxed">{conn.role}</p>
+                      <h3 className="text-base font-black text-slate-900">{conn.name}</h3>
+                      <p className="text-sm text-slate-600 mt-1 leading-relaxed">{conn.role}</p>
 
                       {diag && diag.remoteConfigured && (
-                        <div className="mt-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-[11px] text-slate-700 space-y-0.5">
+                        <div className="mt-3 p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 space-y-1">
                           <div className="flex justify-between">
                             <span>Empreendedores lidos:</span>
-                            <strong>{diag.empreendedoresCount}</strong>
+                            <strong className="text-slate-900">{diag.empreendedoresCount}</strong>
                           </div>
                           <div className="flex justify-between">
                             <span>Barragens lidas:</span>
-                            <strong>{diag.barragensCount}</strong>
+                            <strong className="text-slate-900">{diag.barragensCount}</strong>
                           </div>
                           <div className="flex justify-between">
                             <span>RTs lidos:</span>
-                            <strong>{diag.rtsCount}</strong>
+                            <strong className="text-slate-900">{diag.rtsCount}</strong>
                           </div>
                           <div className="flex justify-between">
                             <span>Produtos/Docs lidos:</span>
-                            <strong>{diag.productsCount}</strong>
+                            <strong className="text-slate-900">{diag.productsCount}</strong>
                           </div>
                         </div>
                       )}
 
                       {diag?.authDenied && (
-                        <div className="mt-2 p-2 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800 flex items-start gap-1.5">
-                          <AlertCircle size={13} className="shrink-0 mt-0.5" />
+                        <div className="mt-2.5 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-1.5 leading-relaxed">
+                          <AlertCircle size={14} className="shrink-0 mt-0.5" />
                           <span>Leitura bloqueada por RLS. Configure a chave Service Role no servidor.</span>
                         </div>
                       )}
                     </div>
 
-                    <div className="pt-2 border-t border-slate-200/70 flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-bold text-slate-500">
+                    <div className="pt-2.5 border-t border-slate-200/80 flex items-center justify-between gap-2">
+                      <span className="text-xs font-bold text-slate-600">
                         {conn.isCurrentSystem ? 'Escrita direta local' : 'Leitura federada'}
                       </span>
                       <button
                         type="button"
                         onClick={() => handlePullIntegratedSystems(conn.systemId)}
                         disabled={isPullingExternal || conn.mode !== 'remote-configured'}
-                        className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[10px] font-black uppercase tracking-wider disabled:opacity-40"
+                        className="px-3 py-1.5 min-h-[34px] rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-black uppercase tracking-wider disabled:opacity-40"
                       >
                         Ler Agora
                       </button>
@@ -1977,21 +1977,21 @@ export const EcossistemaAdministra: React.FC = () => {
 
           {/* Products read from Administra catalog / Classifica / Fiscaliza */}
           <div id="ecosystem-products-section" className="space-y-3">
-            <h2 className="text-sm font-black uppercase tracking-widest text-slate-500 flex items-center gap-2">
-              <FileCheck2 size={15} className="text-sky-600" /> Documentos &amp; Produtos Catalogados no Ecossistema ({filteredExternalProducts.length})
+            <h2 className="text-sm font-black uppercase tracking-widest text-slate-700 flex items-center gap-2">
+              <FileCheck2 size={16} className="text-sky-600" /> Documentos &amp; Produtos Catalogados no Ecossistema ({filteredExternalProducts.length})
             </h2>
             {filteredExternalProducts.length === 0 ? (
               <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-8 text-center space-y-2">
-                <p className="text-sm font-bold text-slate-600">
+                <p className="text-base font-bold text-slate-700">
                   Nenhum documento externo lido dos sistemas integrados no momento.
                 </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-sm text-slate-600">
                   Use <strong>Puxar dos Demais Sistemas</strong> após configurar as credenciais de acesso dos
                   sistemas Classifica e Fiscaliza nas variáveis de ambiente do servidor.
                 </p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
                 {filteredExternalProducts.slice(0, 150).map((prod, idx) => (
                   <div
                     key={`${prod.systemId}-${prod.id}-${idx}`}
@@ -1999,29 +1999,30 @@ export const EcossistemaAdministra: React.FC = () => {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-black uppercase border ${SYSTEM_BADGE_CLASSES[prod.systemId]}`}
+                        className={`px-2.5 py-0.5 rounded text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[prod.systemId]}`}
                       >
                         {ECOSYSTEM_SYSTEM_LABELS[prod.systemId].shortName}
                       </span>
-                      <span className="text-[11px] font-bold text-slate-500">
+                      <span className="text-xs font-bold text-slate-600">
                         {prod.dataEmissao || 'Sem data'}
                       </span>
                     </div>
-                    <p className="text-xs font-black text-slate-900">
+                    <p className="text-sm font-black text-slate-900">
                       {prod.tipoDocumento} {prod.numeroDocumento ? `• ${prod.numeroDocumento}` : ''}
                     </p>
                     {prod.empreendedorNome && (
-                      <p className="text-[11px] text-slate-600 truncate">
+                      <p className="text-xs text-slate-700 truncate">
                         Empreendedor: <strong>{prod.empreendedorNome}</strong>
                       </p>
                     )}
                     {prod.barragemNome && (
-                      <p className="text-[11px] text-slate-600 truncate">
+                      <p className="text-xs text-slate-700 truncate">
                         Barragem: <strong>{prod.barragemNome}</strong>
                       </p>
                     )}
-                    <p className="text-[10px] text-slate-500">
-                      Processo: <strong>{prod.processo || '---'}</strong> • Status: <strong>{prod.status || '---'}</strong>
+                    <p className="text-xs text-slate-600">
+                      Processo: <strong className="text-slate-800">{prod.processo || '---'}</strong> • Status:{' '}
+                      <strong className="text-slate-800">{prod.status || '---'}</strong>
                     </p>
                   </div>
                 ))}
@@ -2032,19 +2033,19 @@ export const EcossistemaAdministra: React.FC = () => {
           {/* Change Requests Queue */}
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <h2 className="text-sm font-black uppercase tracking-widest text-slate-500 flex items-center gap-2">
-                <GitPullRequest size={15} className="text-amber-600" /> Fila de Solicitações de Alteração
+              <h2 className="text-sm font-black uppercase tracking-widest text-slate-700 flex items-center gap-2">
+                <GitPullRequest size={16} className="text-amber-600" /> Fila de Solicitações de Alteração
               </h2>
-              <div className="flex gap-1.5 bg-white p-1 rounded-xl border border-slate-200">
+              <div className="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-xl border border-slate-200">
                 {(['TODAS', 'PENDENTE', 'APROVADA', 'REPROVADA'] as const).map((status) => (
                   <button
                     key={status}
                     type="button"
                     onClick={() => setRequestStatusFilter(status)}
-                    className={`px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider transition-colors ${
+                    className={`px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-black uppercase tracking-wider transition-colors ${
                       requestStatusFilter === status
                         ? 'bg-slate-900 text-white'
-                        : 'text-slate-600 hover:bg-slate-100'
+                        : 'text-slate-700 hover:bg-slate-100'
                     }`}
                   >
                     {status}
@@ -2054,12 +2055,12 @@ export const EcossistemaAdministra: React.FC = () => {
             </div>
 
             {filteredRequests.length === 0 ? (
-              <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-10 text-center space-y-2">
-                <GitPullRequest size={28} className="mx-auto text-slate-300" />
-                <p className="text-sm font-bold text-slate-600">
+              <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-10 text-center space-y-2.5">
+                <GitPullRequest size={28} className="mx-auto text-slate-400" />
+                <p className="text-base font-bold text-slate-700">
                   Nenhuma solicitação de alteração registrada.
                 </p>
-                <p className="text-xs text-slate-400">
+                <p className="text-sm text-slate-600">
                   Quando um analista solicitar alteração em um registro pertencente a outro sistema,
                   a solicitação aparecerá aqui para aprovação ou reprovação pelo sistema de origem.
                 </p>
@@ -2077,10 +2078,10 @@ export const EcossistemaAdministra: React.FC = () => {
                       className="bg-white rounded-3xl border border-slate-200 p-5 shadow-xs space-y-4"
                     >
                       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
-                        <div className="space-y-1">
+                        <div className="space-y-1.5">
                           <div className="flex items-center gap-2 flex-wrap">
                             <span
-                              className={`px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase ${
+                              className={`px-2.5 py-0.5 rounded-lg text-xs font-black uppercase ${
                                 req.status === 'PENDENTE'
                                   ? 'bg-amber-100 text-amber-800'
                                   : req.status === 'APROVADA'
@@ -2090,51 +2091,51 @@ export const EcossistemaAdministra: React.FC = () => {
                             >
                               {req.status}
                             </span>
-                            <span className="text-[10px] font-black uppercase text-slate-500">
+                            <span className="text-xs font-black uppercase text-slate-600">
                               {req.targetType}
                             </span>
-                            <span className="text-[11px] font-bold text-slate-600 flex items-center gap-1">
+                            <span className="text-xs font-bold text-slate-700 flex items-center gap-1">
                               {ECOSYSTEM_SYSTEM_LABELS[req.requestingSystem].shortName}
-                              <ArrowRight size={11} />
+                              <ArrowRight size={12} />
                               {ECOSYSTEM_SYSTEM_LABELS[req.targetOwnerSystem].shortName}
                             </span>
                           </div>
                           <h3 className="text-base font-black text-slate-900">{req.targetLabel}</h3>
-                          <p className="text-xs text-slate-500">
-                            Solicitado por <strong>{req.requestedByName}</strong> em{' '}
+                          <p className="text-sm text-slate-600">
+                            Solicitado por <strong className="text-slate-800">{req.requestedByName}</strong> em{' '}
                             {new Date(req.createdAt).toLocaleString('pt-BR')}
                           </p>
                         </div>
 
                         {req.status === 'PENDENTE' && req.targetOwnerSystem !== CURRENT_SYSTEM_ID && (
-                          <span className="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold border border-slate-200">
+                          <span className="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200">
                             Aguardando analista/adm de{' '}
                             {ECOSYSTEM_SYSTEM_LABELS[req.targetOwnerSystem].name}
                           </span>
                         )}
                       </div>
 
-                      <div className="p-3 rounded-2xl bg-slate-50 border border-slate-100 text-xs text-slate-700">
-                        <strong className="uppercase text-[10px] tracking-wider text-slate-500 block mb-1">
+                      <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-sm text-slate-700 leading-relaxed">
+                        <strong className="uppercase text-xs tracking-wider text-slate-600 block mb-1">
                           Justificativa Técnica:
                         </strong>
                         {req.justification}
                       </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                         {proposedKeys.map((key) => (
                           <div
                             key={key}
-                            className="p-3 rounded-2xl border border-slate-200 bg-white text-xs space-y-1"
+                            className="p-3.5 rounded-2xl border border-slate-200 bg-white text-sm space-y-1"
                           >
-                            <span className="text-[10px] font-black uppercase text-slate-400 block">
+                            <span className="text-xs font-bold uppercase text-slate-600 block">
                               {key}
                             </span>
                             <div className="flex items-center gap-2 flex-wrap">
-                              <span className="line-through text-rose-600">
+                              <span className="line-through text-rose-700">
                                 {String(req.currentSnapshot?.[key] || '(vazio)')}
                               </span>
-                              <ArrowRight size={12} className="text-emerald-600" />
+                              <ArrowRight size={14} className="text-emerald-600" />
                               <span className="font-bold text-emerald-700">
                                 {String(req.proposedChanges?.[key] || '(vazio)')}
                               </span>
@@ -2144,8 +2145,8 @@ export const EcossistemaAdministra: React.FC = () => {
                       </div>
 
                       {req.status !== 'PENDENTE' && (
-                        <div className="text-xs text-slate-600 pt-2 border-t border-slate-100">
-                          Analisado por <strong>{req.reviewedByName}</strong>
+                        <div className="text-sm text-slate-600 pt-2 border-t border-slate-100">
+                          Analisado por <strong className="text-slate-800">{req.reviewedByName}</strong>
                           {req.reviewedAt
                             ? ` em ${new Date(req.reviewedAt).toLocaleString('pt-BR')}`
                             : ''}
@@ -2158,7 +2159,7 @@ export const EcossistemaAdministra: React.FC = () => {
                           {reviewingRequestId === req.id ? (
                             <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                <div className="px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 flex items-center">
+                                <div className="px-3.5 py-2.5 min-h-[42px] bg-slate-100 border border-slate-200 rounded-xl text-sm font-bold text-slate-700 flex items-center">
                                   Revisor autenticado: {sessionReviewerName}
                                 </div>
                                 <input
@@ -2166,30 +2167,30 @@ export const EcossistemaAdministra: React.FC = () => {
                                   value={reviewNotes}
                                   onChange={(e) => setReviewNotes(e.target.value)}
                                   placeholder="Parecer / observação da análise (opcional)"
-                                  className="px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-800"
+                                  className="px-3.5 py-2.5 min-h-[42px] bg-white border border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                                 />
                               </div>
                               <div className="flex flex-wrap justify-end gap-2">
                                 <button
                                   type="button"
                                   onClick={() => setReviewingRequestId(null)}
-                                  className="px-3 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-600 bg-white"
+                                  className="px-4 py-2 min-h-[38px] rounded-xl border border-slate-300 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50"
                                 >
                                   Cancelar
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => handleReviewSubmit(req, 'REPROVADA')}
-                                  className="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
+                                  className="px-4 py-2 min-h-[38px] rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
                                 >
-                                  <XCircle size={13} /> Reprovar
+                                  <XCircle size={14} /> Reprovar
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => handleReviewSubmit(req, 'APROVADA')}
-                                  className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
+                                  className="px-4 py-2 min-h-[38px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
                                 >
-                                  <CheckCircle2 size={13} /> Aprovar Alteração
+                                  <CheckCircle2 size={14} /> Aprovar Alteração
                                 </button>
                               </div>
                             </div>
@@ -2198,7 +2199,7 @@ export const EcossistemaAdministra: React.FC = () => {
                               <button
                                 type="button"
                                 onClick={() => setReviewingRequestId(req.id)}
-                                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider"
+                                className="px-4 py-2.5 min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider"
                               >
                                 Analisar (Aprovar / Reprovar)
                               </button>
@@ -2219,41 +2220,42 @@ export const EcossistemaAdministra: React.FC = () => {
       {productsModal.isOpen && (
         <div className="fixed inset-0 z-[120] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden">
-            <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
-              <h3 className="font-black text-sm tracking-tight">{productsModal.title}</h3>
+            <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
+              <h3 className="font-black text-base tracking-tight">{productsModal.title}</h3>
               <button
                 type="button"
                 onClick={() => setProductsModal({ isOpen: false, title: '', products: [] })}
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg"
+                aria-label="Fechar janela"
+                className="min-w-[38px] min-h-[38px] flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
             <div className="p-6 overflow-y-auto space-y-3">
               {productsModal.products.length === 0 ? (
-                <p className="text-sm text-slate-500 text-center py-6">
+                <p className="text-sm text-slate-600 text-center py-6">
                   Nenhum produto localizado no ecossistema para este registro até o momento.
                 </p>
               ) : (
                 productsModal.products.map((prod, idx) => (
                   <div
                     key={`${prod.systemId}-${prod.id}-${idx}`}
-                    className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-1"
+                    className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`px-2 py-0.5 rounded text-[10px] font-black uppercase border ${SYSTEM_BADGE_CLASSES[prod.systemId]}`}
+                        className={`px-2.5 py-0.5 rounded text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[prod.systemId]}`}
                       >
                         {ECOSYSTEM_SYSTEM_LABELS[prod.systemId].name}
                       </span>
-                      <span className="text-xs font-bold text-slate-500">
+                      <span className="text-xs font-bold text-slate-600">
                         {prod.dataEmissao || 'Sem data'}
                       </span>
                     </div>
                     <p className="text-sm font-black text-slate-900">
                       {prod.tipoDocumento} {prod.numeroDocumento ? `• ${prod.numeroDocumento}` : ''}
                     </p>
-                    <p className="text-xs text-slate-600">
+                    <p className="text-sm text-slate-700">
                       Processo: <strong>{prod.processo || '---'}</strong> • Status:{' '}
                       <strong>{prod.status || '---'}</strong>
                     </p>
@@ -2271,56 +2273,57 @@ export const EcossistemaAdministra: React.FC = () => {
           <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden">
             <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 block">
+                <span className="text-xs font-black uppercase tracking-widest text-emerald-400 block">
                   Detalhes do Empreendedor
                 </span>
-                <h3 className="font-black text-base tracking-tight truncate">{empDetailModal.emp.nome}</h3>
+                <h3 className="font-black text-lg tracking-tight truncate">{empDetailModal.emp.nome}</h3>
               </div>
               <button
                 type="button"
                 onClick={() =>
                   setEmpDetailModal({ isOpen: false, emp: null, linkedBarragens: [], linkedProducts: [] })
                 }
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg shrink-0"
+                aria-label="Fechar detalhes do empreendedor"
+                className="min-w-[38px] min-h-[38px] flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 rounded-xl shrink-0 transition-colors"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
 
             <div className="p-6 overflow-y-auto space-y-6">
               {/* Empreendedor info */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm">
                 <div>
-                  <span className="block text-[9px] font-black uppercase text-slate-400">CPF / CNPJ</span>
+                  <span className="block text-xs font-bold uppercase text-slate-600">CPF / CNPJ</span>
                   <span className="font-bold text-slate-800">{empDetailModal.emp.cpfCnpj || '---'}</span>
                 </div>
                 <div>
-                  <span className="block text-[9px] font-black uppercase text-slate-400">Município / UF</span>
+                  <span className="block text-xs font-bold uppercase text-slate-600">Município / UF</span>
                   <span className="font-bold text-slate-800">
                     {empDetailModal.emp.municipio || '---'} / {empDetailModal.emp.uf || 'MT'}
                   </span>
                 </div>
                 <div>
-                  <span className="block text-[9px] font-black uppercase text-slate-400">CAR / MT</span>
+                  <span className="block text-xs font-bold uppercase text-slate-600">CAR / MT</span>
                   <span className="font-bold text-slate-800 break-words">{empDetailModal.emp.carMt || '---'}</span>
                 </div>
                 <div>
-                  <span className="block text-[9px] font-black uppercase text-slate-400">Telefone</span>
+                  <span className="block text-xs font-bold uppercase text-slate-600">Telefone</span>
                   <span className="font-bold text-slate-800">{empDetailModal.emp.telefone || '---'}</span>
                 </div>
                 <div>
-                  <span className="block text-[9px] font-black uppercase text-slate-400">E-mail</span>
+                  <span className="block text-xs font-bold uppercase text-slate-600">E-mail</span>
                   <span className="font-bold text-slate-800 break-all">{empDetailModal.emp.email || '---'}</span>
                 </div>
                 <div>
-                  <span className="block text-[9px] font-black uppercase text-slate-400">Sistema Origem</span>
+                  <span className="block text-xs font-bold uppercase text-slate-600">Sistema Origem</span>
                   <span className="font-bold text-slate-800">
                     {ECOSYSTEM_SYSTEM_LABELS[empDetailModal.emp.sourceSystem].shortName}
                   </span>
                 </div>
                 <div className="sm:col-span-2 md:col-span-3">
-                  <span className="block text-[9px] font-black uppercase text-slate-400">Endereço Completo</span>
-                  <span className="font-semibold text-slate-700">
+                  <span className="block text-xs font-bold uppercase text-slate-600">Endereço Completo</span>
+                  <span className="font-semibold text-slate-800">
                     {[
                       empDetailModal.emp.logradouro,
                       empDetailModal.emp.numero,
@@ -2336,15 +2339,15 @@ export const EcossistemaAdministra: React.FC = () => {
 
               {/* Linked Dams */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-black uppercase tracking-widest text-slate-600 flex items-center gap-2">
-                    <Waves size={15} className="text-emerald-600" /> Barragens Vinculadas ({empDetailModal.linkedBarragens.length})
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h4 className="text-xs font-black uppercase tracking-widest text-slate-700 flex items-center gap-2">
+                    <Waves size={16} className="text-emerald-600" /> Barragens Vinculadas ({empDetailModal.linkedBarragens.length})
                   </h4>
                   <span
-                    className={`px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase ${
+                    className={`px-2.5 py-0.5 rounded-lg text-xs font-black uppercase ${
                       empDetailModal.linkedBarragens.length > 0
                         ? 'bg-emerald-100 text-emerald-800'
-                        : 'bg-slate-100 text-slate-600'
+                        : 'bg-slate-100 text-slate-700'
                     }`}
                   >
                     {empDetailModal.linkedBarragens.length > 0 ? 'Possui vínculo' : 'Sem barragem vinculada'}
@@ -2352,7 +2355,7 @@ export const EcossistemaAdministra: React.FC = () => {
                 </div>
 
                 {empDetailModal.linkedBarragens.length === 0 ? (
-                  <div className="p-5 rounded-2xl border border-dashed border-slate-300 text-center text-xs text-slate-500">
+                  <div className="p-5 rounded-2xl border border-dashed border-slate-300 text-center text-sm text-slate-600">
                     Nenhuma barragem cadastrada vinculada a este empreendedor.
                   </div>
                 ) : (
@@ -2360,56 +2363,56 @@ export const EcossistemaAdministra: React.FC = () => {
                     {empDetailModal.linkedBarragens.map((bar) => (
                       <div
                         key={`detail-bar-${bar.sourceSystem}-${bar.id}`}
-                        className="p-4 rounded-2xl border border-slate-200 bg-white shadow-xs space-y-2"
+                        className="p-4 rounded-2xl border border-slate-200 bg-white shadow-xs space-y-2.5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <p className="text-sm font-black text-slate-900">{bar.nomeBarragem}</p>
+                          <p className="text-base font-black text-slate-900">{bar.nomeBarragem}</p>
                           <div className="flex items-center gap-1.5">
                             {bar.codigoSnisb && (
-                              <span className="px-2 py-0.5 rounded bg-slate-100 text-[10px] font-bold text-slate-700">
+                              <span className="px-2.5 py-0.5 rounded bg-slate-100 text-xs font-bold text-slate-700">
                                 SNISB: {bar.codigoSnisb}
                               </span>
                             )}
                             <span
-                              className={`px-2 py-0.5 rounded text-[10px] font-black uppercase border ${SYSTEM_BADGE_CLASSES[bar.sourceSystem]}`}
+                              className={`px-2.5 py-0.5 rounded text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[bar.sourceSystem]}`}
                             >
                               {ECOSYSTEM_SYSTEM_LABELS[bar.sourceSystem].shortName}
                             </span>
                           </div>
                         </div>
 
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] text-slate-600">
+                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-sm text-slate-700">
                           <div>
-                            <span className="block text-[9px] font-black uppercase text-slate-400">Município</span>
-                            <strong className="text-slate-800">{bar.municipio || '---'}</strong>
+                            <span className="block text-xs font-bold uppercase text-slate-600">Município</span>
+                            <strong className="text-slate-900">{bar.municipio || '---'}</strong>
                           </div>
                           <div>
-                            <span className="block text-[9px] font-black uppercase text-slate-400">Curso d&apos;Água</span>
-                            <strong className="text-slate-800">{bar.cursoAguaBarrado || '---'}</strong>
+                            <span className="block text-xs font-bold uppercase text-slate-600">Curso d&apos;Água</span>
+                            <strong className="text-slate-900">{bar.cursoAguaBarrado || '---'}</strong>
                           </div>
                           <div>
-                            <span className="block text-[9px] font-black uppercase text-slate-400">DPA / CRI</span>
-                            <strong className="text-slate-800">
+                            <span className="block text-xs font-bold uppercase text-slate-600">DPA / CRI</span>
+                            <strong className="text-slate-900">
                               {bar.classificacaoDPA || '--'} / {bar.classificacaoCRI || '--'}
                             </strong>
                           </div>
                           <div>
-                            <span className="block text-[9px] font-black uppercase text-slate-400">Altura / Volume</span>
-                            <strong className="text-slate-800">
+                            <span className="block text-xs font-bold uppercase text-slate-600">Altura / Volume</span>
+                            <strong className="text-slate-900">
                               {bar.altura ? `${bar.altura}m` : '--'} / {bar.volume ? `${bar.volume}hm³` : '--'}
                             </strong>
                           </div>
                           <div>
-                            <span className="block text-[9px] font-black uppercase text-slate-400">Processo</span>
-                            <strong className="text-slate-800">{bar.processoReferencia || '---'}</strong>
+                            <span className="block text-xs font-bold uppercase text-slate-600">Processo</span>
+                            <strong className="text-slate-900">{bar.processoReferencia || '---'}</strong>
                           </div>
                           <div>
-                            <span className="block text-[9px] font-black uppercase text-slate-400">Situação</span>
-                            <strong className="text-slate-800">{bar.situacaoEmpreendimento || '---'}</strong>
+                            <span className="block text-xs font-bold uppercase text-slate-600">Situação</span>
+                            <strong className="text-slate-900">{bar.situacaoEmpreendimento || '---'}</strong>
                           </div>
                           <div className="col-span-2">
-                            <span className="block text-[9px] font-black uppercase text-slate-400">Coordenadas GMS</span>
-                            <strong className="text-slate-800">
+                            <span className="block text-xs font-bold uppercase text-slate-600">Coordenadas GMS</span>
+                            <strong className="text-slate-900">
                               {bar.coordenadasGMS
                                 ? `${bar.coordenadasGMS.lat.g}°${bar.coordenadasGMS.lat.m}'${bar.coordenadasGMS.lat.s}"S • ${bar.coordenadasGMS.long.g}°${bar.coordenadasGMS.long.m}'${bar.coordenadasGMS.long.s}"W`
                                 : '---'}
@@ -2424,15 +2427,15 @@ export const EcossistemaAdministra: React.FC = () => {
 
               {/* Linked Ecosystem Documents */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-black uppercase tracking-widest text-slate-600 flex items-center gap-2">
-                    <FileText size={15} className="text-sky-600" /> Documentos Emitidos nos Ecossistemas ({empDetailModal.linkedProducts.length})
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h4 className="text-xs font-black uppercase tracking-widest text-slate-700 flex items-center gap-2">
+                    <FileText size={16} className="text-sky-600" /> Documentos Emitidos nos Ecossistemas ({empDetailModal.linkedProducts.length})
                   </h4>
                   <span
-                    className={`px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase ${
+                    className={`px-2.5 py-0.5 rounded-lg text-xs font-black uppercase ${
                       empDetailModal.linkedProducts.length > 0
                         ? 'bg-sky-100 text-sky-800'
-                        : 'bg-slate-100 text-slate-600'
+                        : 'bg-slate-100 text-slate-700'
                     }`}
                   >
                     {empDetailModal.linkedProducts.length > 0 ? 'Possui documentos emitidos' : 'Sem documentos'}
@@ -2440,30 +2443,30 @@ export const EcossistemaAdministra: React.FC = () => {
                 </div>
 
                 {empDetailModal.linkedProducts.length === 0 ? (
-                  <div className="p-5 rounded-2xl border border-dashed border-slate-300 text-center text-xs text-slate-500">
+                  <div className="p-5 rounded-2xl border border-dashed border-slate-300 text-center text-sm text-slate-600">
                     Nenhum documento emitido localizado nos sistemas do ecossistema para este empreendedor ou suas barragens.
                   </div>
                 ) : (
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     {empDetailModal.linkedProducts.map((prod, idx) => (
                       <div
                         key={`emp-prod-${prod.systemId}-${prod.id}-${idx}`}
-                        className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-1"
+                        className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-1.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-black uppercase border ${SYSTEM_BADGE_CLASSES[prod.systemId]}`}
+                            className={`px-2.5 py-0.5 rounded text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[prod.systemId]}`}
                           >
                             {ECOSYSTEM_SYSTEM_LABELS[prod.systemId].name}
                           </span>
-                          <span className="text-[11px] font-bold text-slate-500">
+                          <span className="text-xs font-bold text-slate-600">
                             {prod.dataEmissao || 'Sem data'}
                           </span>
                         </div>
-                        <p className="text-xs font-black text-slate-900">
+                        <p className="text-sm font-black text-slate-900">
                           {prod.tipoDocumento} {prod.numeroDocumento ? `• ${prod.numeroDocumento}` : ''}
                         </p>
-                        <p className="text-[11px] text-slate-600">
+                        <p className="text-sm text-slate-700">
                           Processo: <strong>{prod.processo || '---'}</strong> • Status:{' '}
                           <strong>{prod.status || '---'}</strong>
                           {prod.barragemNome ? ` • Barragem: ${prod.barragemNome}` : ''}
@@ -2482,12 +2485,12 @@ export const EcossistemaAdministra: React.FC = () => {
       {barDetailModal.isOpen && barDetailModal.bar && (
         <div className="fixed inset-0 z-[120] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
           <div className="bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 max-w-3xl w-full max-h-[92dvh] flex flex-col overflow-hidden">
-            <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
+            <div className="px-4 sm:px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
               <div className="min-w-0">
-                <span className="text-[10px] font-black uppercase tracking-widest text-emerald-400 block">
+                <span className="text-xs font-black uppercase tracking-widest text-emerald-400 block">
                   Detalhes da Barragem Cadastrada
                 </span>
-                <h3 className="font-black text-base tracking-tight truncate">{barDetailModal.bar.nomeBarragem}</h3>
+                <h3 className="font-black text-lg tracking-tight truncate">{barDetailModal.bar.nomeBarragem}</h3>
               </div>
               <button
                 type="button"
@@ -2499,28 +2502,29 @@ export const EcossistemaAdministra: React.FC = () => {
                     linkedProducts: [],
                   })
                 }
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg shrink-0"
+                aria-label="Fechar detalhes da barragem"
+                className="min-w-[38px] min-h-[38px] flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 rounded-xl shrink-0 transition-colors"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
 
             <div className="p-4 sm:p-6 overflow-y-auto space-y-6">
               {/* Linked Empreendedor */}
-              <div className="space-y-2">
-                <h4 className="text-xs font-black uppercase tracking-widest text-slate-600 flex items-center gap-2">
-                  <Building2 size={15} className="text-indigo-600" /> Empreendedor Vinculado
+              <div className="space-y-2.5">
+                <h4 className="text-xs font-black uppercase tracking-widest text-slate-700 flex items-center gap-2">
+                  <Building2 size={16} className="text-indigo-600" /> Empreendedor Vinculado
                 </h4>
                 {barDetailModal.linkedEmpreendedor || barDetailModal.bar.empreendedorNome ? (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 p-4 rounded-2xl bg-indigo-50/50 border border-indigo-200 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 p-4 rounded-2xl bg-indigo-50/50 border border-indigo-200 text-sm">
                     <div className="sm:col-span-2">
-                      <span className="block text-[9px] font-black uppercase text-slate-400">Nome / Razão Social</span>
+                      <span className="block text-xs font-bold uppercase text-slate-600">Nome / Razão Social</span>
                       <span className="font-black text-slate-900">
                         {barDetailModal.linkedEmpreendedor?.nome || barDetailModal.bar.empreendedorNome}
                       </span>
                     </div>
                     <div>
-                      <span className="block text-[9px] font-black uppercase text-slate-400">CPF / CNPJ</span>
+                      <span className="block text-xs font-bold uppercase text-slate-600">CPF / CNPJ</span>
                       <span className="font-bold text-slate-800">
                         {barDetailModal.linkedEmpreendedor?.cpfCnpj || barDetailModal.bar.empreendedorCpfCnpj || '---'}
                       </span>
@@ -2528,20 +2532,20 @@ export const EcossistemaAdministra: React.FC = () => {
                     {barDetailModal.linkedEmpreendedor && (
                       <>
                         <div>
-                          <span className="block text-[9px] font-black uppercase text-slate-400">Município / UF</span>
+                          <span className="block text-xs font-bold uppercase text-slate-600">Município / UF</span>
                           <span className="font-bold text-slate-800">
                             {barDetailModal.linkedEmpreendedor.municipio || '---'} /{' '}
                             {barDetailModal.linkedEmpreendedor.uf || 'MT'}
                           </span>
                         </div>
                         <div>
-                          <span className="block text-[9px] font-black uppercase text-slate-400">CAR / MT</span>
+                          <span className="block text-xs font-bold uppercase text-slate-600">CAR / MT</span>
                           <span className="font-bold text-slate-800 break-words">
                             {barDetailModal.linkedEmpreendedor.carMt || '---'}
                           </span>
                         </div>
                         <div>
-                          <span className="block text-[9px] font-black uppercase text-slate-400">Telefone</span>
+                          <span className="block text-xs font-bold uppercase text-slate-600">Telefone</span>
                           <span className="font-bold text-slate-800">
                             {barDetailModal.linkedEmpreendedor.telefone || '---'}
                           </span>
@@ -2550,70 +2554,70 @@ export const EcossistemaAdministra: React.FC = () => {
                     )}
                   </div>
                 ) : (
-                  <div className="p-4 rounded-2xl border border-dashed border-slate-300 text-xs text-slate-500">
+                  <div className="p-4 rounded-2xl border border-dashed border-slate-300 text-sm text-slate-600">
                     Nenhum empreendedor vinculado a esta barragem.
                   </div>
                 )}
               </div>
 
               {/* Technical Info of Barragem */}
-              <div className="space-y-2">
-                <h4 className="text-xs font-black uppercase tracking-widest text-slate-600 flex items-center gap-2">
-                  <Waves size={15} className="text-emerald-600" /> Características da Barragem
+              <div className="space-y-2.5">
+                <h4 className="text-xs font-black uppercase tracking-widest text-slate-700 flex items-center gap-2">
+                  <Waves size={16} className="text-emerald-600" /> Características da Barragem
                 </h4>
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3.5 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm">
                   <div>
-                    <span className="block text-[9px] font-black uppercase text-slate-400">Código SNISB</span>
+                    <span className="block text-xs font-bold uppercase text-slate-600">Código SNISB</span>
                     <span className="font-bold text-slate-800">{barDetailModal.bar.codigoSnisb || '---'}</span>
                   </div>
                   <div>
-                    <span className="block text-[9px] font-black uppercase text-slate-400">Município / UF</span>
+                    <span className="block text-xs font-bold uppercase text-slate-600">Município / UF</span>
                     <span className="font-bold text-slate-800">
                       {barDetailModal.bar.municipio || '---'} / {barDetailModal.bar.uf || 'MT'}
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[9px] font-black uppercase text-slate-400">Processo</span>
+                    <span className="block text-xs font-bold uppercase text-slate-600">Processo</span>
                     <span className="font-bold text-slate-800">{barDetailModal.bar.processoReferencia || '---'}</span>
                   </div>
                   <div>
-                    <span className="block text-[9px] font-black uppercase text-slate-400">Curso d&apos;Água Barrado</span>
+                    <span className="block text-xs font-bold uppercase text-slate-600">Curso d&apos;Água Barrado</span>
                     <span className="font-bold text-slate-800">{barDetailModal.bar.cursoAguaBarrado || '---'}</span>
                   </div>
                   <div>
-                    <span className="block text-[9px] font-black uppercase text-slate-400">Tipo / Uso</span>
+                    <span className="block text-xs font-bold uppercase text-slate-600">Tipo / Uso</span>
                     <span className="font-bold text-slate-800">
                       {barDetailModal.bar.tipoBarragem || '--'} / {barDetailModal.bar.usoPreponderante || '--'}
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[9px] font-black uppercase text-slate-400">Situação</span>
+                    <span className="block text-xs font-bold uppercase text-slate-600">Situação</span>
                     <span className="font-bold text-slate-800">
                       {barDetailModal.bar.situacaoEmpreendimento || '---'}
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[9px] font-black uppercase text-slate-400">Altura / Volume</span>
+                    <span className="block text-xs font-bold uppercase text-slate-600">Altura / Volume</span>
                     <span className="font-bold text-slate-800">
                       {barDetailModal.bar.altura ? `${barDetailModal.bar.altura}m` : '--'} /{' '}
                       {barDetailModal.bar.volume ? `${barDetailModal.bar.volume}hm³` : '--'}
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[9px] font-black uppercase text-slate-400">DPA / CRI</span>
+                    <span className="block text-xs font-bold uppercase text-slate-600">DPA / CRI</span>
                     <span className="font-bold text-slate-800">
                       {barDetailModal.bar.classificacaoDPA || '--'} / {barDetailModal.bar.classificacaoCRI || '--'}
                     </span>
                   </div>
                   <div>
-                    <span className="block text-[9px] font-black uppercase text-slate-400">Portaria / Parecer Classif.</span>
+                    <span className="block text-xs font-bold uppercase text-slate-600">Portaria / Parecer Classif.</span>
                     <span className="font-bold text-slate-800">
                       {barDetailModal.bar.portariaClassificacao || '--'} /{' '}
                       {barDetailModal.bar.parecerClassificacao || '--'}
                     </span>
                   </div>
                   <div className="col-span-2 sm:col-span-3">
-                    <span className="block text-[9px] font-black uppercase text-slate-400">Coordenadas GMS</span>
+                    <span className="block text-xs font-bold uppercase text-slate-600">Coordenadas GMS</span>
                     <span className="font-bold text-slate-800">
                       {barDetailModal.bar.coordenadasGMS
                         ? `${barDetailModal.bar.coordenadasGMS.lat.g}°${barDetailModal.bar.coordenadasGMS.lat.m}'${barDetailModal.bar.coordenadasGMS.lat.s}"S • ${barDetailModal.bar.coordenadasGMS.long.g}°${barDetailModal.bar.coordenadasGMS.long.m}'${barDetailModal.bar.coordenadasGMS.long.s}"W`
@@ -2625,15 +2629,15 @@ export const EcossistemaAdministra: React.FC = () => {
 
               {/* Linked Ecosystem Documents */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <h4 className="text-xs font-black uppercase tracking-widest text-slate-600 flex items-center gap-2">
-                    <FileText size={15} className="text-sky-600" /> Documentos Emitidos nos Ecossistemas ({barDetailModal.linkedProducts.length})
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  <h4 className="text-xs font-black uppercase tracking-widest text-slate-700 flex items-center gap-2">
+                    <FileText size={16} className="text-sky-600" /> Documentos Emitidos nos Ecossistemas ({barDetailModal.linkedProducts.length})
                   </h4>
                   <span
-                    className={`px-2.5 py-0.5 rounded-lg text-[10px] font-black uppercase ${
+                    className={`px-2.5 py-0.5 rounded-lg text-xs font-black uppercase ${
                       barDetailModal.linkedProducts.length > 0
                         ? 'bg-sky-100 text-sky-800'
-                        : 'bg-slate-100 text-slate-600'
+                        : 'bg-slate-100 text-slate-700'
                     }`}
                   >
                     {barDetailModal.linkedProducts.length > 0 ? 'Possui documentos emitidos' : 'Sem documentos'}
@@ -2641,30 +2645,30 @@ export const EcossistemaAdministra: React.FC = () => {
                 </div>
 
                 {barDetailModal.linkedProducts.length === 0 ? (
-                  <div className="p-5 rounded-2xl border border-dashed border-slate-300 text-center text-xs text-slate-500">
+                  <div className="p-5 rounded-2xl border border-dashed border-slate-300 text-center text-sm text-slate-600">
                     Nenhum documento emitido localizado nos sistemas do ecossistema para esta barragem.
                   </div>
                 ) : (
-                  <div className="space-y-2">
+                  <div className="space-y-2.5">
                     {barDetailModal.linkedProducts.map((prod, idx) => (
                       <div
                         key={`bar-prod-${prod.systemId}-${prod.id}-${idx}`}
-                        className="p-3.5 rounded-2xl border border-slate-200 bg-slate-50 space-y-1"
+                        className="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-1.5"
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`px-2 py-0.5 rounded text-[10px] font-black uppercase border ${SYSTEM_BADGE_CLASSES[prod.systemId]}`}
+                            className={`px-2.5 py-0.5 rounded text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[prod.systemId]}`}
                           >
                             {ECOSYSTEM_SYSTEM_LABELS[prod.systemId].name}
                           </span>
-                          <span className="text-[11px] font-bold text-slate-500">
+                          <span className="text-xs font-bold text-slate-600">
                             {prod.dataEmissao || 'Sem data'}
                           </span>
                         </div>
-                        <p className="text-xs font-black text-slate-900">
+                        <p className="text-sm font-black text-slate-900">
                           {prod.tipoDocumento} {prod.numeroDocumento ? `• ${prod.numeroDocumento}` : ''}
                         </p>
-                        <p className="text-[11px] text-slate-600">
+                        <p className="text-sm text-slate-700">
                           Processo: <strong>{prod.processo || '---'}</strong> • Status:{' '}
                           <strong>{prod.status || '---'}</strong>
                         </p>
@@ -2682,62 +2686,63 @@ export const EcossistemaAdministra: React.FC = () => {
       {empModalOpen && (
         <div className="fixed inset-0 z-[120] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
-            <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+            <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
               <h3 className="font-black text-base">
                 {empForm.id ? 'Editar Empreendedor (Administra)' : 'Novo Empreendedor (Administra)'}
               </h3>
               <button
                 type="button"
                 onClick={() => setEmpModalOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg"
+                aria-label="Fechar formulário de empreendedor"
+                className="min-w-[38px] min-h-[38px] flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
             <form onSubmit={handleSaveEmpreendedor} className="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="md:col-span-2 space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Nome / Razão Social *</label>
+              <div className="md:col-span-2 space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Nome / Razão Social *</label>
                 <input
                   type="text"
                   required
                   value={empForm.nome}
                   onChange={(e) => setEmpForm((p) => ({ ...p, nome: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">CPF / CNPJ</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">CPF / CNPJ</label>
                 <input
                   type="text"
                   value={empForm.cpfCnpj}
                   onChange={(e) => setEmpForm((p) => ({ ...p, cpfCnpj: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">CAR/MT</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">CAR/MT</label>
                 <input
                   type="text"
                   value={empForm.carMt}
                   onChange={(e) => setEmpForm((p) => ({ ...p, carMt: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Telefone</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Telefone</label>
                 <input
                   type="text"
                   value={empForm.telefone}
                   onChange={(e) => setEmpForm((p) => ({ ...p, telefone: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Município</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Município</label>
                 <select
                   value={empForm.municipio}
                   onChange={(e) => setEmpForm((p) => ({ ...p, municipio: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold bg-white"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800 bg-white"
                 >
                   {OPS_MUNICIPIOS.map((m) => (
                     <option key={m} value={m}>
@@ -2746,44 +2751,44 @@ export const EcossistemaAdministra: React.FC = () => {
                   ))}
                 </select>
               </div>
-              <div className="md:col-span-2 space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Logradouro</label>
+              <div className="md:col-span-2 space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Logradouro</label>
                 <input
                   type="text"
                   value={empForm.logradouro}
                   onChange={(e) => setEmpForm((p) => ({ ...p, logradouro: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Bairro</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Bairro</label>
                 <input
                   type="text"
                   value={empForm.bairro}
                   onChange={(e) => setEmpForm((p) => ({ ...p, bairro: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">CEP</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">CEP</label>
                 <input
                   type="text"
                   value={empForm.cep}
                   onChange={(e) => setEmpForm((p) => ({ ...p, cep: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="md:col-span-2 flex justify-end gap-2 pt-4 border-t border-slate-200">
+              <div className="md:col-span-2 flex justify-end gap-2.5 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setEmpModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600"
+                  className="px-4 py-2.5 min-h-[40px] rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider"
+                  className="px-5 py-2.5 min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider"
                 >
                   Salvar no Administra
                 </button>
@@ -2797,25 +2802,26 @@ export const EcossistemaAdministra: React.FC = () => {
       {barModalOpen && (
         <div className="fixed inset-0 z-[120] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden">
-            <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+            <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
               <h3 className="font-black text-base">
                 {barForm.id ? 'Editar Barragem (Administra)' : 'Nova Barragem (Administra)'}
               </h3>
               <button
                 type="button"
                 onClick={() => setBarModalOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg"
+                aria-label="Fechar formulário de barragem"
+                className="min-w-[38px] min-h-[38px] flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
             <form onSubmit={handleSaveBarragem} className="p-6 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="md:col-span-2 space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Empreendedor Vinculado</label>
+              <div className="md:col-span-2 space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Empreendedor Vinculado</label>
                 <select
                   value={barForm.empreendedorId}
                   onChange={(e) => setBarForm((p) => ({ ...p, empreendedorId: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold bg-white"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800 bg-white"
                 >
                   <option value="">Sem vínculo específico</option>
                   {empreendedores.map((emp) => (
@@ -2825,8 +2831,8 @@ export const EcossistemaAdministra: React.FC = () => {
                   ))}
                 </select>
               </div>
-              <div className="md:col-span-2 space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">
+              <div className="md:col-span-2 space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">
                   Nome da Barragem / Empreendimento *
                 </label>
                 <input
@@ -2834,24 +2840,24 @@ export const EcossistemaAdministra: React.FC = () => {
                   required
                   value={barForm.nomeBarragem}
                   onChange={(e) => setBarForm((p) => ({ ...p, nomeBarragem: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Código SNISB</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Código SNISB</label>
                 <input
                   type="text"
                   value={barForm.codigoSnisb}
                   onChange={(e) => setBarForm((p) => ({ ...p, codigoSnisb: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Município</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Município</label>
                 <select
                   value={barForm.municipio}
                   onChange={(e) => setBarForm((p) => ({ ...p, municipio: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold bg-white"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800 bg-white"
                 >
                   {OPS_MUNICIPIOS.map((m) => (
                     <option key={m} value={m}>
@@ -2860,12 +2866,12 @@ export const EcossistemaAdministra: React.FC = () => {
                   ))}
                 </select>
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Uso Preponderante</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Uso Preponderante</label>
                 <select
                   value={barForm.usoPreponderante}
                   onChange={(e) => setBarForm((p) => ({ ...p, usoPreponderante: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold bg-white"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800 bg-white"
                 >
                   <option value="">Selecione...</option>
                   {OPS_USO_PREPONDERANTE.map((u) => (
@@ -2875,12 +2881,12 @@ export const EcossistemaAdministra: React.FC = () => {
                   ))}
                 </select>
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Tipo de Barragem</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Tipo de Barragem</label>
                 <select
                   value={barForm.tipoBarragem}
                   onChange={(e) => setBarForm((p) => ({ ...p, tipoBarragem: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold bg-white"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800 bg-white"
                 >
                   <option value="">Selecione...</option>
                   {OPS_TIPO_BARRAGEM.map((t) => (
@@ -2890,35 +2896,35 @@ export const EcossistemaAdministra: React.FC = () => {
                   ))}
                 </select>
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Altura (m)</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Altura (m)</label>
                 <input
                   type="text"
                   value={barForm.altura}
                   onChange={(e) => setBarForm((p) => ({ ...p, altura: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Volume (hm³)</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Volume (hm³)</label>
                 <input
                   type="text"
                   value={barForm.volume}
                   onChange={(e) => setBarForm((p) => ({ ...p, volume: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="md:col-span-2 flex justify-end gap-2 pt-4 border-t border-slate-200">
+              <div className="md:col-span-2 flex justify-end gap-2.5 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setBarModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600"
+                  className="px-4 py-2.5 min-h-[40px] rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider"
+                  className="px-5 py-2.5 min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider"
                 >
                   Salvar no Administra
                 </button>
@@ -2932,67 +2938,68 @@ export const EcossistemaAdministra: React.FC = () => {
       {rtModalOpen && (
         <div className="fixed inset-0 z-[120] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-lg w-full overflow-hidden">
-            <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+            <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-3">
               <h3 className="font-black text-base">
                 {rtForm.id ? 'Editar Responsável Técnico' : 'Novo Responsável Técnico'}
               </h3>
               <button
                 type="button"
                 onClick={() => setRtModalOpen(false)}
-                className="p-1.5 text-slate-400 hover:text-white rounded-lg"
+                aria-label="Fechar formulário de responsável técnico"
+                className="min-w-[38px] min-h-[38px] flex items-center justify-center text-slate-300 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
               >
-                <X size={18} />
+                <X size={20} />
               </button>
             </div>
             <form onSubmit={handleSaveRT} className="p-6 space-y-4">
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Nome Completo *</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Nome Completo *</label>
                 <input
                   type="text"
                   required
                   value={rtForm.nome}
                   onChange={(e) => setRtForm((p) => ({ ...p, nome: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Registro CREA / CFT</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Registro CREA / CFT</label>
                 <input
                   type="text"
                   value={rtForm.registroProfissional}
                   onChange={(e) => setRtForm((p) => ({ ...p, registroProfissional: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">Formação Profissional</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">Formação Profissional</label>
                 <input
                   type="text"
                   value={rtForm.formacaoProfissional}
                   onChange={(e) => setRtForm((p) => ({ ...p, formacaoProfissional: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase text-slate-600">CPF</label>
+              <div className="space-y-1.5">
+                <label className="text-xs font-bold uppercase text-slate-700">CPF</label>
                 <input
                   type="text"
                   value={rtForm.cpf}
                   onChange={(e) => setRtForm((p) => ({ ...p, cpf: e.target.value }))}
-                  className="w-full px-3 py-2 border-2 border-slate-200 rounded-xl text-sm font-bold"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800"
                 />
               </div>
-              <div className="flex justify-end gap-2 pt-4 border-t border-slate-200">
+              <div className="flex justify-end gap-2.5 pt-4 border-t border-slate-200">
                 <button
                   type="button"
                   onClick={() => setRtModalOpen(false)}
-                  className="px-4 py-2 rounded-xl border border-slate-300 text-xs font-bold text-slate-600"
+                  className="px-4 py-2.5 min-h-[40px] rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-50"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider"
+                  className="px-5 py-2.5 min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider"
                 >
                   Salvar no Administra
                 </button>

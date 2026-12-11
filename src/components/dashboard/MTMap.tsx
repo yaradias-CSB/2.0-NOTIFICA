@@ -423,54 +423,54 @@ export const MTMap = React.memo<MTMapProps>(({
       const latGMS = toGMS(lat, true);
       const lngGMS = toGMS(lng, false);
 
-      let tooltipContent = `<div class="p-2 min-w-[240px] font-sans max-h-[300px] overflow-y-auto">`;
+      let tooltipContent = `<div class="p-3 min-w-[260px] font-sans max-h-[320px] overflow-y-auto">`;
       
       // Header de Coordenadas em GMS
       tooltipContent += `
-        <div class="mb-3 pb-2 border-b border-slate-100">
-          <div class="text-[8px] font-black text-slate-400 uppercase mb-1 tracking-widest">Localização (GMS)</div>
+        <div class="mb-3 pb-2.5 border-b border-slate-200">
+          <div class="text-xs font-bold text-slate-600 uppercase mb-1.5 tracking-wider">Localização (GMS)</div>
           <div class="grid grid-cols-2 gap-2">
-            <div class="px-2 py-1 bg-slate-50 rounded-lg border border-slate-100">
-              <div class="text-[7px] text-slate-400 font-bold uppercase tracking-tighter">Latitude</div>
-              <div class="text-[10px] font-mono font-bold text-slate-700">${latGMS}</div>
+            <div class="px-2.5 py-1.5 bg-slate-50 rounded-lg border border-slate-200">
+              <div class="text-xs text-slate-500 font-semibold">Latitude</div>
+              <div class="text-xs font-mono font-bold text-slate-800">${latGMS}</div>
             </div>
-            <div class="px-2 py-1 bg-slate-50 rounded-lg border border-slate-100">
-              <div class="text-[7px] text-slate-400 font-bold uppercase tracking-tighter">Longitude</div>
-              <div class="text-[10px] font-mono font-bold text-slate-700">${lngGMS}</div>
+            <div class="px-2.5 py-1.5 bg-slate-50 rounded-lg border border-slate-200">
+              <div class="text-xs text-slate-500 font-semibold">Longitude</div>
+              <div class="text-xs font-mono font-bold text-slate-800">${lngGMS}</div>
             </div>
           </div>
         </div>
       `;
 
       if (isMulti) {
-        tooltipContent += `<div class="text-[10px] font-black text-slate-400 uppercase mb-2 border-b border-slate-100 pb-1">${items.length} DOCUMENTOS NESTE LOCAL</div>`;
+        tooltipContent += `<div class="text-xs font-bold text-slate-600 uppercase mb-2 border-b border-slate-200 pb-1.5">${items.length} DOCUMENTOS NESTE LOCAL</div>`;
       }
 
       items.forEach((item, idx) => {
-        if (idx > 0) tooltipContent += `<div class="my-2 border-t border-slate-100"></div>`;
+        if (idx > 0) tooltipContent += `<div class="my-2.5 border-t border-slate-200"></div>`;
         if (item.type === 'parecer') {
           const protocolo = item.processo || item.protocolo || '';
           const empreendedor = item.identificacaoEmpreendedor || item.razaoSocial || item.interessado || '';
           tooltipContent += `
             <div class="py-1">
-              <div class="flex justify-between items-start">
-                <div class="text-[9px] font-bold text-blue-600 uppercase">Parecer Técnico</div>
-                <span class="text-[8px] font-bold text-slate-400 uppercase">#${protocolo}</span>
+              <div class="flex justify-between items-start gap-2">
+                <div class="text-xs font-bold text-blue-700 uppercase">Parecer Técnico</div>
+                <span class="text-xs font-semibold text-slate-600">#${protocolo}</span>
               </div>
-              <div class="text-xs font-black text-slate-900 leading-tight mt-0.5">${empreendedor}</div>
-              <div class="text-[9px] text-slate-500 mt-1">Status: <span class="font-bold">${item.status}</span></div>
+              <div class="text-sm font-bold text-slate-900 leading-snug mt-1">${empreendedor}</div>
+              <div class="text-xs text-slate-600 mt-1">Status: <span class="font-bold text-slate-800">${item.status}</span></div>
             </div>
           `;
         } else if (item.type === 'oficio') {
           tooltipContent += `
             <div class="py-1">
-              <div class="flex justify-between items-start">
-                <div class="text-[9px] font-bold text-amber-600 uppercase">Ofício de Pendências</div>
-                <span class="text-[8px] font-bold text-slate-400 uppercase">#${item.protocolo}</span>
+              <div class="flex justify-between items-start gap-2">
+                <div class="text-xs font-bold text-amber-700 uppercase">Ofício de Pendências</div>
+                <span class="text-xs font-semibold text-slate-600">#${item.protocolo}</span>
               </div>
-              <div class="text-xs font-black text-slate-900 leading-tight mt-0.5">${item.interessado}</div>
+              <div class="text-sm font-bold text-slate-900 leading-snug mt-1">${item.interessado}</div>
               <div class="flex items-center justify-between mt-1">
-                <span class="text-[9px] text-slate-500">Situação: <span class="font-bold">${item.situacaoCumprimento || 'Pendente'}</span></span>
+                <span class="text-xs text-slate-600">Situação: <span class="font-bold text-slate-800">${item.situacaoCumprimento || 'Pendente'}</span></span>
               </div>
             </div>
           `;
@@ -478,34 +478,34 @@ export const MTMap = React.memo<MTMapProps>(({
           const isAntiga = item.origem === 'Antiga';
           tooltipContent += `
             <div class="py-1">
-              <div class="flex justify-between items-start">
-                <div class="text-[9px] font-bold text-purple-600 uppercase">Notificação ${isAntiga ? '(Antiga)' : '(Nova)'}</div>
-                <span class="text-[8px] font-bold text-slate-400 uppercase">#${item.numNotificacao || item.numProcesso}</span>
+              <div class="flex justify-between items-start gap-2">
+                <div class="text-xs font-bold text-purple-700 uppercase">Notificação ${isAntiga ? '(Antiga)' : '(Nova)'}</div>
+                <span class="text-xs font-semibold text-slate-600">#${item.numNotificacao || item.numProcesso}</span>
               </div>
-              <div class="text-xs font-black text-slate-900 leading-tight mt-0.5">${item.empreendedor || item.empreendedorNome}</div>
-              <div class="text-[10px] text-slate-500 mt-0.5 font-medium">${item.propriedade || item.nomeFantasia || ''}</div>
+              <div class="text-sm font-bold text-slate-900 leading-snug mt-1">${item.empreendedor || item.empreendedorNome}</div>
+              <div class="text-xs text-slate-600 mt-0.5 font-medium">${item.propriedade || item.nomeFantasia || ''}</div>
               
-              <div class="grid grid-cols-2 gap-x-4 gap-y-1 mt-2 pt-2 border-t border-slate-50">
+              <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 mt-2.5 pt-2 border-t border-slate-200">
                 <div>
-                  <div class="text-[8px] font-black text-slate-400 uppercase">Data</div>
-                  <div class="text-[10px] font-bold text-slate-700">${item.dataEmissao || item.dataNotificacao || '-'}</div>
+                  <div class="text-xs font-bold text-slate-500">Data</div>
+                  <div class="text-xs font-bold text-slate-800">${item.dataEmissao || item.dataNotificacao || '-'}</div>
                 </div>
                 <div>
-                  <div class="text-[8px] font-black text-slate-400 uppercase">Prazo</div>
-                  <div class="text-[10px] font-bold text-slate-700">${item.prazo || item.prazoVencimento || '-'}</div>
+                  <div class="text-xs font-bold text-slate-500">Prazo</div>
+                  <div class="text-xs font-bold text-slate-800">${item.prazo || item.prazoVencimento || '-'}</div>
                 </div>
                 <div class="col-span-2">
-                  <div class="text-[8px] font-black text-slate-400 uppercase">Município</div>
-                  <div class="text-[10px] font-bold text-slate-700">${item.municipio || item.municipioEmpreendimento || '-'}</div>
+                  <div class="text-xs font-bold text-slate-500">Município</div>
+                  <div class="text-xs font-bold text-slate-800">${item.municipio || item.municipioEmpreendimento || '-'}</div>
                 </div>
               </div>
 
               <div class="mt-2">
-                <div class="text-[8px] font-black text-slate-400 uppercase">Situação/Resposta</div>
-                <div class="text-[10px] font-bold text-slate-600 italic leading-tight">${item.respostaFinal || item.situacao || 'Em aberto'}</div>
+                <div class="text-xs font-bold text-slate-500">Situação/Resposta</div>
+                <div class="text-xs font-semibold text-slate-700 italic leading-snug mt-0.5">${item.respostaFinal || item.situacao || 'Em aberto'}</div>
                 ${isAntiga ? `
-                  <div class="text-[9px] mt-1 font-bold ${item.atendida === 'SIM' ? 'text-emerald-600' : 'text-rose-600'} uppercase">Atendida: ${item.atendida}</div>
-                  ${item.atendida === 'NÃO' && item.diasAtraso > 0 ? `<div class="text-[9px] font-black text-rose-600 uppercase">Vencido há ${item.diasAtraso} dias</div>` : ''}
+                  <div class="text-xs mt-1 font-bold ${item.atendida === 'SIM' ? 'text-emerald-700' : 'text-rose-700'} uppercase">Atendida: ${item.atendida}</div>
+                  ${item.atendida === 'NÃO' && item.diasAtraso > 0 ? `<div class="text-xs font-bold text-rose-700 uppercase">Vencido há ${item.diasAtraso} dias</div>` : ''}
                 ` : ''}
               </div>
             </div>
@@ -514,25 +514,25 @@ export const MTMap = React.memo<MTMapProps>(({
           const isAneel = item.type === 'aneel';
           tooltipContent += `
             <div class="py-1">
-              <div class="flex justify-between items-start">
-                <div class="text-[9px] font-bold ${isAneel ? 'text-emerald-600' : 'text-sky-600'} uppercase">${isAneel ? 'ANEEL' : 'SNISB'}</div>
-                <span class="text-[8px] font-bold text-slate-400 uppercase">#${item.snisb}</span>
+              <div class="flex justify-between items-start gap-2">
+                <div class="text-xs font-bold ${isAneel ? 'text-emerald-700' : 'text-sky-700'} uppercase">${isAneel ? 'ANEEL' : 'SNISB'}</div>
+                <span class="text-xs font-semibold text-slate-600">#${item.snisb}</span>
               </div>
-              <div class="text-xs font-black text-slate-900 leading-tight mt-0.5">${item.nome}</div>
-              <div class="text-[10px] text-slate-500 mt-0.5 font-medium">${item.empreendedor}</div>
+              <div class="text-sm font-bold text-slate-900 leading-snug mt-1">${item.nome}</div>
+              <div class="text-xs text-slate-600 mt-0.5 font-medium">${item.empreendedor}</div>
               
-              <div class="grid grid-cols-2 gap-x-4 gap-y-1 mt-2 pt-2 border-t border-slate-50">
+              <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 mt-2.5 pt-2 border-t border-slate-200">
                 <div>
-                  <div class="text-[8px] font-black text-slate-400 uppercase">Cód. Barragem</div>
-                  <div class="text-[10px] font-bold text-slate-700">${item.codBarragem}</div>
+                  <div class="text-xs font-bold text-slate-500">Cód. Barragem</div>
+                  <div class="text-xs font-bold text-slate-800">${item.codBarragem}</div>
                 </div>
                 <div>
-                  <div class="text-[8px] font-black text-slate-400 uppercase">Uso</div>
-                  <div class="text-[10px] font-bold text-slate-700">${item.uso}</div>
+                  <div class="text-xs font-bold text-slate-500">Uso</div>
+                  <div class="text-xs font-bold text-slate-800">${item.uso}</div>
                 </div>
                 <div class="col-span-2">
-                  <div class="text-[8px] font-black text-slate-400 uppercase">Município</div>
-                  <div class="text-[10px] font-bold text-slate-700">${item.municipio}</div>
+                  <div class="text-xs font-bold text-slate-500">Município</div>
+                  <div class="text-xs font-bold text-slate-800">${item.municipio}</div>
                 </div>
               </div>
             </div>
@@ -731,32 +731,32 @@ export const MTMap = React.memo<MTMapProps>(({
         <div ref={mapRef} className="w-full h-full rounded-xl z-0 border border-slate-200 shadow-inner" />
         
         <div className={`
-          absolute bottom-4 left-3 sm:left-4 z-[1000] transition-all duration-500 ease-in-out
+          absolute bottom-4 left-3 sm:left-4 z-[1000] transition-all duration-300 ease-in-out
           ${showLegend ? 'translate-y-0 opacity-100' : 'translate-y-2 md:translate-y-0 opacity-0 md:opacity-100 pointer-events-none md:pointer-events-auto'}
         `}>
-          <div className="bg-white/95 backdrop-blur-md p-3 rounded-xl shadow-2xl border border-slate-200 text-[9px] font-bold text-slate-600 uppercase tracking-widest space-y-2.5 min-w-[160px] max-w-[calc(100vw-4.5rem)] max-h-[60dvh] overflow-y-auto custom-scrollbar">
-            <div className="border-b border-slate-100 pb-1.5 mb-1 text-slate-400 font-black flex items-center justify-between gap-2">
+          <div className="bg-white/95 backdrop-blur-md p-3.5 rounded-xl shadow-2xl border border-slate-200 text-xs font-semibold text-slate-700 space-y-2.5 min-w-[200px] max-w-[calc(100vw-4.5rem)] max-h-[60dvh] overflow-y-auto custom-scrollbar">
+            <div className="border-b border-slate-200 pb-2 mb-1 text-slate-800 font-bold flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <MapIcon size={10} className="text-blue-500" />
-                Legenda
+                <MapIcon size={14} className="text-blue-600" />
+                <span>Legenda</span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <button 
                   onClick={selectAll}
-                  className="text-[7px] text-emerald-600 hover:text-emerald-700 uppercase tracking-tighter border border-emerald-100 px-1 rounded bg-emerald-50/50"
+                  className="text-xs font-bold text-emerald-700 hover:text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded bg-emerald-50 cursor-pointer"
                   title="Selecionar Todos"
                 >
                   Tudo
                 </button>
                 <button 
                   onClick={deselectAll}
-                  className="text-[7px] text-rose-600 hover:text-rose-700 uppercase tracking-tighter border border-rose-100 px-1 rounded bg-rose-50/50"
+                  className="text-xs font-bold text-rose-700 hover:text-rose-800 border border-rose-200 px-2 py-0.5 rounded bg-rose-50 cursor-pointer"
                   title="Desselecionar Todos"
                 >
                   Nada
                 </button>
-                <button onClick={() => setShowLegend(false)} className="md:hidden text-slate-300 hover:text-slate-600 p-1">
-                  <X size={14} />
+                <button onClick={() => setShowLegend(false)} className="md:hidden text-slate-500 hover:text-slate-800 p-1" aria-label="Fechar legenda">
+                  <X size={16} />
                 </button>
               </div>
             </div>
@@ -769,9 +769,9 @@ export const MTMap = React.memo<MTMapProps>(({
                       type="checkbox" 
                       checked={activeFilters.has('parecerRascunho')} 
                       onChange={() => {}} 
-                      className="w-2.5 h-2.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      className="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 shrink-0"
                     />
-                    <div className="w-2.5 h-2.5 rounded-full border border-black/40 shadow-sm" style={{ backgroundColor: '#87CEEB' }}></div>
+                    <div className="w-3 h-3 rounded-full border border-black/40 shadow-xs shrink-0" style={{ backgroundColor: '#87CEEB' }}></div>
                     <span>Parecer (Rascunho)</span>
                   </div>
                   <div className="flex items-center gap-2.5 group/item cursor-pointer" onClick={() => toggleFilter('parecerConcluido')}>
@@ -779,9 +779,9 @@ export const MTMap = React.memo<MTMapProps>(({
                       type="checkbox" 
                       checked={activeFilters.has('parecerConcluido')} 
                       onChange={() => {}} 
-                      className="w-2.5 h-2.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                      className="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 shrink-0"
                     />
-                    <div className="w-2.5 h-2.5 rounded-full border border-black/40 shadow-sm" style={{ backgroundColor: '#0000CD' }}></div>
+                    <div className="w-3 h-3 rounded-full border border-black/40 shadow-xs shrink-0" style={{ backgroundColor: '#0000CD' }}></div>
                     <span>Parecer (Concluído)</span>
                   </div>
                   <div className="flex items-center gap-2.5 group/item cursor-pointer" onClick={() => toggleFilter('oficioPendente')}>
@@ -789,9 +789,9 @@ export const MTMap = React.memo<MTMapProps>(({
                       type="checkbox" 
                       checked={activeFilters.has('oficioPendente')} 
                       onChange={() => {}} 
-                      className="w-2.5 h-2.5 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                      className="w-3.5 h-3.5 rounded border-slate-300 text-amber-600 focus:ring-amber-500 shrink-0"
                     />
-                    <div className="w-2.5 h-2.5 rounded-full border border-black/40 shadow-sm" style={{ backgroundColor: '#FBBF24' }}></div>
+                    <div className="w-3 h-3 rounded-full border border-black/40 shadow-xs shrink-0" style={{ backgroundColor: '#FBBF24' }}></div>
                     <span>Ofício (Pendente)</span>
                   </div>
                   <div className="flex items-center gap-2.5 group/item cursor-pointer" onClick={() => toggleFilter('oficioExpirado')}>
@@ -799,9 +799,9 @@ export const MTMap = React.memo<MTMapProps>(({
                       type="checkbox" 
                       checked={activeFilters.has('oficioExpirado')} 
                       onChange={() => {}} 
-                      className="w-2.5 h-2.5 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                      className="w-3.5 h-3.5 rounded border-slate-300 text-amber-600 focus:ring-amber-500 shrink-0"
                     />
-                    <div className="w-2.5 h-2.5 rounded-full border border-black/40 shadow-sm" style={{ backgroundColor: '#EF4444' }}></div>
+                    <div className="w-3 h-3 rounded-full border border-black/40 shadow-xs shrink-0" style={{ backgroundColor: '#EF4444' }}></div>
                     <span>Ofício (Expirado)</span>
                   </div>
                   <div className="flex items-center gap-2.5 group/item cursor-pointer" onClick={() => toggleFilter('oficioCumprido')}>
@@ -809,9 +809,9 @@ export const MTMap = React.memo<MTMapProps>(({
                       type="checkbox" 
                       checked={activeFilters.has('oficioCumprido')} 
                       onChange={() => {}} 
-                      className="w-2.5 h-2.5 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                      className="w-3.5 h-3.5 rounded border-slate-300 text-amber-600 focus:ring-amber-500 shrink-0"
                     />
-                    <div className="w-2.5 h-2.5 rounded-full border border-black/40 shadow-sm" style={{ background: 'repeating-linear-gradient(45deg, #fbbf24, #fbbf24 2px, #10b981 2px, #10b981 4px)' }}></div>
+                    <div className="w-3 h-3 rounded-full border border-black/40 shadow-xs shrink-0" style={{ background: 'repeating-linear-gradient(45deg, #fbbf24, #fbbf24 2px, #10b981 2px, #10b981 4px)' }}></div>
                     <span>Ofício (Cumprido)</span>
                   </div>
                   <div className="flex items-center gap-2.5 group/item cursor-pointer" onClick={() => toggleFilter('oficioArquivado')}>
@@ -819,13 +819,13 @@ export const MTMap = React.memo<MTMapProps>(({
                       type="checkbox" 
                       checked={activeFilters.has('oficioArquivado')} 
                       onChange={() => {}} 
-                      className="w-2.5 h-2.5 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                      className="w-3.5 h-3.5 rounded border-slate-300 text-amber-600 focus:ring-amber-500 shrink-0"
                     />
-                    <div className="w-2.5 h-2.5 rounded-full border border-black/40 shadow-sm" style={{ backgroundColor: '#94A3B8' }}></div>
+                    <div className="w-3 h-3 rounded-full border border-black/40 shadow-xs shrink-0" style={{ backgroundColor: '#94A3B8' }}></div>
                     <span>Ofício (Arquivado)</span>
                   </div>
                   
-                  <div className="pt-1 border-t border-slate-100 mt-1"></div>
+                  <div className="pt-1 border-t border-slate-200 mt-1"></div>
                 </>
               )}
               
@@ -834,9 +834,9 @@ export const MTMap = React.memo<MTMapProps>(({
                   type="checkbox" 
                   checked={activeFilters.has('notificacaoAberto')} 
                   onChange={() => {}} 
-                  className="w-2.5 h-2.5 rounded border-slate-300 text-purple-600 focus:ring-purple-500"
+                  className="w-3.5 h-3.5 rounded border-slate-300 text-purple-600 focus:ring-purple-500 shrink-0"
                 />
-                <div className="w-2.5 h-2.5 rounded-full border border-black/40 shadow-sm flex items-center justify-center text-[6px] text-white font-bold" style={{ backgroundColor: '#7B3FE4' }}>!</div>
+                <div className="w-3 h-3 rounded-full border border-black/40 shadow-xs shrink-0" style={{ backgroundColor: '#7B3FE4' }}></div>
                 <span>Notif. (Em aberto)</span>
               </div>
               <div className="flex items-center gap-2.5 group/item cursor-pointer" onClick={() => toggleFilter('notificacaoCumprida')}>
@@ -844,9 +844,9 @@ export const MTMap = React.memo<MTMapProps>(({
                   type="checkbox" 
                   checked={activeFilters.has('notificacaoCumprida')} 
                   onChange={() => {}} 
-                  className="w-2.5 h-2.5 rounded border-slate-300 text-purple-600 focus:ring-purple-500"
+                  className="w-3.5 h-3.5 rounded border-slate-300 text-purple-600 focus:ring-purple-500 shrink-0"
                 />
-                <div className="w-2.5 h-2.5 rounded-full border border-[#7B3FE4] shadow-sm flex items-center justify-center text-[6px] text-[#7B3FE4] font-bold" style={{ backgroundColor: '#FFFFFF' }}>✓</div>
+                <div className="w-3 h-3 rounded-full border-2 border-[#7B3FE4] shadow-xs shrink-0 bg-white"></div>
                 <span>Notif. (Cumprida)</span>
               </div>
               <div className="flex items-center gap-2.5 group/item cursor-pointer" onClick={() => toggleFilter('notificacaoAtrasada')}>
@@ -854,21 +854,21 @@ export const MTMap = React.memo<MTMapProps>(({
                   type="checkbox" 
                   checked={activeFilters.has('notificacaoAtrasada')} 
                   onChange={() => {}} 
-                  className="w-2.5 h-2.5 rounded border-slate-300 text-purple-600 focus:ring-purple-500"
+                  className="w-3.5 h-3.5 rounded border-slate-300 text-purple-600 focus:ring-purple-500 shrink-0"
                 />
-                <div className="flex items-center justify-center w-3.5 h-3.5 rounded-full bg-[#FF9800] shadow-sm">
-                  <div className="w-2.5 h-2.5 rounded-full bg-[#7B3FE4] flex items-center justify-center text-[7px] text-white font-black leading-none border border-white/20">!</div>
+                <div className="flex items-center justify-center w-3.5 h-3.5 rounded-full bg-[#FF9800] shadow-xs shrink-0">
+                  <div className="w-2 h-2 rounded-full bg-[#7B3FE4]"></div>
                 </div>
-                <span className="ml-1">Notif. (Atrasada)</span>
+                <span>Notif. (Atrasada)</span>
               </div>
               <div className="flex items-center gap-2.5 group/item cursor-pointer" onClick={() => toggleFilter('notificacaoArquivada')}>
                 <input 
                   type="checkbox" 
                   checked={activeFilters.has('notificacaoArquivada')} 
                   onChange={() => {}} 
-                  className="w-2.5 h-2.5 rounded border-slate-300 text-purple-600 focus:ring-purple-500"
+                  className="w-3.5 h-3.5 rounded border-slate-300 text-purple-600 focus:ring-purple-500 shrink-0"
                 />
-                <div className="w-2.5 h-2.5 rounded-full border border-black/40 shadow-sm flex items-center justify-center text-[6px] text-white font-bold" style={{ backgroundColor: '#9C8ACF' }}>📁</div>
+                <div className="w-3 h-3 rounded-full border border-black/40 shadow-xs shrink-0" style={{ backgroundColor: '#9C8ACF' }}></div>
                 <span>Notif. (Arquivada)</span>
               </div>
               {isNotificationControl && (
@@ -878,18 +878,16 @@ export const MTMap = React.memo<MTMapProps>(({
                       type="checkbox" 
                       checked={activeFilters.has('notificacaoAntigaPendente')} 
                       onChange={() => {}} 
-                      className="w-2.5 h-2.5 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                      className="w-3.5 h-3.5 rounded border-slate-300 text-amber-600 focus:ring-amber-500 shrink-0"
                     />
-                    <div style={{
+                    <div className="shrink-0" style={{
                       width: 0, 
                       height: 0, 
                       borderLeft: '6px solid transparent',
                       borderRight: '6px solid transparent',
-                      borderBottom: '10px solid #FBBF24',
+                      borderBottom: '11px solid #FBBF24',
                       position: 'relative'
-                    }}>
-                      <span style={{ position: 'absolute', top: '2px', left: '50%', transform: 'translateX(-50%)', color: '#FF0000', fontSize: '7px', fontWeight: '900' }}>!</span>
-                    </div>
+                    }}></div>
                     <span>Notif. Antiga (Pendente)</span>
                   </div>
                   <div className="flex items-center gap-2.5 group/item cursor-pointer" onClick={() => toggleFilter('notificacaoAntigaAtendida')}>
@@ -897,18 +895,16 @@ export const MTMap = React.memo<MTMapProps>(({
                       type="checkbox" 
                       checked={activeFilters.has('notificacaoAntigaAtendida')} 
                       onChange={() => {}} 
-                      className="w-2.5 h-2.5 rounded border-slate-300 text-amber-600 focus:ring-amber-500"
+                      className="w-3.5 h-3.5 rounded border-slate-300 text-amber-600 focus:ring-amber-500 shrink-0"
                     />
-                    <div style={{
+                    <div className="shrink-0" style={{
                       width: 0, 
                       height: 0, 
                       borderLeft: '6px solid transparent',
                       borderRight: '6px solid transparent',
-                      borderBottom: '10px solid #FBBF24',
+                      borderBottom: '11px solid #10b981',
                       position: 'relative'
-                    }}>
-                      <span style={{ position: 'absolute', top: '2px', left: '50%', transform: 'translateX(-50%)', color: '#10b981', fontSize: '7px', fontWeight: '900' }}>V</span>
-                    </div>
+                    }}></div>
                     <span>Notif. Antiga (Atendida)</span>
                   </div>
                   <div className="flex items-center gap-2.5 group/item cursor-pointer" onClick={() => toggleFilter('snisb')}>
@@ -916,9 +912,9 @@ export const MTMap = React.memo<MTMapProps>(({
                       type="checkbox" 
                       checked={activeFilters.has('snisb')} 
                       onChange={() => {}} 
-                      className="w-2.5 h-2.5 rounded border-slate-300 text-sky-400 focus:ring-sky-500"
+                      className="w-3.5 h-3.5 rounded border-slate-300 text-sky-500 focus:ring-sky-500 shrink-0"
                     />
-                    <div className="w-2.5 h-2.5 rounded-full border border-[#1D4ED8] shadow-sm" style={{ backgroundColor: '#60A5FA', opacity: 0.8 }}></div>
+                    <div className="w-3 h-3 rounded-full border border-[#1D4ED8] shadow-xs shrink-0" style={{ backgroundColor: '#60A5FA', opacity: 0.9 }}></div>
                     <span>Cadastradas no SNISB</span>
                   </div>
                   <div className="flex items-center gap-2.5 group/item cursor-pointer" onClick={() => toggleFilter('aneel')}>
@@ -926,9 +922,9 @@ export const MTMap = React.memo<MTMapProps>(({
                       type="checkbox" 
                       checked={activeFilters.has('aneel')} 
                       onChange={() => {}} 
-                      className="w-2.5 h-2.5 rounded border-slate-300 text-emerald-400 focus:ring-emerald-500"
+                      className="w-3.5 h-3.5 rounded border-slate-300 text-emerald-500 focus:ring-emerald-500 shrink-0"
                     />
-                    <div className="w-2.5 h-2.5 rounded-full border border-[#059669] shadow-sm" style={{ backgroundColor: '#10B981', opacity: 0.8 }}></div>
+                    <div className="w-3 h-3 rounded-full border border-[#059669] shadow-xs shrink-0" style={{ backgroundColor: '#10B981', opacity: 0.9 }}></div>
                     <span>Cadastradas na ANEEL</span>
                   </div>
                 </>
@@ -939,15 +935,16 @@ export const MTMap = React.memo<MTMapProps>(({
         
         <button 
           onClick={() => setShowLegend(!showLegend)}
-          className="md:hidden absolute bottom-4 right-4 z-[1000] bg-white min-w-[40px] min-h-[40px] flex items-center justify-center p-2.5 rounded-full shadow-lg border border-slate-200 text-slate-600"
+          className="md:hidden absolute bottom-4 right-4 z-[1000] bg-white min-w-[42px] min-h-[42px] flex items-center justify-center p-2.5 rounded-full shadow-lg border border-slate-200 text-slate-700"
+          aria-label="Mostrar legenda do mapa"
         >
           <MapIcon size={20} />
         </button>
 
         {mouseGMS && (
-          <div className="absolute top-2 left-1/2 -translate-x-1/2 z-[1000] pointer-events-none">
-            <div className="bg-slate-900/60 backdrop-blur-sm px-2 py-1 rounded-md border border-white/10 shadow-lg">
-              <span className="text-[9px] font-mono font-bold text-white/90 tracking-tight whitespace-nowrap">
+          <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-[1000] pointer-events-none">
+            <div className="bg-slate-900/80 backdrop-blur-sm px-3 py-1 rounded-lg border border-white/15 shadow-lg">
+              <span className="text-xs font-mono font-bold text-white tracking-tight whitespace-nowrap">
                 {mouseGMS}
               </span>
             </div>
@@ -958,18 +955,19 @@ export const MTMap = React.memo<MTMapProps>(({
       {/* Ranking Sidebar */}
       <div className={`
         hidden lg:flex flex-col bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden transition-all duration-300 ease-in-out relative
-        ${isSidebarCollapsed ? 'w-12' : 'w-64'}
+        ${isSidebarCollapsed ? 'w-12' : 'w-72'}
       `}>
           <button 
             onClick={() => setIsSidebarCollapsed(!isSidebarCollapsed)}
-            className="absolute top-3 right-2 z-20 p-1 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-500 transition-colors"
+            className="absolute top-3 right-2.5 z-20 p-1.5 bg-slate-100 hover:bg-slate-200 rounded-md text-slate-600 transition-colors cursor-pointer"
+            aria-label={isSidebarCollapsed ? 'Expandir ranking' : 'Recolher ranking'}
           >
-            {isSidebarCollapsed ? <ChevronLeft size={14} /> : <ChevronRight size={14} />}
+            {isSidebarCollapsed ? <ChevronLeft size={15} /> : <ChevronRight size={15} />}
           </button>
 
-          <div className={`p-3 border-b border-slate-100 bg-slate-50/50 ${isSidebarCollapsed ? 'opacity-0' : 'opacity-100'} transition-opacity`}>
-            <h4 className="text-[10px] font-black text-slate-900 uppercase tracking-widest flex items-center gap-2">
-              <div className="w-1.5 h-3 bg-emerald-500 rounded-full"></div>
+          <div className={`p-3.5 border-b border-slate-200 bg-slate-50 ${isSidebarCollapsed ? 'opacity-0' : 'opacity-100'} transition-opacity`}>
+            <h4 className="text-xs font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2 pr-6">
+              <div className="w-1.5 h-3.5 bg-emerald-600 rounded-full shrink-0"></div>
               {!isSidebarCollapsed && "Ranking por Município"}
             </h4>
           </div>
@@ -977,14 +975,14 @@ export const MTMap = React.memo<MTMapProps>(({
           {!isSidebarCollapsed && (
             <div className="flex-1 overflow-y-auto custom-scrollbar">
               <table className="w-full text-left border-collapse">
-                <thead className="sticky top-0 bg-white z-10 shadow-sm">
-                  <tr className="border-b border-slate-50">
-                    <th className="px-3 py-2 text-[8px] font-black text-slate-400 uppercase tracking-widest">Cidade</th>
-                    <th className="px-3 py-2 text-[8px] font-black text-slate-400 uppercase tracking-widest text-right">Qtd</th>
-                    <th className="px-3 py-2 text-[8px] font-black text-slate-400 uppercase tracking-widest text-right">%</th>
+                <thead className="sticky top-0 bg-white z-10 shadow-2xs">
+                  <tr className="border-b border-slate-200">
+                    <th className="px-3 py-2.5 text-xs font-bold text-slate-600 uppercase tracking-wider">Cidade</th>
+                    <th className="px-3 py-2.5 text-xs font-bold text-slate-600 uppercase tracking-wider text-right">Qtd</th>
+                    <th className="px-3 py-2.5 text-xs font-bold text-slate-600 uppercase tracking-wider text-right">%</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-50">
+                <tbody className="divide-y divide-slate-100">
                   {rankingData.map((city, idx) => (
                     <tr 
                       key={city.name} 
@@ -1034,23 +1032,23 @@ export const MTMap = React.memo<MTMapProps>(({
                         ${hoveredCity === city.name ? 'bg-amber-50' : ''}
                       `}
                     >
-                      <td className="px-3 py-2">
+                      <td className="px-3 py-2.5">
                         <div className="flex items-center gap-2">
-                          <span className="text-[9px] font-bold text-slate-400 w-3">{idx + 1}</span>
-                          <span className="text-[10px] font-black text-slate-700 truncate max-w-[100px]" title={city.name}>
+                          <span className="text-xs font-bold text-slate-500 w-4 tabular-nums">{idx + 1}</span>
+                          <span className="text-xs font-bold text-slate-800 truncate max-w-[115px]" title={city.name}>
                             {city.name}
                           </span>
                         </div>
                       </td>
-                      <td className="px-3 py-2 text-right">
-                        <span className="text-[10px] font-black text-slate-900">{city.count}</span>
+                      <td className="px-3 py-2.5 text-right">
+                        <span className="text-xs font-extrabold text-slate-900 tabular-nums">{city.count}</span>
                       </td>
-                      <td className="px-3 py-2 text-right">
+                      <td className="px-3 py-2.5 text-right">
                         <div className="flex flex-col items-end">
-                          <span className="text-[9px] font-bold text-emerald-600">{city.percent.toFixed(1)}%</span>
-                          <div className="w-12 h-1 bg-slate-100 rounded-full mt-0.5 overflow-hidden">
+                          <span className="text-xs font-bold text-emerald-700 tabular-nums">{city.percent.toFixed(1)}%</span>
+                          <div className="w-12 h-1 bg-slate-200 rounded-full mt-1 overflow-hidden">
                             <div 
-                              className="h-full bg-emerald-500 rounded-full" 
+                              className="h-full bg-emerald-600 rounded-full" 
                               style={{ width: `${city.percent}%` }}
                             />
                           </div>
@@ -1060,7 +1058,7 @@ export const MTMap = React.memo<MTMapProps>(({
                   ))}
                   {rankingData.length === 0 && (
                     <tr>
-                      <td colSpan={3} className="px-3 py-8 text-center text-[10px] font-bold text-slate-400 italic">
+                      <td colSpan={3} className="px-3 py-8 text-center text-xs font-semibold text-slate-500 italic">
                         Nenhum dado disponível
                       </td>
                     </tr>

@@ -264,8 +264,8 @@ export const RelatedDocumentsPanel: React.FC<RelatedDocumentsPanelProps> = ({
         <div className="flex items-center gap-2.5 min-w-0">
           <FileText size={16} className="text-slate-600 shrink-0" />
           <div className="min-w-0">
-            <span className="text-xs font-bold text-slate-900">Documentos relacionados</span>
-            <span className="ml-2 text-[11px] font-medium text-slate-500">
+            <span className="text-sm font-bold text-slate-900">Documentos relacionados</span>
+            <span className="ml-2 text-xs font-medium text-slate-600">
               {!hasCriteria
                 ? 'Selecione barragem, empreendedor ou informe processo para consultar'
                 : expanded
@@ -275,10 +275,10 @@ export const RelatedDocumentsPanel: React.FC<RelatedDocumentsPanelProps> = ({
           </div>
         </div>
         <div className="flex items-center gap-2 shrink-0">
-          {expanded && loading && <Loader2 size={14} className="animate-spin text-emerald-600" />}
+          {expanded && loading && <Loader2 size={15} className="animate-spin text-emerald-600" />}
           <ChevronDown
             size={16}
-            className={`text-slate-500 transition-transform ${expanded ? 'rotate-180' : ''}`}
+            className={`text-slate-600 transition-transform ${expanded ? 'rotate-180' : ''}`}
           />
         </div>
       </button>
@@ -286,19 +286,19 @@ export const RelatedDocumentsPanel: React.FC<RelatedDocumentsPanelProps> = ({
       {expanded && (
         <div className="p-4 border-t border-slate-200 space-y-3">
           {!hasCriteria ? (
-            <p className="text-xs text-slate-500">
+            <p className="text-sm text-slate-600">
               Nenhum vínculo de barragem, empreendedor, SNISB ou processo definido no documento atual.
             </p>
           ) : (
             <>
               {showClassificacaoAlert && (
-                <div className="p-3 rounded-lg border border-sky-200 bg-sky-50 text-sky-900 text-xs flex items-start gap-2.5">
+                <div className="p-3.5 rounded-lg border border-sky-200 bg-sky-50 text-sky-900 text-xs sm:text-sm flex items-start gap-2.5">
                   <Info size={16} className="text-sky-700 shrink-0 mt-0.5" />
                   <div>
                     <p className="font-semibold">
                       Existe documento de classificação concluído vinculado a este contexto.
                     </p>
-                    <p className="text-[11px] text-sky-800 mt-0.5">
+                    <p className="text-xs text-sky-800 mt-1">
                       Alerta informativo: confira a classificação vigente antes de concluir uma nova notificação ou parecer.
                     </p>
                   </div>
@@ -306,13 +306,13 @@ export const RelatedDocumentsPanel: React.FC<RelatedDocumentsPanelProps> = ({
               )}
 
               {errorMsg && (
-                <div className="p-2.5 rounded-lg border border-amber-200 bg-amber-50 text-amber-900 text-xs">
+                <div className="p-3 rounded-lg border border-amber-200 bg-amber-50 text-amber-900 text-xs sm:text-sm">
                   Não foi possível consultar a base remota ({errorMsg}). Exibindo cache local disponível.
                 </div>
               )}
 
-              <div className="flex items-center justify-between gap-2 text-[11px] text-slate-500">
-                <span className="tabular-nums">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+                <span className="tabular-nums font-medium">
                   {displayTotal > 0
                     ? `Página ${page} de ${displayTotalPages} · ${displayTotal} documento(s)`
                     : 'Nenhum documento relacionado encontrado.'}
@@ -321,25 +321,25 @@ export const RelatedDocumentsPanel: React.FC<RelatedDocumentsPanelProps> = ({
                   type="button"
                   disabled={loading}
                   onClick={() => setReloadToken((n) => n + 1)}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold transition-colors cursor-pointer disabled:opacity-50"
                 >
-                  <RefreshCw size={12} className={loading ? 'animate-spin' : ''} />
+                  <RefreshCw size={13} className={loading ? 'animate-spin' : ''} />
                   Atualizar
                 </button>
               </div>
 
               {items.length > 0 && (
                 <div className="overflow-x-auto border border-slate-200 rounded-lg">
-                  <table className="w-full text-left border-collapse text-xs">
+                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
                     <thead>
-                      <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-600">
-                        <th className="py-2 px-3">Sistema</th>
-                        <th className="py-2 px-3">Tipo / Nº</th>
-                        <th className="py-2 px-3">Processo</th>
-                        <th className="py-2 px-3">Vínculo</th>
-                        <th className="py-2 px-3">Data</th>
-                        <th className="py-2 px-3">Estado</th>
-                        {onOpenLocalDocument && <th className="py-2 px-3 text-right">Ação</th>}
+                      <tr className="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
+                        <th className="py-2.5 px-3">Sistema</th>
+                        <th className="py-2.5 px-3">Tipo / Nº</th>
+                        <th className="py-2.5 px-3">Processo</th>
+                        <th className="py-2.5 px-3">Vínculo</th>
+                        <th className="py-2.5 px-3">Data</th>
+                        <th className="py-2.5 px-3">Estado</th>
+                        {onOpenLocalDocument && <th className="py-2.5 px-3 text-right">Ação</th>}
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
@@ -350,45 +350,45 @@ export const RelatedDocumentsPanel: React.FC<RelatedDocumentsPanelProps> = ({
                         );
                         return (
                           <tr key={`${item.systemId}-${item.id}`} className="hover:bg-slate-50/70">
-                            <td className="py-2 px-3 font-semibold text-slate-800 whitespace-nowrap">
+                            <td className="py-2.5 px-3 font-semibold text-slate-800 whitespace-nowrap">
                               {sysLabel}
                             </td>
-                            <td className="py-2 px-3 text-slate-700">
+                            <td className="py-2.5 px-3 text-slate-700">
                               <div className="font-semibold text-slate-900">
                                 {item.tipoDocumento}
                                 {item.numeroDocumento ? ` · ${item.numeroDocumento}` : ''}
                               </div>
                               {(item.barragemNome || item.empreendedorNome) && (
-                                <div className="text-[11px] text-slate-500 truncate max-w-[240px]">
+                                <div className="text-xs text-slate-600 truncate max-w-[240px]">
                                   {item.barragemNome || item.empreendedorNome}
                                 </div>
                               )}
                             </td>
-                            <td className="py-2 px-3 tabular-nums text-slate-600 whitespace-nowrap">
+                            <td className="py-2.5 px-3 tabular-nums text-slate-700 whitespace-nowrap">
                               {item.processo || '—'}
                             </td>
-                            <td className="py-2 px-3 text-slate-600 whitespace-nowrap">
+                            <td className="py-2.5 px-3 text-slate-700 whitespace-nowrap">
                               {item.vinculoLabel}
                             </td>
-                            <td className="py-2 px-3 tabular-nums text-slate-600 whitespace-nowrap">
+                            <td className="py-2.5 px-3 tabular-nums text-slate-700 whitespace-nowrap">
                               {item.dataEmissao ? item.dataEmissao.split('T')[0] : '—'}
                             </td>
-                            <td className="py-2 px-3 text-slate-700 whitespace-nowrap">
+                            <td className="py-2.5 px-3 text-slate-800 whitespace-nowrap">
                               {item.status || '—'}
                             </td>
                             {onOpenLocalDocument && (
-                              <td className="py-2 px-3 text-right whitespace-nowrap">
+                              <td className="py-2.5 px-3 text-right whitespace-nowrap">
                                 {canOpenLocal ? (
                                   <button
                                     type="button"
                                     onClick={() => onOpenLocalDocument(item)}
-                                    className="inline-flex items-center gap-1 px-2 py-1 rounded border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-300 text-emerald-700 font-semibold text-[11px] transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[32px] rounded border border-slate-300 bg-white hover:bg-emerald-50 hover:border-emerald-300 text-emerald-700 font-semibold text-xs transition-colors cursor-pointer"
                                   >
-                                    <ExternalLink size={11} />
+                                    <ExternalLink size={12} />
                                     Abrir
                                   </button>
                                 ) : (
-                                  <span className="text-[11px] text-slate-400">Somente leitura</span>
+                                  <span className="text-xs text-slate-500">Somente leitura</span>
                                 )}
                               </td>
                             )}
@@ -406,19 +406,19 @@ export const RelatedDocumentsPanel: React.FC<RelatedDocumentsPanelProps> = ({
                     type="button"
                     disabled={page <= 1 || loading}
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 disabled:opacity-40 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[34px] rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 disabled:opacity-40 cursor-pointer"
                   >
-                    <ChevronLeft size={13} />
+                    <ChevronLeft size={14} />
                     Anterior
                   </button>
                   <button
                     type="button"
                     disabled={page >= displayTotalPages || loading}
                     onClick={() => setPage((p) => Math.min(displayTotalPages, p + 1))}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 disabled:opacity-40 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[34px] rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 disabled:opacity-40 cursor-pointer"
                   >
                     Próxima
-                    <ChevronRight size={13} />
+                    <ChevronRight size={14} />
                   </button>
                 </div>
               )}

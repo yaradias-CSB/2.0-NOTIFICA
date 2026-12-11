@@ -993,19 +993,19 @@ export const NotificacaoMiniMap: React.FC<NotificacaoMiniMapProps> = ({
       {/* Header bar */}
       <div className="p-4 bg-slate-50/70 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-emerald-50 text-emerald-600 rounded-xl border border-emerald-100 shadow-sm">
+          <div className="p-2.5 bg-emerald-50 text-emerald-700 rounded-xl border border-emerald-200 shadow-xs">
             <MapPin size={18} />
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h3 className="text-sm font-bold text-slate-800 uppercase tracking-tight">
+            <div className="flex items-center gap-2 flex-wrap">
+              <h3 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight">
                 Minimapa de Conferência Geográfica (Mato Grosso)
               </h3>
-              <span className="px-2 py-0.5 text-[9px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800 rounded-md">
+              <span className="px-2.5 py-0.5 text-xs font-black uppercase tracking-wider bg-emerald-100 text-emerald-900 rounded-md">
                 Modo Leve
               </span>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
               Ao digitar as coordenadas acima, o mapa centraliza e aproxima o ponto para conferência imediata.
             </p>
           </div>
@@ -1014,131 +1014,131 @@ export const NotificacaoMiniMap: React.FC<NotificacaoMiniMapProps> = ({
         {/* Status of typed coordinates */}
         <div className="flex items-center gap-2">
           {parsedCoords ? (
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-700">
-              <CheckCircle2 size={15} className="text-emerald-600" />
-              <div className="text-[11px] font-bold leading-tight">
-                <span className="text-slate-500">Ponto identificado:</span> {parsedCoords.latGMS} | {parsedCoords.lngGMS}
+            <div className="flex items-center gap-2 px-3.5 py-2 bg-emerald-50 border border-emerald-200 rounded-xl text-emerald-900">
+              <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+              <div className="text-xs font-bold leading-tight">
+                <span className="text-slate-700">Ponto identificado:</span> {parsedCoords.latGMS} | {parsedCoords.lngGMS}
                 {!parsedCoords.isMT && (
-                  <span className="ml-1 text-[10px] text-amber-600 font-semibold">(Fora do MT)</span>
+                  <span className="ml-1.5 text-xs text-amber-700 font-semibold">(Fora do MT)</span>
                 )}
               </div>
             </div>
           ) : (
-            <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 border border-slate-200 rounded-xl text-slate-500">
-              <AlertCircle size={15} className="text-slate-400" />
-              <span className="text-[11px] font-medium">Aguardando coordenadas (Latitude e Longitude)</span>
+            <div className="flex items-center gap-2 px-3.5 py-2 bg-slate-100 border border-slate-300 rounded-xl text-slate-700">
+              <AlertCircle size={16} className="text-slate-500 shrink-0" />
+              <span className="text-xs font-medium">Aguardando coordenadas (Latitude e Longitude)</span>
             </div>
           )}
         </div>
       </div>
 
       {/* Control Layers Bar: Checkboxes initialized unselected for performance, selectable for conference */}
-      <div className="px-4 py-2.5 bg-slate-100/70 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div className="px-4 py-3 bg-slate-100/70 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-          <span className="text-[10px] font-black text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
-            <Layers size={13} className="text-slate-400" />
+          <span className="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+            <Layers size={14} className="text-slate-600" />
             Camadas de Controle:
           </span>
 
           {/* Novas (Blue) */}
           <label 
-            className="flex items-center gap-1.5 cursor-pointer group select-none hover:opacity-100 transition-opacity"
+            className="flex items-center gap-2 min-h-[32px] cursor-pointer group select-none transition-opacity"
             title="Exibir notificações registradas no sistema para conferência de proximidade"
           >
             <input 
               type="checkbox" 
               checked={showNovas} 
               onChange={(e) => setShowNovas(e.target.checked)}
-              className="w-3.5 h-3.5 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
+              className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500 cursor-pointer"
             />
-            <span className={`text-[11px] font-bold transition-colors ${showNovas ? 'text-blue-700' : 'text-slate-600 group-hover:text-blue-600'}`}>
+            <span className={`text-xs font-bold transition-colors ${showNovas ? 'text-blue-800' : 'text-slate-700 group-hover:text-blue-700'}`}>
               Novas
             </span>
           </label>
 
           {/* Antigas (Amber) */}
           <label 
-            className="flex items-center gap-1.5 cursor-pointer group select-none hover:opacity-100 transition-opacity"
+            className="flex items-center gap-2 min-h-[32px] cursor-pointer group select-none transition-opacity"
             title="Exibir notificações antigas da planilha para conferência de proximidade"
           >
             <input 
               type="checkbox" 
               checked={showAntigas} 
               onChange={(e) => setShowAntigas(e.target.checked)}
-              className="w-3.5 h-3.5 rounded border-slate-300 text-amber-600 focus:ring-amber-500 cursor-pointer"
+              className="w-4 h-4 rounded border-slate-300 text-amber-600 focus:ring-amber-500 cursor-pointer"
             />
-            <span className={`text-[11px] font-bold transition-colors ${showAntigas ? 'text-amber-700' : 'text-slate-600 group-hover:text-amber-600'}`}>
+            <span className={`text-xs font-bold transition-colors ${showAntigas ? 'text-amber-800' : 'text-slate-700 group-hover:text-amber-700'}`}>
               Antigas
             </span>
-            {loadingAntigas && <Loader2 size={11} className="animate-spin text-amber-600 shrink-0" />}
+            {loadingAntigas && <Loader2 size={13} className="animate-spin text-amber-600 shrink-0" />}
           </label>
 
           {/* SNISB (Sky Blue) */}
           <label 
-            className="flex items-center gap-1.5 cursor-pointer group select-none hover:opacity-100 transition-opacity"
+            className="flex items-center gap-2 min-h-[32px] cursor-pointer group select-none transition-opacity"
             title="Exibir barragens cadastradas no SNISB para conferência"
           >
             <input 
               type="checkbox" 
               checked={showSnisb} 
               onChange={(e) => setShowSnisb(e.target.checked)}
-              className="w-3.5 h-3.5 rounded border-slate-300 text-sky-500 focus:ring-sky-500 cursor-pointer"
+              className="w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500 cursor-pointer"
             />
-            <span className={`text-[11px] font-bold transition-colors ${showSnisb ? 'text-sky-700' : 'text-slate-600 group-hover:text-sky-600'}`}>
+            <span className={`text-xs font-bold transition-colors ${showSnisb ? 'text-sky-800' : 'text-slate-700 group-hover:text-sky-700'}`}>
               SNISB
             </span>
-            {loadingSnisb && <Loader2 size={11} className="animate-spin text-sky-600 shrink-0" />}
+            {loadingSnisb && <Loader2 size={13} className="animate-spin text-sky-600 shrink-0" />}
           </label>
 
           {/* ANEEL (Emerald) */}
           <label 
-            className="flex items-center gap-1.5 cursor-pointer group select-none hover:opacity-100 transition-opacity"
+            className="flex items-center gap-2 min-h-[32px] cursor-pointer group select-none transition-opacity"
             title="Exibir barragens cadastradas na ANEEL para conferência"
           >
             <input 
               type="checkbox" 
               checked={showAneel} 
               onChange={(e) => setShowAneel(e.target.checked)}
-              className="w-3.5 h-3.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+              className="w-4 h-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
             />
-            <span className={`text-[11px] font-bold transition-colors ${showAneel ? 'text-emerald-700' : 'text-slate-600 group-hover:text-emerald-600'}`}>
+            <span className={`text-xs font-bold transition-colors ${showAneel ? 'text-emerald-800' : 'text-slate-700 group-hover:text-emerald-700'}`}>
               ANEEL
             </span>
-            {loadingAneel && <Loader2 size={11} className="animate-spin text-emerald-600 shrink-0" />}
+            {loadingAneel && <Loader2 size={13} className="animate-spin text-emerald-600 shrink-0" />}
           </label>
 
-          <span className="hidden xl:inline text-[10px] text-slate-400 italic">
+          <span className="hidden xl:inline text-xs text-slate-600 italic">
             (Iniciam desmarcadas para leveza — marque para conferência geográfica)
           </span>
         </div>
 
         {/* Map view & layer toggles */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {/* Municipalities toggle */}
           <button
             type="button"
             onClick={() => setShowMunicipalities(!showMunicipalities)}
-            className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all border ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-bold transition-all border cursor-pointer ${
               showMunicipalities 
-                ? 'bg-emerald-50 text-emerald-700 border-emerald-200 shadow-xs' 
-                : 'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
+                ? 'bg-emerald-50 text-emerald-800 border-emerald-300 shadow-xs' 
+                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
             }`}
             title="Alternar camada com os 142 municípios de Mato Grosso"
           >
-            <Layers size={13} />
+            <Layers size={14} />
             <span>Municípios MT</span>
-            {geoJsonLoading && <Loader2 size={11} className="animate-spin" />}
+            {geoJsonLoading && <Loader2 size={13} className="animate-spin" />}
           </button>
 
           {/* Base Layer Switch */}
-          <div className="flex items-center bg-white border border-slate-200 rounded-lg p-0.5 shadow-xs">
+          <div className="flex items-center bg-white border border-slate-300 rounded-lg p-0.5 shadow-xs">
             <button
               type="button"
               onClick={() => setActiveBaseLayer('satellite')}
-              className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase transition-all ${
+              className={`px-2.5 py-1 min-h-[30px] rounded-md text-xs font-bold uppercase transition-all cursor-pointer ${
                 activeBaseLayer === 'satellite'
                   ? 'bg-slate-800 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-700 hover:text-slate-900'
               }`}
             >
               Satélite
@@ -1146,10 +1146,10 @@ export const NotificacaoMiniMap: React.FC<NotificacaoMiniMapProps> = ({
             <button
               type="button"
               onClick={() => setActiveBaseLayer('osm')}
-              className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase transition-all ${
+              className={`px-2.5 py-1 min-h-[30px] rounded-md text-xs font-bold uppercase transition-all cursor-pointer ${
                 activeBaseLayer === 'osm'
                   ? 'bg-slate-800 text-white shadow-xs'
-                  : 'text-slate-600 hover:text-slate-900'
+                  : 'text-slate-700 hover:text-slate-900'
               }`}
             >
               Mapa
@@ -1161,24 +1161,24 @@ export const NotificacaoMiniMap: React.FC<NotificacaoMiniMapProps> = ({
             type="button"
             onClick={handleFocusCoords}
             disabled={parsedBarragens.length === 0 && !parsedCoords}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] font-bold transition-all border shadow-xs ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-bold transition-all border shadow-xs ${
               (parsedBarragens.length > 0 || parsedCoords)
                 ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-600 cursor-pointer active:scale-95'
-                : 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed opacity-60'
+                : 'bg-slate-100 text-slate-500 border-slate-300 cursor-not-allowed opacity-60'
             }`}
             title={(parsedBarragens.length > 0 || parsedCoords) ? "Centralizar mapa nos pontos das barragens" : "Preencha as coordenadas para habilitar a centralização"}
           >
-            <Crosshair size={13} className={(parsedBarragens.length > 0 || parsedCoords) ? "text-white" : "text-slate-400"} />
+            <Crosshair size={14} className={(parsedBarragens.length > 0 || parsedCoords) ? "text-white" : "text-slate-500"} />
             <span>Centralizar</span>
           </button>
 
           <button
             type="button"
             onClick={handleResetToMT}
-            className="p-1.5 bg-white border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 transition-colors shadow-xs"
+            className="min-w-[34px] min-h-[34px] flex items-center justify-center bg-white border border-slate-300 rounded-lg text-slate-700 hover:bg-slate-50 transition-colors shadow-xs cursor-pointer"
             title="Visão geral do Estado de Mato Grosso"
           >
-            <RotateCcw size={14} />
+            <RotateCcw size={15} />
           </button>
         </div>
       </div>
@@ -1192,29 +1192,29 @@ export const NotificacaoMiniMap: React.FC<NotificacaoMiniMapProps> = ({
           <button
             type="button"
             onClick={handleFocusCoords}
-            className="absolute top-3 right-3 z-[1000] flex items-center gap-1.5 px-3 py-1.5 bg-white/95 hover:bg-white text-emerald-800 hover:text-emerald-900 rounded-xl shadow-lg border border-emerald-200 text-xs font-bold transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xs group"
+            className="absolute top-3 right-3 z-[1000] flex items-center gap-1.5 px-3.5 py-2 min-h-[36px] bg-white/95 hover:bg-white text-emerald-800 hover:text-emerald-900 rounded-xl shadow-lg border border-emerald-200 text-xs font-bold transition-all hover:scale-105 active:scale-95 cursor-pointer backdrop-blur-xs group"
             title="Clique para voltar e centralizar nas barragens"
           >
-            <Crosshair size={14} className="text-emerald-600 group-hover:rotate-90 transition-transform duration-300" />
+            <Crosshair size={15} className="text-emerald-600 group-hover:rotate-90 transition-transform duration-300" />
             <span>Centralizar</span>
           </button>
         )}
 
         {/* Real-time Mouse Coordinate display (GMS) */}
         {mouseGMS && (
-          <div className="absolute bottom-2 left-2 z-[1000] bg-slate-900/85 backdrop-blur-xs text-white px-2.5 py-1 rounded-md text-[10px] font-mono shadow-md border border-white/10 pointer-events-none">
+          <div className="absolute bottom-2 left-2 z-[1000] bg-slate-900/90 backdrop-blur-xs text-white px-3 py-1 rounded-md text-xs font-mono shadow-md border border-white/15 pointer-events-none">
             {mouseGMS}
           </div>
         )}
 
         {/* Click on Map notification popup */}
         {clickedCoord && !readOnly && onSelectCoords && (
-          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-[1000] bg-white/95 backdrop-blur-xs p-3 rounded-xl shadow-xl border-2 border-emerald-500 text-xs flex flex-wrap sm:flex-nowrap items-center gap-3 animate-fade-in max-w-[90vw]">
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 z-[1000] bg-white/95 backdrop-blur-xs p-3.5 rounded-xl shadow-xl border-2 border-emerald-500 text-xs flex flex-wrap sm:flex-nowrap items-center gap-3 animate-fade-in max-w-[90vw]">
             <div className="text-slate-700">
-              <span className="font-bold text-slate-900 block text-[11px]">
-                Coordenada para: <span className="text-emerald-700 font-black">{barragens?.[activeBarragemIndex ?? 0]?.nome || `Barragem #${(activeBarragemIndex ?? 0) + 1}`}</span>
+              <span className="font-bold text-slate-900 block text-xs sm:text-sm">
+                Coordenada para: <span className="text-emerald-800 font-black">{barragens?.[activeBarragemIndex ?? 0]?.nome || `Barragem #${(activeBarragemIndex ?? 0) + 1}`}</span>
               </span>
-              <span className="font-mono text-[10px] text-slate-500">
+              <span className="font-mono text-xs text-slate-600">
                 {toGMS(clickedCoord.lat, true)} | {toGMS(clickedCoord.lng, false)}
               </span>
             </div>
@@ -1222,7 +1222,7 @@ export const NotificacaoMiniMap: React.FC<NotificacaoMiniMapProps> = ({
               <button
                 type="button"
                 onClick={handleApplyClickedCoords}
-                className="px-2.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-[10px] shadow-xs transition-colors cursor-pointer"
+                className="px-3 py-1.5 min-h-[34px] bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs shadow-xs transition-colors cursor-pointer"
               >
                 Usar Coordenada
               </button>
@@ -1235,7 +1235,7 @@ export const NotificacaoMiniMap: React.FC<NotificacaoMiniMapProps> = ({
                     tempClickMarkerRef.current = null;
                   }
                 }}
-                className="px-2 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-lg text-[10px] transition-colors cursor-pointer"
+                className="px-3 py-1.5 min-h-[34px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-lg text-xs transition-colors cursor-pointer"
               >
                 Fechar
               </button>
@@ -1245,24 +1245,24 @@ export const NotificacaoMiniMap: React.FC<NotificacaoMiniMapProps> = ({
       </div>
 
       {/* Footer legend & guidance note */}
-      <div className="p-3 bg-slate-50 border-t border-slate-200 space-y-2 text-[11px] text-slate-600">
+      <div className="p-3.5 bg-slate-50 border-t border-slate-200 space-y-2 text-xs text-slate-700">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Info size={14} className="text-emerald-600 shrink-0" />
+            <Info size={15} className="text-emerald-600 shrink-0" />
             <span>
               Clique em um marcador numerado para selecionar a barragem correspondente ou no mapa para capturar coordenadas.
             </span>
           </div>
           {parsedCoords ? (
-            <div className="text-slate-600 font-mono text-[10px] tabular-nums">
+            <div className="text-slate-700 font-mono text-xs tabular-nums">
               Decimais: {parsedCoords.lat.toFixed(5)}, {parsedCoords.lng.toFixed(5)}
             </div>
           ) : (
-            <span className="text-amber-700 font-semibold">Coordenadas indisponíveis no formulário ativo</span>
+            <span className="text-amber-800 font-semibold">Coordenadas indisponíveis no formulário ativo</span>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1.5 border-t border-slate-200/80 text-[10px] text-slate-500">
-          <span className="font-semibold text-slate-700">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2 border-t border-slate-200/80 text-xs text-slate-600">
+          <span className="font-semibold text-slate-800">
             Vínculo: {relationshipSummary || 'Consulte acima Administra — vínculo oficial / vínculo pendente de revisão / sem vínculo'}
           </span>
           <span>Referências externas (opcionais, iniciam desmarcadas): Novas · Antigas · SNISB · ANEEL</span>

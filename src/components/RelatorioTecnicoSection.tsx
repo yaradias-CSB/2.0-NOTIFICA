@@ -137,19 +137,19 @@ export const RelatorioTecnicoSection: React.FC<RelatorioTecnicoSectionProps> = (
       {/* Barra de Ações Superior do Tópico 6 */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4 shadow-lg">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+          <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+            <span className="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               Documento Oficial
             </span>
-            <span className="text-xs text-slate-400">
+            <span className="text-xs sm:text-sm text-slate-300">
               Modelo Institucional SEMA-MT / CSB-SURH
             </span>
           </div>
-          <h3 className="text-lg font-bold text-white flex items-center gap-2">
-            <FileText className="text-emerald-400" size={20} />
+          <h3 className="text-lg sm:text-xl font-bold text-white flex items-center gap-2">
+            <FileText className="text-emerald-400 shrink-0" size={20} />
             Tópico 6 — Relatório Técnico de Fiscalização Remota
           </h3>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
             Prévia paginada em layout A4 com enquadramentos de satélite individuais, escala métrica, símbolo norte e download DOCX.
           </p>
         </div>
@@ -158,17 +158,17 @@ export const RelatorioTecnicoSection: React.FC<RelatorioTecnicoSectionProps> = (
           <button
             onClick={handleGenerateSatelliteImages}
             disabled={isGenerating}
-            className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-xl text-xs font-bold transition-all disabled:opacity-50"
+            className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[40px] bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 rounded-xl text-xs font-bold transition-all disabled:opacity-50 cursor-pointer"
             title="Atualizar captura de satélite das coordenadas"
           >
-            <RefreshCw size={14} className={isGenerating ? 'animate-spin text-emerald-400' : ''} />
+            <RefreshCw size={15} className={isGenerating ? 'animate-spin text-emerald-400' : ''} />
             {isGenerating ? 'Gerando Imagens...' : 'Atualizar Imagens'}
           </button>
 
           <button
             onClick={handleDownloadDocx}
             disabled={isExportingDocx || isGenerating}
-            className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-emerald-600/20 disabled:opacity-50"
+            className="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[40px] bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition-all shadow-md shadow-emerald-600/20 disabled:opacity-50 cursor-pointer"
           >
             {isExportingDocx ? (
               <Loader2 size={16} className="animate-spin" />
@@ -181,16 +181,16 @@ export const RelatorioTecnicoSection: React.FC<RelatorioTecnicoSectionProps> = (
       </div>
 
       {/* Indicador de Status das Imagens */}
-      <div className="flex flex-wrap items-center justify-between text-xs text-slate-500 bg-slate-50 border border-slate-200 px-4 py-2.5 rounded-xl">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-700 bg-slate-50 border border-slate-200 px-4 py-3 rounded-xl">
         <div className="flex items-center gap-2">
-          <CheckCircle2 size={14} className="text-emerald-600" />
+          <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
           <span>
-            <strong>{activeBarragensList.length}</strong> barragem(ns) configurada(s) no formulário
+            <strong className="text-slate-900">{activeBarragensList.length}</strong> barragem(ns) configurada(s) no formulário
             {generatedFrames.length > 0 && ` • ${generatedFrames.filter(f => !f.error && f.dataUrl).length} enquadramento(s) pronto(s)`}
           </span>
         </div>
         {lastGeneratedAt && (
-          <span className="text-slate-400">
+          <span className="text-xs text-slate-600">
             Última renderização da prévia: {lastGeneratedAt}
           </span>
         )}
@@ -328,13 +328,13 @@ export const RelatorioTecnicoSection: React.FC<RelatorioTecnicoSectionProps> = (
                 {isGenerating && (
                   <div className="p-8 text-center bg-slate-50 border border-dashed border-slate-300 rounded-xl my-4">
                     <Loader2 size={32} className="animate-spin text-emerald-600 mx-auto mb-2" />
-                    <p className="text-xs font-bold text-slate-700">Gerando enquadramentos cartográficos de satélite...</p>
-                    <p className="text-[11px] text-slate-500">Calculando escala métrica real e renderizando marcadores numerados</p>
+                    <p className="text-sm font-bold text-slate-800">Gerando enquadramentos cartográficos de satélite...</p>
+                    <p className="text-xs text-slate-600">Calculando escala métrica real e renderizando marcadores numerados</p>
                   </div>
                 )}
 
                 {!isGenerating && activeBarragensList.length === 0 && (
-                  <div className="p-6 text-center bg-amber-50 border border-amber-200 rounded-xl my-4 text-xs text-amber-800">
+                  <div className="p-6 text-center bg-amber-50 border border-amber-200 rounded-xl my-4 text-sm text-amber-900">
                     <AlertCircle size={20} className="mx-auto mb-1 text-amber-600" />
                     Nenhuma barragem com coordenadas válidas informada no formulário. Adicione coordenadas no Tópico 2 para gerar os enquadramentos.
                   </div>
@@ -346,14 +346,14 @@ export const RelatorioTecnicoSection: React.FC<RelatorioTecnicoSectionProps> = (
 
                   return (
                     <div key={barragem.id || index} className="mb-6 bg-slate-50 border border-slate-200 rounded-xl p-3 shadow-sm">
-                      <div className="flex items-center justify-between mb-2">
+                      <div className="flex items-center justify-between mb-2 gap-2 flex-wrap">
                         <span className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                          <span className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold">
+                          <span className="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-xs font-bold">
                             #{index + 1}
                           </span>
                           {barragem.nome || `Barragem ${index + 1}`}
                         </span>
-                        <span className="text-[10px] text-slate-500 font-mono">
+                        <span className="text-xs text-slate-600 font-mono">
                           LAT: {barragem.lat || "00°00'00,00\""} S | LONG: {barragem.long || "00°00'00,00\""} O
                         </span>
                       </div>
@@ -367,10 +367,10 @@ export const RelatorioTecnicoSection: React.FC<RelatorioTecnicoSectionProps> = (
                             className="w-full h-auto object-cover block"
                           />
                         ) : (
-                          <div className="p-8 text-center text-xs text-slate-400">
+                          <div className="p-8 text-center text-xs text-slate-300">
                             {frame?.error ? (
-                              <div className="text-rose-400">
-                                <AlertCircle size={24} className="mx-auto mb-1 text-rose-400" />
+                              <div className="text-rose-300">
+                                <AlertCircle size={24} className="mx-auto mb-1 text-rose-300" />
                                 {frame.error}
                               </div>
                             ) : (
@@ -381,7 +381,7 @@ export const RelatorioTecnicoSection: React.FC<RelatorioTecnicoSectionProps> = (
                       </div>
 
                       {/* Legenda Oficial Conforme Modelo */}
-                      <p className="text-[11px] text-center text-slate-600 italic mt-2">
+                      <p className="text-xs text-center text-slate-700 italic mt-2">
                         <strong>Figura {index + 1}</strong> — Imagem de satélite da {barragem.nome || `Barragem ${index + 1}`} (Coordenadas: LAT {barragem.lat || "00°00'00,00\""} S | LONG {barragem.long || "00°00'00,00\""} O — {formData.municipioEmpreendimento || 'Mato Grosso'}/MT).
                       </p>
                     </div>

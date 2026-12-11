@@ -439,11 +439,11 @@ export const MesaCadastrosSection: React.FC = () => {
               Cadastros do ecossistema
             </h3>
           </div>
-          <p className="text-xs text-slate-600 leading-relaxed">
+          <p className="text-sm text-slate-700 leading-relaxed">
             O Administra é a fonte oficial dos cadastros. Barragens exibidas como{' '}
             <span className="font-semibold text-emerald-800">Cadastro oficial (Administra)</span>{' '}
             vêm diretamente da base oficial; os demais registros são exibidos como{' '}
-            <span className="font-semibold text-slate-800">Referência derivada</span>{' '}
+            <span className="font-semibold text-slate-900">Referência derivada</span>{' '}
             de documentos e sistemas integrados. Alterações e exclusões diretas não são feitas por este painel.
           </p>
         </div>
@@ -456,10 +456,10 @@ export const MesaCadastrosSection: React.FC = () => {
               void loadSolicitacoes();
             }}
             disabled={loading || solicitacoesLoading}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[38px] rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs sm:text-sm font-bold text-slate-700 cursor-pointer whitespace-nowrap shrink-0 disabled:opacity-60"
           >
             <RefreshCw
-              size={14}
+              size={15}
               className={loading || solicitacoesLoading ? 'animate-spin' : ''}
             />
             <span>Atualizar cadastros</span>
@@ -486,7 +486,7 @@ export const MesaCadastrosSection: React.FC = () => {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveEntity(tab.kind)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
+                  className={`px-3.5 py-2 min-h-[36px] rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
                     isSelected
                       ? 'bg-slate-900 text-white'
                       : 'text-slate-700 hover:text-slate-900 hover:bg-white/70'
@@ -494,8 +494,8 @@ export const MesaCadastrosSection: React.FC = () => {
                 >
                   <span>{tab.label}</span>
                   <span
-                    className={`tabular-nums text-[11px] ${
-                      isSelected ? 'text-slate-300' : 'text-slate-500'
+                    className={`tabular-nums text-xs ${
+                      isSelected ? 'text-slate-200' : 'text-slate-600'
                     }`}
                   >
                     ({count})
@@ -518,10 +518,10 @@ export const MesaCadastrosSection: React.FC = () => {
                   key={opt.value}
                   type="button"
                   onClick={() => setEscopo(opt.value)}
-                  className={`px-2.5 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     active
-                      ? 'bg-white text-slate-900 border border-slate-200 shadow-xs'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white text-slate-900 border border-slate-300 shadow-xs'
+                      : 'text-slate-700 hover:text-slate-900'
                   }`}
                 >
                   {opt.label}
@@ -535,19 +535,19 @@ export const MesaCadastrosSection: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-2 border-t border-slate-100">
           <div className="relative flex-1">
             <Search
-              size={15}
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"
+              size={16}
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"
             />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Filtrar cadastros por nome, município, CAR, SNISB, processo ou registro..."
-              className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium text-slate-800 outline-none focus:border-slate-500 focus:bg-white"
+              className="w-full pl-10 pr-3 py-2.5 min-h-[42px] rounded-lg border border-slate-300 bg-slate-50 text-sm font-medium text-slate-900 placeholder:text-slate-500 outline-none focus:border-slate-600 focus:bg-white"
             />
           </div>
 
-          <div className="text-[11px] font-medium text-slate-500 tabular-nums shrink-0">
+          <div className="text-xs font-semibold text-slate-600 tabular-nums shrink-0">
             Exibindo {paged.total} de{' '}
             {activeEntity === 'empreendedor'
               ? dataset?.totaisSemFiltroEscopo.empreendedores ?? 0
@@ -561,8 +561,8 @@ export const MesaCadastrosSection: React.FC = () => {
         </div>
 
         {dataset?.usuario.documentoMascarado && (
-          <div className="flex items-center gap-2 text-[11px] text-slate-600 pt-1">
-            <Lock size={13} className="text-slate-500 shrink-0" />
+          <div className="flex items-center gap-2 text-xs text-slate-700 pt-1">
+            <Lock size={14} className="text-slate-600 shrink-0" />
             <span>
               Perfil Visualizador: dados sensíveis de CPF/CNPJ permanecem mascarados nesta visualização.
             </span>
@@ -572,7 +572,7 @@ export const MesaCadastrosSection: React.FC = () => {
 
       {/* Error State */}
       {errorMsg && (
-        <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 flex items-start gap-2.5 text-xs text-rose-800">
+        <div className="bg-rose-50 border border-rose-200 rounded-2xl p-4 flex items-start gap-2.5 text-sm text-rose-800">
           <AlertTriangle size={16} className="shrink-0 mt-0.5 text-rose-600" />
           <div className="space-y-1">
             <p className="font-bold">Não foi possível consultar os cadastros</p>
@@ -586,25 +586,25 @@ export const MesaCadastrosSection: React.FC = () => {
         {/* Left List */}
         <div className="xl:col-span-6 bg-white border border-slate-200 rounded-2xl overflow-hidden">
           <div className="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-700">
               {getEntityKindLabel(activeEntity)}s ({paged.total})
             </span>
-            <span className="text-[11px] font-medium text-slate-500 tabular-nums">
+            <span className="text-xs font-semibold text-slate-600 tabular-nums">
               Página {paged.page} de {paged.totalPages}
             </span>
           </div>
 
           {loading ? (
-            <div className="p-8 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
-              <Loader2 size={15} className="animate-spin text-slate-500" />
+            <div className="p-8 text-center text-sm text-slate-600 flex items-center justify-center gap-2">
+              <Loader2 size={16} className="animate-spin text-slate-600" />
               <span>Consultando cadastros...</span>
             </div>
           ) : paged.items.length === 0 ? (
-            <div className="p-8 text-center space-y-1.5">
-              <p className="text-sm font-bold text-slate-700">
+            <div className="p-8 text-center space-y-2">
+              <p className="text-sm font-bold text-slate-800">
                 Nenhum registro encontrado neste escopo
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm text-slate-600">
                 Ajuste o termo de busca ou altere o filtro de escopo para ampliar a consulta.
               </p>
             </div>
@@ -618,7 +618,7 @@ export const MesaCadastrosSection: React.FC = () => {
                     key={item.id}
                     type="button"
                     onClick={() => setSelectedId(item.id)}
-                    className={`w-full text-left px-4 py-3.5 transition-colors cursor-pointer block ${
+                    className={`w-full text-left px-4 py-4 transition-colors cursor-pointer block ${
                       isSelected ? 'bg-slate-50' : 'bg-white hover:bg-slate-50/70'
                     }`}
                   >
@@ -635,13 +635,13 @@ export const MesaCadastrosSection: React.FC = () => {
                           </span>
                         </div>
                         {item.subtitulo && (
-                          <p className="text-xs text-slate-600 truncate">
+                          <p className="text-xs sm:text-sm text-slate-700 truncate">
                             {item.subtitulo}
                           </p>
                         )}
-                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 tabular-nums">
+                        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-600 tabular-nums">
                           <span
-                            className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold ${sourceInfo.badgeClass}`}
+                            className={`inline-flex items-center px-2 py-0.5 rounded-md border text-xs font-bold ${sourceInfo.badgeClass}`}
                           >
                             {sourceInfo.badgeLabel}
                           </span>
@@ -654,9 +654,9 @@ export const MesaCadastrosSection: React.FC = () => {
                         </div>
                       </div>
 
-                      <div className="shrink-0 text-right space-y-0.5">
+                      <div className="shrink-0 text-right space-y-1">
                         <p
-                          className={`text-[11px] font-bold ${
+                          className={`text-xs font-bold ${
                             item.vinculos.vinculado
                               ? 'text-amber-800'
                               : 'text-emerald-700'
@@ -667,7 +667,7 @@ export const MesaCadastrosSection: React.FC = () => {
                             : 'Sem vínculo identificado'}
                         </p>
                         {item.vinculoComUsuario && (
-                          <p className="text-[10px] font-medium text-slate-500">
+                          <p className="text-xs font-medium text-slate-600">
                             Meus processos
                           </p>
                         )}
@@ -681,24 +681,24 @@ export const MesaCadastrosSection: React.FC = () => {
 
           {/* Pagination */}
           {paged.totalPages > 1 && (
-            <div className="px-4 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between">
+            <div className="px-4 py-3 border-t border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
               <button
                 type="button"
                 disabled={paged.page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800 disabled:opacity-40 cursor-pointer"
               >
                 <ChevronLeft size={14} />
                 <span>Anterior</span>
               </button>
-              <span className="text-xs font-medium text-slate-600 tabular-nums">
+              <span className="text-xs font-semibold text-slate-700 tabular-nums">
                 Página {paged.page} de {paged.totalPages}
               </span>
               <button
                 type="button"
                 disabled={paged.page >= paged.totalPages}
                 onClick={() => setPage((p) => Math.min(paged.totalPages, p + 1))}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-bold text-slate-700 disabled:opacity-40 cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-bold text-slate-800 disabled:opacity-40 cursor-pointer"
               >
                 <span>Próxima</span>
                 <ChevronRight size={14} />
@@ -710,7 +710,7 @@ export const MesaCadastrosSection: React.FC = () => {
         {/* Right Detail & Requests Panel */}
         <div className="xl:col-span-6 space-y-4">
           {!selectedRecord || !selectedSourceInfo ? (
-            <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-500">
+            <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-600">
               Selecione um cadastro na lista para visualizar dados detalhados e vínculos identificados.
             </div>
           ) : (
@@ -720,23 +720,23 @@ export const MesaCadastrosSection: React.FC = () => {
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="space-y-1.5 min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                         {getEntityKindLabel(selectedRecord.tipoCadastro)}
                       </span>
                       <span
-                        className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold ${selectedSourceInfo.badgeClass}`}
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-bold ${selectedSourceInfo.badgeClass}`}
                       >
                         {selectedSourceInfo.badgeLabel}
                       </span>
                     </div>
-                    <h4 className="text-base font-black text-slate-900 break-words">
+                    <h4 className="text-base sm:text-lg font-black text-slate-900 break-words">
                       {selectedRecord.titulo}
                     </h4>
-                    <p className="text-[11px] text-slate-600">
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                       Origem: {selectedSourceInfo.originLabel}. {selectedSourceInfo.description}
                     </p>
                   </div>
-                  <span className="text-[11px] font-mono text-slate-500 tabular-nums">
+                  <span className="text-xs font-mono text-slate-600 tabular-nums">
                     ID: {selectedRecord.id}
                   </span>
                 </div>
@@ -744,7 +744,7 @@ export const MesaCadastrosSection: React.FC = () => {
                 {/* Action tabs only appear when official alteration/deletion support exists */}
                 {(alteracaoHabilitada || exclusaoHabilitada) && (
                   <div
-                    className="inline-flex flex-wrap rounded-lg border border-slate-200 bg-slate-100 p-1 gap-1 pt-1"
+                    className="inline-flex flex-wrap rounded-lg border border-slate-300 bg-slate-100 p-1 gap-1 pt-1"
                     role="tablist"
                     aria-label="Ações do registro"
                   >
@@ -756,10 +756,10 @@ export const MesaCadastrosSection: React.FC = () => {
                         setActionMode('detalhes');
                         setSubmitResult(null);
                       }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 ${
+                      className={`px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 ${
                         actionMode === 'detalhes'
                           ? 'bg-white text-slate-900 shadow-xs'
-                          : 'text-slate-600 hover:text-slate-900'
+                          : 'text-slate-700 hover:text-slate-900'
                       }`}
                     >
                       Dados e vínculos
@@ -773,13 +773,13 @@ export const MesaCadastrosSection: React.FC = () => {
                           setActionMode('alteracao');
                           setSubmitResult(null);
                         }}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
+                        className={`px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
                           actionMode === 'alteracao'
                             ? 'bg-white text-slate-900 shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
+                            : 'text-slate-700 hover:text-slate-900'
                         }`}
                       >
-                        <Edit3 size={13} />
+                        <Edit3 size={14} />
                         <span>Solicitar alteração</span>
                       </button>
                     )}
@@ -792,13 +792,13 @@ export const MesaCadastrosSection: React.FC = () => {
                           setActionMode('exclusao');
                           setSubmitResult(null);
                         }}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
+                        className={`px-3 py-1.5 min-h-[34px] rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
                           actionMode === 'exclusao'
                             ? 'bg-white text-slate-900 shadow-xs'
-                            : 'text-slate-600 hover:text-slate-900'
+                            : 'text-slate-700 hover:text-slate-900'
                         }`}
                       >
-                        <Trash2 size={13} />
+                        <Trash2 size={14} />
                         <span>Solicitar exclusão</span>
                       </button>
                     )}
@@ -810,13 +810,13 @@ export const MesaCadastrosSection: React.FC = () => {
               {actionMode === 'detalhes' && (
                 <div className="divide-y divide-slate-200">
                   <div className="p-4 sm:p-5 space-y-3">
-                    <h5 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <h5 className="text-xs font-bold uppercase tracking-wider text-slate-600">
                       Dados cadastrais consultados
                     </h5>
-                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-xs">
+                    <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 text-sm">
                       {renderDetailPairs(selectedRecord).map(([label, value]) => (
                         <div key={label}>
-                          <dt className="text-[11px] font-medium text-slate-500">
+                          <dt className="text-xs font-semibold text-slate-600">
                             {label}
                           </dt>
                           <dd className="font-semibold text-slate-900 break-words tabular-nums">
@@ -829,34 +829,34 @@ export const MesaCadastrosSection: React.FC = () => {
 
                   {/* Related Processes */}
                   <div className="p-4 sm:p-5 space-y-2">
-                    <h5 className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                    <h5 className="text-xs font-bold uppercase tracking-wider text-slate-600">
                       Processos e documentos relacionados
                     </h5>
-                    <p className="text-xs text-slate-700 tabular-nums">
+                    <p className="text-sm text-slate-700 tabular-nums">
                       Documentos vinculados no ecossistema:{' '}
-                      <span className="font-bold">
+                      <span className="font-bold text-slate-900">
                         {selectedRecord.documentosRelacionadosCount}
                       </span>
                     </p>
                     {selectedRecord.processosRelacionados.length > 0 ? (
-                      <p className="text-xs text-slate-700 tabular-nums">
+                      <p className="text-sm text-slate-700 tabular-nums">
                         Processos:{' '}
-                        <span className="font-mono font-semibold">
+                        <span className="font-mono font-semibold text-slate-900">
                           {selectedRecord.processosRelacionados.join(' · ')}
                         </span>
                       </p>
                     ) : (
-                      <p className="text-xs text-slate-500">
+                      <p className="text-sm text-slate-600">
                         Nenhum número de processo administrativo identificado neste registro.
                       </p>
                     )}
                   </div>
 
                   {/* Links Assessment */}
-                  <div className="p-4 sm:p-5 space-y-2.5 bg-slate-50/70">
+                  <div className="p-4 sm:p-5 space-y-3 bg-slate-50/70">
                     <div className="flex items-center justify-between gap-2">
-                      <h5 className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                        <Link2 size={14} className="text-slate-600" />
+                      <h5 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                        <Link2 size={15} className="text-slate-600" />
                         <span>Vínculos identificados</span>
                       </h5>
                       <span
@@ -877,11 +877,11 @@ export const MesaCadastrosSection: React.FC = () => {
                         {selectedRecord.vinculos.motivos.map((m) => (
                           <li
                             key={`${m.tipo}-${m.label}`}
-                            className="px-3 py-2 text-xs flex items-center justify-between gap-2"
+                            className="px-3.5 py-2.5 text-sm flex items-center justify-between gap-2"
                           >
                             <div className="min-w-0">
-                              <p className="font-bold text-slate-800">{m.label}</p>
-                              <p className="text-[11px] text-slate-500 truncate">
+                              <p className="font-bold text-slate-900">{m.label}</p>
+                              <p className="text-xs text-slate-600 truncate">
                                 {m.detalhe}
                               </p>
                             </div>
@@ -892,12 +892,12 @@ export const MesaCadastrosSection: React.FC = () => {
                         ))}
                       </ul>
                     ) : (
-                      <p className="text-xs text-slate-600">
+                      <p className="text-sm text-slate-700">
                         Nenhum vínculo ativo foi localizado entre barragens, responsáveis técnicos, processos ou documentos consultados.
                       </p>
                     )}
 
-                    <p className="text-[11px] text-slate-500 leading-relaxed">
+                    <p className="text-xs text-slate-600 leading-relaxed">
                       Registros com vínculos ativos não podem ser excluídos diretamente.
                     </p>
                   </div>
@@ -905,8 +905,8 @@ export const MesaCadastrosSection: React.FC = () => {
                   {/* Honest, non-technical unavailability message when alteration/deletion is not yet supported */}
                   {(!alteracaoHabilitada || !exclusaoHabilitada) && (
                     <div className="p-4 sm:p-5 bg-slate-50/40">
-                      <div className="bg-white border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 flex items-start gap-2.5">
-                        <Info size={15} className="text-slate-500 shrink-0 mt-0.5" />
+                      <div className="bg-white border border-slate-200 rounded-xl p-4 text-sm text-slate-700 flex items-start gap-2.5">
+                        <Info size={16} className="text-slate-600 shrink-0 mt-0.5" />
                         <p className="leading-relaxed">
                           As solicitações de alteração e exclusão cadastral ainda não estão disponíveis neste painel porque dependem de habilitação no fluxo oficial do Administra.
                         </p>
@@ -920,20 +920,20 @@ export const MesaCadastrosSection: React.FC = () => {
               {actionMode === 'alteracao' && alteracaoHabilitada && (
                 <div className="p-4 sm:p-5 space-y-4">
                   {!canRequest ? (
-                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 flex items-start gap-2">
-                      <Lock size={15} className="text-slate-500 shrink-0 mt-0.5" />
+                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 flex items-start gap-2.5">
+                      <Lock size={16} className="text-slate-600 shrink-0 mt-0.5" />
                       <span>
                         Seu perfil (Visualizador) permite apenas consultar registros. Solicitações de alteração cadastral são restritas a Analista e Administrador.
                       </span>
                     </div>
                   ) : (
                     <form onSubmit={handleSubmitAlteracao} className="space-y-4">
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         {Object.keys(selectedRecord.camposEditable).map((field) => (
-                          <div key={field} className="space-y-1">
+                          <div key={field} className="space-y-1.5">
                             <label
                               htmlFor={`edit-${field}`}
-                              className="block text-[11px] font-bold text-slate-700"
+                              className="block text-xs font-bold text-slate-700"
                             >
                               {FIELD_LABELS[field] || field}
                             </label>
@@ -947,7 +947,7 @@ export const MesaCadastrosSection: React.FC = () => {
                                   [field]: e.target.value,
                                 }))
                               }
-                              className="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs text-slate-900 outline-none focus:border-slate-500"
+                              className="w-full px-3.5 py-2 min-h-[40px] rounded-lg border border-slate-300 bg-white text-sm text-slate-900 outline-none focus:border-slate-500"
                             />
                           </div>
                         ))}
@@ -955,17 +955,17 @@ export const MesaCadastrosSection: React.FC = () => {
 
                       {proposedDiff.length > 0 && (
                         <div className="border border-slate-200 rounded-xl overflow-hidden">
-                          <div className="px-3 py-2 bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                          <div className="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-700">
                             Resumo das alterações propostas ({proposedDiff.length})
                           </div>
                           <div className="divide-y divide-slate-200">
                             {proposedDiff.map((c) => (
                               <div
                                 key={c.field}
-                                className="px-3 py-2 text-xs grid grid-cols-1 sm:grid-cols-3 gap-2"
+                                className="px-3.5 py-2.5 text-sm grid grid-cols-1 sm:grid-cols-3 gap-2"
                               >
-                                <span className="font-bold text-slate-800">{c.label}</span>
-                                <span className="text-slate-500 line-through break-words">
+                                <span className="font-bold text-slate-900">{c.label}</span>
+                                <span className="text-slate-600 line-through break-words">
                                   {c.anterior}
                                 </span>
                                 <span className="text-slate-900 font-semibold break-words">
@@ -977,10 +977,10 @@ export const MesaCadastrosSection: React.FC = () => {
                         </div>
                       )}
 
-                      <div className="space-y-1">
+                      <div className="space-y-1.5">
                         <label
                           htmlFor="alteracao-justificativa"
-                          className="block text-[11px] font-bold text-slate-700"
+                          className="block text-xs font-bold text-slate-700"
                         >
                           Justificativa da solicitação de alteração *
                         </label>
@@ -990,7 +990,7 @@ export const MesaCadastrosSection: React.FC = () => {
                           value={alteracaoJustificativa}
                           onChange={(e) => setAlteracaoJustificativa(e.target.value)}
                           placeholder="Descreva a motivação técnica ou documental para corrigir este cadastro..."
-                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs text-slate-900 outline-none focus:border-slate-500"
+                          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-500 outline-none focus:border-slate-500"
                         />
                       </div>
 
@@ -1002,12 +1002,12 @@ export const MesaCadastrosSection: React.FC = () => {
                             proposedDiff.length === 0 ||
                             alteracaoJustificativa.trim().length < 5
                           }
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-xs font-bold text-white cursor-pointer"
+                          className="inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-40 text-xs font-bold text-white cursor-pointer"
                         >
                           {submitting ? (
-                            <Loader2 size={14} className="animate-spin" />
+                            <Loader2 size={15} className="animate-spin" />
                           ) : (
-                            <Send size={14} />
+                            <Send size={15} />
                           )}
                           <span>Enviar solicitação de alteração</span>
                         </button>
@@ -1022,18 +1022,18 @@ export const MesaCadastrosSection: React.FC = () => {
               {/* Tab 3: Request Deletion (only rendered if official support is enabled) */}
               {actionMode === 'exclusao' && exclusaoHabilitada && (
                 <div className="p-4 sm:p-5 space-y-4">
-                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 space-y-1">
+                  <div className="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-sm text-slate-700 space-y-1">
                     <p className="font-bold text-slate-900">
                       Exclusão controlada para análise
                     </p>
-                    <p className="text-[11px] leading-relaxed">
+                    <p className="text-xs sm:text-sm leading-relaxed">
                       Solicitar exclusão não apaga o registro diretamente. O cadastro permanece ativo no Administra até a análise e aprovação pelo fluxo oficial.
                     </p>
                   </div>
 
                   {selectedRecord.vinculos.vinculado ? (
-                    <div className="bg-rose-50/70 border border-rose-200 rounded-xl p-4 space-y-2.5 text-xs text-rose-900">
-                      <div className="flex items-start gap-2">
+                    <div className="bg-rose-50/70 border border-rose-200 rounded-xl p-4 space-y-2.5 text-sm text-rose-900">
+                      <div className="flex items-start gap-2.5">
                         <ShieldAlert size={16} className="text-rose-600 shrink-0 mt-0.5" />
                         <div className="space-y-1">
                           <p className="font-bold">
@@ -1047,11 +1047,11 @@ export const MesaCadastrosSection: React.FC = () => {
                         {selectedRecord.vinculos.motivos.map((m) => (
                           <li
                             key={`${m.tipo}-${m.label}`}
-                            className="px-3 py-2 flex items-center justify-between gap-2"
+                            className="px-3.5 py-2.5 flex items-center justify-between gap-2"
                           >
                             <div>
                               <p className="font-bold text-slate-900">{m.label}</p>
-                              <p className="text-[11px] text-slate-600">{m.detalhe}</p>
+                              <p className="text-xs text-slate-600">{m.detalhe}</p>
                             </div>
                             <span className="font-bold tabular-nums">{m.quantidade}</span>
                           </li>
@@ -1059,18 +1059,18 @@ export const MesaCadastrosSection: React.FC = () => {
                       </ul>
                     </div>
                   ) : !canRequest ? (
-                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 flex items-start gap-2">
-                      <Lock size={15} className="text-slate-500 shrink-0 mt-0.5" />
+                    <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 flex items-start gap-2.5">
+                      <Lock size={16} className="text-slate-600 shrink-0 mt-0.5" />
                       <span>
                         Seu perfil (Visualizador) não tem permissão para solicitar exclusão cadastral.
                       </span>
                     </div>
                   ) : (
-                    <form onSubmit={handleSubmitExclusao} className="space-y-3">
-                      <div className="space-y-1">
+                    <form onSubmit={handleSubmitExclusao} className="space-y-3.5">
+                      <div className="space-y-1.5">
                         <label
                           htmlFor="exclusao-justificativa"
-                          className="block text-[11px] font-bold text-slate-700"
+                          className="block text-xs font-bold text-slate-700"
                         >
                           Justificativa para solicitar exclusão *
                         </label>
@@ -1080,7 +1080,7 @@ export const MesaCadastrosSection: React.FC = () => {
                           value={exclusaoJustificativa}
                           onChange={(e) => setExclusaoJustificativa(e.target.value)}
                           placeholder="Explique por que o registro deve passar pela análise oficial de exclusão..."
-                          className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs text-slate-900 outline-none focus:border-slate-500"
+                          className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm text-slate-900 placeholder:text-slate-500 outline-none focus:border-slate-500"
                         />
                       </div>
 
@@ -1088,12 +1088,12 @@ export const MesaCadastrosSection: React.FC = () => {
                         <button
                           type="submit"
                           disabled={submitting || exclusaoJustificativa.trim().length < 5}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-rose-700 hover:bg-rose-800 disabled:opacity-40 text-xs font-bold text-white cursor-pointer"
+                          className="inline-flex items-center gap-2 px-4 py-2 min-h-[38px] rounded-lg bg-rose-700 hover:bg-rose-800 disabled:opacity-40 text-xs font-bold text-white cursor-pointer"
                         >
                           {submitting ? (
-                            <Loader2 size={14} className="animate-spin" />
+                            <Loader2 size={15} className="animate-spin" />
                           ) : (
-                            <Trash2 size={14} />
+                            <Trash2 size={15} />
                           )}
                           <span>Solicitar exclusão para análise</span>
                         </button>
@@ -1112,17 +1112,17 @@ export const MesaCadastrosSection: React.FC = () => {
       {/* Official Request Tracking Section (Alteration & Deletion Requests Only) */}
       <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
         <div className="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div className="space-y-0.5">
-            <h4 className="text-sm font-black text-slate-900 flex items-center gap-2">
+          <div className="space-y-1">
+            <h4 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
               <Clock size={16} className="text-slate-600" />
               <span>Acompanhamento de solicitações de alteração e exclusão</span>
             </h4>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs sm:text-sm text-slate-600">
               Acompanhe pedidos enviados para análise oficial no Administra.
             </p>
           </div>
           {solicitacoesLoading && (
-            <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+            <span className="inline-flex items-center gap-1.5 text-xs text-slate-600">
               <Loader2 size={14} className="animate-spin" />
               <span>Consultando...</span>
             </span>
@@ -1131,14 +1131,14 @@ export const MesaCadastrosSection: React.FC = () => {
 
         <div className="divide-y divide-slate-200">
           {solicitacoesError && (
-            <div className="p-4 text-xs text-rose-800 bg-rose-50">
+            <div className="p-4 text-sm text-rose-800 bg-rose-50">
               {solicitacoesError}
             </div>
           )}
 
           {solicitacoes && !solicitacoes.supported && (
-            <div className="p-4 sm:p-5 text-xs text-slate-600 flex items-start gap-2.5 bg-slate-50/50">
-              <Info size={16} className="text-slate-500 shrink-0 mt-0.5" />
+            <div className="p-4 sm:p-5 text-sm text-slate-700 flex items-start gap-2.5 bg-slate-50/50">
+              <Info size={16} className="text-slate-600 shrink-0 mt-0.5" />
               <p className="leading-relaxed">
                 O envio e o acompanhamento de solicitações de alteração e exclusão ainda não estão disponíveis neste painel. Quando o fluxo oficial for liberado no Administra, seus pedidos aparecerão aqui com a respectiva decisão.
               </p>
@@ -1146,7 +1146,7 @@ export const MesaCadastrosSection: React.FC = () => {
           )}
 
           {solicitacoes && solicitacoes.supported && solicitacoes.items.length === 0 && (
-            <div className="p-4 sm:p-5 text-xs text-slate-500">
+            <div className="p-4 sm:p-5 text-sm text-slate-600">
               Nenhuma solicitação de alteração ou exclusão enviada até o momento.
             </div>
           )}
@@ -1154,7 +1154,7 @@ export const MesaCadastrosSection: React.FC = () => {
           {solicitacoes && solicitacoes.supported && solicitacoes.items.length > 0 && (
             <div className="divide-y divide-slate-200">
               {solicitacoes.items.map((reqItem) => (
-                <div key={reqItem.id} className="p-4 space-y-2 text-xs">
+                <div key={reqItem.id} className="p-4 space-y-2 text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="space-y-0.5">
                       <p className="font-bold text-slate-900">
@@ -1163,13 +1163,13 @@ export const MesaCadastrosSection: React.FC = () => {
                           : 'Solicitação de alteração'}{' '}
                         — {reqItem.registroTitulo}
                       </p>
-                      <p className="text-[11px] text-slate-500 tabular-nums">
+                      <p className="text-xs text-slate-600 tabular-nums">
                         {getEntityKindLabel(reqItem.tipoCadastro)} · Solicitante:{' '}
                         {reqItem.solicitanteNome} · {formatIsoDate(reqItem.dataSolicitacao)}
                       </p>
                     </div>
                     <span
-                      className={`font-bold ${getSolicitacaoStatusTextClass(
+                      className={`text-xs font-bold ${getSolicitacaoStatusTextClass(
                         reqItem.status
                       )}`}
                     >
@@ -1180,7 +1180,7 @@ export const MesaCadastrosSection: React.FC = () => {
                     Justificativa: {reqItem.justificativaSolicitante}
                   </p>
                   {reqItem.justificativaDecisao && (
-                    <p className="text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-2">
+                    <p className="text-slate-800 bg-slate-50 border border-slate-200 rounded-lg p-2.5">
                       Justificativa da decisão: {reqItem.justificativaDecisao}
                     </p>
                   )}
@@ -1195,34 +1195,34 @@ export const MesaCadastrosSection: React.FC = () => {
       {solicitacoes && solicitacoes.outboxEmpreendedorDisponivel && (
         <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
           <div className="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div className="space-y-0.5">
-              <h4 className="text-sm font-black text-slate-900 flex items-center gap-2">
+            <div className="space-y-1">
+              <h4 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
                 <FileCheck2 size={16} className="text-slate-600" />
                 <span>Comprovantes de novos empreendedores enviados pelo Notifica</span>
               </h4>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Histórico dos envios de cadastro de empreendedor originados no Notifica. Não representa cadastro oficial completo nem pedido de alteração ou exclusão.
               </p>
             </div>
-            <span className="text-xs font-bold text-slate-500 tabular-nums shrink-0">
+            <span className="text-xs font-bold text-slate-600 tabular-nums shrink-0">
               {solicitacoes.outboxEmpreendedor.length} registro(s)
             </span>
           </div>
 
           <div className="p-4 sm:p-5">
             {solicitacoes.outboxEmpreendedor.length === 0 ? (
-              <p className="text-xs text-slate-500">
+              <p className="text-sm text-slate-600">
                 Nenhum envio de novo empreendedor registrado pelo Notifica até o momento.
               </p>
             ) : (
               <div className="overflow-x-auto border border-slate-200 rounded-xl">
-                <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-600">
                     <tr>
-                      <th className="px-3 py-2">Empreendedor informado</th>
-                      <th className="px-3 py-2">Responsável pelo envio</th>
-                      <th className="px-3 py-2">Situação do envio</th>
-                      <th className="px-3 py-2">Data do envio</th>
+                      <th className="px-3.5 py-2.5">Empreendedor informado</th>
+                      <th className="px-3.5 py-2.5">Responsável pelo envio</th>
+                      <th className="px-3.5 py-2.5">Situação do envio</th>
+                      <th className="px-3.5 py-2.5">Data do envio</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200">
@@ -1230,32 +1230,32 @@ export const MesaCadastrosSection: React.FC = () => {
                       const statusInfo = getSubmissionReceiptStatusInfo(op.estado);
                       return (
                         <tr key={op.id} className="bg-white">
-                          <td className="px-3 py-2.5">
+                          <td className="px-3.5 py-3">
                             <p className="font-bold text-slate-900">
                               {op.entidadeNome || 'Empreendedor enviado pelo Notifica'}
                             </p>
                             {op.cpfCnpj && (
-                              <p className="text-[11px] text-slate-500 tabular-nums">
+                              <p className="text-xs text-slate-600 tabular-nums">
                                 {op.cpfCnpj}
                               </p>
                             )}
                           </td>
-                          <td className="px-3 py-2.5 text-slate-700">
+                          <td className="px-3.5 py-3 text-slate-700">
                             {op.solicitanteNome} ({op.solicitanteRole})
                           </td>
-                          <td className="px-3 py-2.5">
+                          <td className="px-3.5 py-3">
                             <span
-                              className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-bold ${statusInfo.badgeClass}`}
+                              className={`inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-bold ${statusInfo.badgeClass}`}
                             >
                               {statusInfo.label}
                             </span>
                             {statusInfo.helper && (
-                              <p className="text-[11px] text-slate-500 mt-1">
+                              <p className="text-xs text-slate-600 mt-1">
                                 {statusInfo.helper}
                               </p>
                             )}
                           </td>
-                          <td className="px-3 py-2.5 text-slate-600 tabular-nums">
+                          <td className="px-3.5 py-3 text-slate-700 tabular-nums">
                             {formatIsoDate(op.createdAt)}
                           </td>
                         </tr>
@@ -1351,14 +1351,14 @@ function renderDetailPairs(record: AnyCadastroView): Array<[string, string | und
 function renderSubmitFeedback(res: SubmitSolicitacaoResponse) {
   return (
     <div
-      className={`border rounded-xl p-3.5 text-xs space-y-2 ${
+      className={`border rounded-xl p-4 text-sm space-y-2 ${
         res.ok
           ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
           : 'bg-amber-50 border-amber-200 text-amber-950'
       }`}
     >
-      <div className="flex items-start gap-2">
-        <AlertTriangle size={15} className="shrink-0 mt-0.5 text-amber-600" />
+      <div className="flex items-start gap-2.5">
+        <AlertTriangle size={16} className="shrink-0 mt-0.5 text-amber-600" />
         <p>
           {res.ok
             ? 'Solicitação registrada para análise.'
@@ -1367,12 +1367,12 @@ function renderSubmitFeedback(res: SubmitSolicitacaoResponse) {
       </div>
 
       {res.alteracoesPropostas && Object.keys(res.alteracoesPropostas).length > 0 && (
-        <div className="bg-white border border-amber-200 rounded-lg p-2.5 space-y-1">
-          <p className="text-[11px] font-bold text-slate-700">
+        <div className="bg-white border border-amber-200 rounded-lg p-3 space-y-1">
+          <p className="text-xs font-bold text-slate-800">
             Campos informados:
           </p>
           {Object.entries(res.alteracoesPropostas).map(([field, diff]) => (
-            <p key={field} className="text-[11px] text-slate-700">
+            <p key={field} className="text-xs text-slate-700">
               <span className="font-bold">{FIELD_LABELS[field] || field}:</span>{' '}
               {diff.anterior || '—'} → {diff.proposto || '—'}
             </p>

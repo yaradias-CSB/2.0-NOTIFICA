@@ -182,7 +182,7 @@ export const ChangeRequestModal: React.FC<ChangeRequestModalProps> = ({
               <h3 className="font-black text-base tracking-tight">
                 Solicitar Alteração de Registro Externo
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs sm:text-sm text-slate-300">
                 Origem protegida: <strong className="text-amber-300">{ownerInfo.name}</strong> • Alvo:{' '}
                 <strong className="text-white">{targetLabel}</strong>
               </p>
@@ -191,7 +191,7 @@ export const ChangeRequestModal: React.FC<ChangeRequestModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors"
+            className="p-2 min-w-[36px] min-h-[36px] text-slate-300 hover:text-white hover:bg-slate-800 rounded-xl transition-colors cursor-pointer flex items-center justify-center"
             aria-label="Fechar"
           >
             <X size={18} />
@@ -199,7 +199,7 @@ export const ChangeRequestModal: React.FC<ChangeRequestModalProps> = ({
         </div>
 
         <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-6">
-          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-sm text-amber-950 leading-relaxed">
             Por regra do ecossistema CSB, informações cadastradas por outro sistema não podem ser
             sobrescritas diretamente. Sua proposta ficará registrada para que o analista ou
             administrador de <strong>{ownerInfo.name}</strong> possa <strong>Aprovar</strong> ou{' '}
@@ -208,19 +208,19 @@ export const ChangeRequestModal: React.FC<ChangeRequestModalProps> = ({
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                 Analista Solicitante (Sessão Autenticada)
               </label>
               <input
                 type="text"
                 value={sessionAnalystName}
                 readOnly
-                className="w-full px-3.5 py-2.5 bg-slate-100 border-2 border-slate-200 rounded-xl text-sm font-bold text-slate-700 outline-none cursor-not-allowed"
+                className="w-full px-3.5 py-2.5 min-h-[42px] bg-slate-100 border border-slate-300 rounded-xl text-sm font-bold text-slate-700 outline-none cursor-not-allowed"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                 Justificativa Técnica da Alteração *
               </label>
               <input
@@ -228,7 +228,7 @@ export const ChangeRequestModal: React.FC<ChangeRequestModalProps> = ({
                 value={justification}
                 onChange={(e) => setJustification(e.target.value)}
                 placeholder="Ex: Atualização de CNPJ/endereço conforme documentação protocolada"
-                className="w-full px-3.5 py-2.5 bg-white border-2 border-slate-200 rounded-xl text-sm font-bold text-slate-800 focus:border-emerald-600 outline-none"
+                className="w-full px-3.5 py-2.5 min-h-[42px] bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:border-emerald-600 outline-none"
                 required
               />
             </div>
@@ -236,10 +236,10 @@ export const ChangeRequestModal: React.FC<ChangeRequestModalProps> = ({
 
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-black uppercase tracking-widest text-slate-500">
+              <h4 className="text-xs font-black uppercase tracking-wider text-slate-600">
                 Campos Propostos para Atualização
               </h4>
-              <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
+              <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">
                 {changedFields.length} {changedFields.length === 1 ? 'campo alterado' : 'campos alterados'}
               </span>
             </div>
@@ -257,13 +257,13 @@ export const ChangeRequestModal: React.FC<ChangeRequestModalProps> = ({
                 return (
                   <div
                     key={field.key}
-                    className={`p-3 rounded-2xl border transition-all ${
+                    className={`p-3.5 rounded-2xl border transition-all ${
                       isModified
                         ? 'bg-emerald-50/50 border-emerald-300'
                         : 'bg-slate-50/60 border-slate-200'
                     }`}
                   >
-                    <label className="block text-[10px] font-black uppercase tracking-widest text-slate-600 mb-1">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                       {field.label}
                     </label>
                     {field.type === 'select' && field.options ? (
@@ -272,7 +272,7 @@ export const ChangeRequestModal: React.FC<ChangeRequestModalProps> = ({
                         onChange={(e) =>
                           setFormValues((prev) => ({ ...prev, [field.key]: e.target.value }))
                         }
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-800 focus:border-emerald-600 outline-none"
+                        className="w-full px-3 py-2 min-h-[40px] bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:border-emerald-600 outline-none"
                       >
                         <option value="">Selecione...</option>
                         {field.options.map((opt) => (
@@ -288,14 +288,14 @@ export const ChangeRequestModal: React.FC<ChangeRequestModalProps> = ({
                         onChange={(e) =>
                           setFormValues((prev) => ({ ...prev, [field.key]: e.target.value }))
                         }
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-800 focus:border-emerald-600 outline-none"
+                        className="w-full px-3 py-2 min-h-[40px] bg-white border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 focus:border-emerald-600 outline-none"
                       />
                     )}
                     {isModified && (
-                      <p className="mt-1.5 text-[10px] text-slate-600 flex items-center gap-1 flex-wrap">
-                        <span className="line-through text-rose-600">{originalValue || '(vazio)'}</span>
-                        <ArrowRight size={10} className="text-emerald-600 shrink-0" />
-                        <span className="font-bold text-emerald-700">{currentValue || '(vazio)'}</span>
+                      <p className="mt-2 text-xs text-slate-700 flex items-center gap-1.5 flex-wrap">
+                        <span className="line-through text-rose-700">{originalValue || '(vazio)'}</span>
+                        <ArrowRight size={12} className="text-emerald-600 shrink-0" />
+                        <span className="font-bold text-emerald-800">{currentValue || '(vazio)'}</span>
                       </p>
                     )}
                   </div>
@@ -308,16 +308,16 @@ export const ChangeRequestModal: React.FC<ChangeRequestModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 bg-white border border-slate-300 text-slate-700 rounded-xl text-xs font-bold hover:bg-slate-50 transition-colors"
+              className="px-4 py-2.5 min-h-[40px] bg-white border border-slate-300 text-slate-700 rounded-xl text-sm font-bold hover:bg-slate-50 transition-colors cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={submitting || changedFields.length === 0}
-              className="px-5 py-2.5 bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-amber-600/20 transition-all"
+              className="px-5 py-2.5 min-h-[40px] bg-amber-600 hover:bg-amber-700 disabled:opacity-50 text-white rounded-xl text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-amber-600/20 transition-all cursor-pointer"
             >
-              {submitting ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
+              {submitting ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
               Enviar Solicitação
             </button>
           </div>

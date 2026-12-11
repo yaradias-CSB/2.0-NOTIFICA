@@ -233,9 +233,9 @@ export const SolicitacoesVistoriaView: React.FC = () => {
             type="button"
             onClick={() => void loadSolicitacoes()}
             disabled={loading}
-            className="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
+            className="px-4 py-2 min-h-[38px] text-xs sm:text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 rounded-xl transition-colors flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
           >
-            <RefreshCw size={14} className={loading ? 'animate-spin text-emerald-600' : ''} />
+            <RefreshCw size={15} className={loading ? 'animate-spin text-emerald-600' : ''} />
             <span>Atualizar</span>
           </button>
 
@@ -246,7 +246,7 @@ export const SolicitacoesVistoriaView: React.FC = () => {
                 setEditingRecord(null);
                 setIsCreateOpen(true);
               }}
-              className="px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap shrink-0"
+              className="px-4 py-2 min-h-[38px] text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap shrink-0"
             >
               <Plus size={15} />
               <span>Solicitar vistoria</span>
@@ -259,13 +259,13 @@ export const SolicitacoesVistoriaView: React.FC = () => {
       <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="relative flex-1 max-w-md">
-            <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
             <input
               type="text"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Buscar por barragem, município, processo, empreendedor ou relato..."
-              className="w-full pl-9 pr-3 py-2 text-sm text-slate-900 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+              className="w-full pl-10 pr-3 py-2.5 min-h-[42px] text-sm text-slate-900 placeholder:text-slate-500 bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
             />
           </div>
 
@@ -282,10 +282,10 @@ export const SolicitacoesVistoriaView: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => setStatusFilter(tab.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums ${
+                className={`px-3.5 py-2 min-h-[38px] rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 tabular-nums ${
                   statusFilter === tab.id
                     ? 'bg-slate-900 text-white'
-                    : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200/70'
                 }`}
               >
                 {tab.label} ({tab.count})
@@ -471,8 +471,8 @@ export const SolicitacoesVistoriaView: React.FC = () => {
                 </div>
 
                 {/* Relato */}
-                <div className="bg-slate-50/80 border border-slate-100 rounded-xl p-3.5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">
+                <div className="bg-slate-50/80 border border-slate-200/80 rounded-xl p-4">
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                     Relato da solicitação
                   </p>
                   <p className="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
@@ -483,16 +483,16 @@ export const SolicitacoesVistoriaView: React.FC = () => {
                 {/* Details when realized */}
                 {(realizada || item.observacao_campo || (item.equipe && item.equipe.length > 0) || item.data_vistoria) && (
                   <div className="border-t border-slate-100 pt-3.5 space-y-2.5">
-                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600">
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-slate-700">
                       {item.data_vistoria && (
                         <span className="inline-flex items-center gap-1.5 tabular-nums font-medium text-slate-800">
-                          <Calendar size={13} className="text-emerald-600" />
+                          <Calendar size={14} className="text-emerald-600" />
                           Data da vistoria: {formatDateBr(item.data_vistoria)}
                         </span>
                       )}
                       {item.equipe && item.equipe.length > 0 && (
                         <span className="inline-flex items-center gap-1.5">
-                          <Users size={13} className="text-slate-400" />
+                          <Users size={14} className="text-slate-500" />
                           <span>
                             Equipe:{' '}
                             <strong className="font-semibold text-slate-800">
@@ -504,8 +504,8 @@ export const SolicitacoesVistoriaView: React.FC = () => {
                     </div>
 
                     {item.observacao_campo && (
-                      <div className="bg-emerald-50/50 border border-emerald-200/80 rounded-xl p-3.5">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-800 mb-1">
+                      <div className="bg-emerald-50/60 border border-emerald-200 rounded-xl p-4">
+                        <p className="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-1.5">
                           Observações de campo
                         </p>
                         <p className="text-sm text-slate-800 whitespace-pre-wrap leading-relaxed">
@@ -517,7 +517,7 @@ export const SolicitacoesVistoriaView: React.FC = () => {
                 )}
 
                 {cancelada && (item.motivo_cancelamento || item.cancelado_em) && (
-                  <div className="text-xs text-rose-700 bg-rose-50/70 border border-rose-200/70 rounded-xl px-3.5 py-2.5">
+                  <div className="text-sm text-rose-800 bg-rose-50/70 border border-rose-200 rounded-xl px-4 py-3">
                     <span className="font-semibold">
                       Cancelada{item.cancelado_em ? ` em ${formatDateBr(item.cancelado_em)}` : ''}
                       {item.cancelado_por_nome ? ` por ${item.cancelado_por_nome}` : ''}
@@ -526,9 +526,9 @@ export const SolicitacoesVistoriaView: React.FC = () => {
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pt-1 tabular-nums">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 pt-1 tabular-nums">
                   <span>
-                    Solicitante: <strong className="font-medium text-slate-700">{item.solicitante_nome || '—'}</strong>
+                    Solicitante: <strong className="font-semibold text-slate-800">{item.solicitante_nome || '—'}</strong>
                   </span>
                   <span>Registrada em {formatDateBr(item.created_at)}</span>
                 </div>
@@ -573,14 +573,14 @@ export const SolicitacoesVistoriaView: React.FC = () => {
               <h2 id="cancelar-solicitacao-title" className="text-base font-bold text-slate-900">
                 Cancelar Solicitação de Vistoria
               </h2>
-              <p className="text-xs text-slate-600">
+              <p className="text-sm text-slate-600">
                 Confirma o cancelamento da solicitação para{' '}
                 <strong>{cancelTarget.nome_barragem || 'esta barragem'}</strong>?
               </p>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
                 Motivo do cancelamento (opcional)
               </label>
               <textarea
@@ -589,7 +589,7 @@ export const SolicitacoesVistoriaView: React.FC = () => {
                 maxLength={500}
                 rows={3}
                 placeholder="Informe o motivo (sem CPF/CNPJ)"
-                className="w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
+                className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500"
               />
             </div>
 
@@ -601,14 +601,14 @@ export const SolicitacoesVistoriaView: React.FC = () => {
                   setCancelMotivo('');
                 }}
                 disabled={cancelling}
-                className="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer"
+                className="px-4 py-2 min-h-[38px] text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 cursor-pointer"
               >
                 Voltar
               </button>
               <button
                 type="submit"
                 disabled={cancelling}
-                className="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-xl flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 min-h-[38px] text-sm font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-xl flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {cancelling ? <Loader2 size={14} className="animate-spin" /> : <XCircle size={14} />}
                 <span>Confirmar cancelamento</span>
@@ -634,22 +634,22 @@ export const SolicitacoesVistoriaView: React.FC = () => {
               <h2 id="observacao-campo-title" className="text-base font-bold text-slate-900">
                 Observações de Campo
               </h2>
-              <p className="text-xs text-slate-600">
+              <p className="text-sm text-slate-600">
                 {obsTarget.nome_barragem || 'Barragem'}
                 {obsTarget.municipio ? ` · ${obsTarget.municipio}` : ''}
               </p>
             </div>
 
             {obsError && (
-              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs font-medium flex items-start gap-2">
+              <div className="p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-medium flex items-start gap-2">
                 <AlertCircle size={15} className="shrink-0 mt-0.5 text-rose-600" />
                 <span>{obsError}</span>
               </div>
             )}
 
             <div>
-              <div className="flex items-center justify-between gap-2 mb-1">
-                <label className="block text-xs font-semibold text-slate-700">
+              <div className="flex items-center justify-between gap-2 mb-1.5">
+                <label className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                   Observação de campo
                 </label>
                 <span
@@ -658,7 +658,7 @@ export const SolicitacoesVistoriaView: React.FC = () => {
                       ? 'text-rose-600'
                       : obsText.length >= 900
                         ? 'text-amber-600'
-                        : 'text-slate-500'
+                        : 'text-slate-600'
                   }`}
                 >
                   {obsText.length} / {SOLICITACAO_OBSERVACAO_MAX} caracteres
@@ -670,7 +670,7 @@ export const SolicitacoesVistoriaView: React.FC = () => {
                 maxLength={SOLICITACAO_OBSERVACAO_MAX}
                 rows={4}
                 placeholder="Registre observações coletadas em campo (não informe CPF/CNPJ)."
-                className="w-full px-3 py-2.5 text-sm text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
+                className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500"
               />
             </div>
 
@@ -683,14 +683,14 @@ export const SolicitacoesVistoriaView: React.FC = () => {
                   setObsError(null);
                 }}
                 disabled={savingObs}
-                className="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 cursor-pointer"
+                className="px-4 py-2 min-h-[38px] text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 cursor-pointer"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
                 disabled={savingObs}
-                className="px-4 py-2 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 min-h-[38px] text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 rounded-xl flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {savingObs ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle2 size={14} />}
                 <span>Salvar observação</span>

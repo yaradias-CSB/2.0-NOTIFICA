@@ -68,10 +68,10 @@ export const RetificarDocumentoModal: React.FC<RetificarDocumentoModalProps> = (
               <FileEdit size={18} />
             </div>
             <div className="min-w-0">
-              <h2 id="retificar-doc-modal-title" className="text-sm font-bold text-slate-900 truncate">
+              <h2 id="retificar-doc-modal-title" className="text-base font-bold text-slate-900 truncate">
                 Abrir Retificação Auditável
               </h2>
-              <p className="text-xs text-slate-500 truncate">
+              <p className="text-xs sm:text-sm text-slate-600 truncate">
                 {doc.tipo_documento || 'Documento'} · {docNumber}
               </p>
             </div>
@@ -80,21 +80,21 @@ export const RetificarDocumentoModal: React.FC<RetificarDocumentoModalProps> = (
             type="button"
             onClick={onCancel}
             disabled={submitting}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200/60 transition-colors cursor-pointer"
             aria-label="Fechar"
           >
-            <X size={16} />
+            <X size={18} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-5 space-y-4">
-          <div className="p-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 text-xs flex items-start gap-2.5">
-            <ShieldAlert size={16} className="text-amber-700 shrink-0 mt-0.5" />
+        <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4">
+          <div className="p-3.5 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 text-sm flex items-start gap-2.5">
+            <ShieldAlert size={18} className="text-amber-700 shrink-0 mt-0.5" />
             <div className="space-y-1">
               <p className="font-semibold">
                 O documento concluído original permanecerá imutável para fins de auditoria.
               </p>
-              <p className="text-[11px] text-amber-800">
+              <p className="text-xs text-amber-900/90 leading-relaxed">
                 Será aberto um novo rascunho vinculado ao documento de origem ({docNumber}
                 {docProcess ? ` · Proc. ${docProcess}` : ''}
                 {docBarragem ? ` · ${docBarragem}` : ''}), registrando autor, data/hora e justificativa.
@@ -105,7 +105,7 @@ export const RetificarDocumentoModal: React.FC<RetificarDocumentoModalProps> = (
           <div>
             <label
               htmlFor="retificacao-justificativa-input"
-              className="block text-xs font-semibold text-slate-700 mb-1.5"
+              className="block text-sm font-bold text-slate-700 mb-1.5"
             >
               Justificativa da retificação <span className="text-rose-600">*</span>
             </label>
@@ -116,24 +116,24 @@ export const RetificarDocumentoModal: React.FC<RetificarDocumentoModalProps> = (
               rows={3}
               required
               placeholder="Descreva o motivo técnico ou administrativo da retificação (mínimo 5 caracteres)..."
-              className="w-full px-3 py-2 text-sm text-slate-900 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 resize-y"
+              className="w-full px-3.5 py-2.5 text-sm text-slate-900 bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 resize-y"
             />
-            {error && <p className="mt-1.5 text-xs font-medium text-rose-600">{error}</p>}
+            {error && <p className="mt-1.5 text-xs font-semibold text-rose-700">{error}</p>}
           </div>
 
-          <div className="pt-2 border-t border-slate-100 flex items-center justify-end gap-2">
+          <div className="pt-3 border-t border-slate-200 flex items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onCancel}
               disabled={submitting}
-              className="px-4 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
+              className="min-h-[40px] px-4 py-2 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="submit"
               disabled={submitting || justification.trim().length < 5}
-              className="px-4 py-2 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-xl transition-colors disabled:opacity-50 cursor-pointer"
+              className="min-h-[40px] px-4 py-2 text-sm font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-xl transition-colors disabled:opacity-50 cursor-pointer"
             >
               {submitting ? 'Abrindo revisão...' : 'Gerar rascunho de retificação'}
             </button>

@@ -35,10 +35,10 @@ export const EntityOverwriteModal: React.FC<EntityOverwriteModalProps> = ({
               <AlertTriangle size={18} />
             </div>
             <div className="min-w-0">
-              <h2 id="entity-overwrite-modal-title" className="text-sm font-bold text-slate-900 truncate">
+              <h2 id="entity-overwrite-modal-title" className="text-base font-bold text-slate-900 truncate">
                 Confirmar substituição de campos preenchidos
               </h2>
-              <p className="text-xs text-slate-500 truncate">
+              <p className="text-xs sm:text-sm text-slate-600 truncate">
                 Seleção de {entityLabel} no Administra
               </p>
             </div>
@@ -46,29 +46,29 @@ export const EntityOverwriteModal: React.FC<EntityOverwriteModalProps> = ({
           <button
             type="button"
             onClick={onCancel}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/60 transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-200/60 transition-colors cursor-pointer"
             aria-label="Fechar"
           >
-            <X size={16} />
+            <X size={18} />
           </button>
         </div>
 
-        <div className="p-5 space-y-4">
-          <p className="text-xs text-slate-600 leading-relaxed">
+        <div className="p-5 sm:p-6 space-y-4">
+          <p className="text-sm text-slate-700 leading-relaxed">
             O formulário já possui valores digitados que diferem do cadastro selecionado. Escolha se deseja preencher apenas os campos vazios ou substituir os campos listados abaixo:
           </p>
 
-          <div className="max-h-56 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-100 text-xs">
+          <div className="max-h-60 overflow-y-auto border border-slate-200 rounded-xl divide-y divide-slate-200 text-sm">
             {conflicts.map((item) => (
-              <div key={item.key} className="p-3 space-y-1">
-                <p className="font-bold text-slate-800">{item.label}</p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px]">
-                  <div className="p-2 rounded-lg bg-slate-50 border border-slate-200">
-                    <span className="block font-semibold text-slate-500">Valor atual</span>
+              <div key={item.key} className="p-3.5 space-y-1.5">
+                <p className="font-bold text-slate-900">{item.label}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+                    <span className="block text-xs font-bold text-slate-600 mb-0.5">Valor atual</span>
                     <span className="text-slate-900 break-words">{item.currentValue}</span>
                   </div>
-                  <div className="p-2 rounded-lg bg-emerald-50 border border-emerald-200">
-                    <span className="block font-semibold text-emerald-700">Cadastro Administra</span>
+                  <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200">
+                    <span className="block text-xs font-bold text-emerald-800 mb-0.5">Cadastro Administra</span>
                     <span className="text-emerald-950 break-words">{item.incomingValue}</span>
                   </div>
                 </div>
@@ -76,25 +76,25 @@ export const EntityOverwriteModal: React.FC<EntityOverwriteModalProps> = ({
             ))}
           </div>
 
-          <div className="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2">
+          <div className="pt-3 border-t border-slate-200 flex flex-wrap items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onCancel}
-              className="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
+              className="min-h-[40px] px-4 py-2 text-sm font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer"
             >
               Cancelar
             </button>
             <button
               type="button"
               onClick={onApplyEmptyOnly}
-              className="px-3.5 py-2 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl hover:bg-emerald-100 transition-colors cursor-pointer"
+              className="min-h-[40px] px-4 py-2 text-sm font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl hover:bg-emerald-100 transition-colors cursor-pointer"
             >
               Preencher só vazios
             </button>
             <button
               type="button"
               onClick={onOverwriteAll}
-              className="px-3.5 py-2 text-xs font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-xl transition-colors cursor-pointer"
+              className="min-h-[40px] px-4 py-2 text-sm font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-xl transition-colors cursor-pointer"
             >
               Substituir campos preenchidos
             </button>

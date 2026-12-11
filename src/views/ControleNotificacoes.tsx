@@ -614,28 +614,28 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
       const sit = item.situacao || 'Em aberto';
       if (sit === 'Cumprida') {
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 border border-emerald-200">
+          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold uppercase bg-emerald-100 text-emerald-800 border border-emerald-300">
             Cumprida
           </span>
         );
       }
       if (sit === 'Não cumprida no prazo') {
         return (
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-amber-50 text-amber-900 border border-amber-300">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#7B3FE4] text-white flex items-center justify-center text-[7px] font-black leading-none shrink-0">!</span>
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold uppercase bg-amber-50 text-amber-900 border border-amber-300">
+            <span className="w-3.5 h-3.5 rounded-full bg-[#7B3FE4] text-white flex items-center justify-center text-[10px] font-black leading-none shrink-0">!</span>
             Não cumprida no prazo
           </span>
         );
       }
       if (sit === 'Arquivada') {
         return (
-          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-slate-100 text-slate-600 border border-slate-200">
+          <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold uppercase bg-slate-100 text-slate-700 border border-slate-300">
             Arquivada
           </span>
         );
       }
       return (
-        <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase bg-blue-50 text-blue-700 border border-blue-200">
+        <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold uppercase bg-blue-50 text-blue-800 border border-blue-300">
           Em aberto
         </span>
       );
@@ -644,10 +644,10 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
     // Notificação Antiga
     const isAtendida = item.atendida === 'SIM';
     return (
-      <span className={`inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border ${
+      <span className={`inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold uppercase border ${
         isAtendida 
-          ? 'bg-emerald-50 text-emerald-700 border-emerald-200' 
-          : 'bg-rose-50 text-rose-700 border-rose-200'
+          ? 'bg-emerald-50 text-emerald-800 border-emerald-300' 
+          : 'bg-rose-50 text-rose-800 border-rose-300'
       }`}>
         {isAtendida ? 'Atendida' : 'Não Atendida'}
       </span>
@@ -699,7 +699,7 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
       <div className="flex-1 flex items-center justify-center min-h-[60vh]">
         <div className="flex flex-col items-center gap-4">
           <Loader2 className="w-12 h-12 text-emerald-500 animate-spin" />
-          <p className="text-slate-500 font-bold uppercase tracking-widest text-xs">Carregando Controle de Notificações...</p>
+          <p className="text-slate-600 font-bold uppercase tracking-widest text-xs">Carregando Controle de Notificações...</p>
         </div>
       </div>
     );
@@ -718,18 +718,18 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
             />
           </div>
           <div className="space-y-1">
-            <p className="text-slate-900 text-[10px] font-black uppercase tracking-[0.2em]">Gestão Integrada</p>
+            <p className="text-slate-700 text-xs font-black uppercase tracking-[0.2em]">Gestão Integrada</p>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tighter">Controle de <span className="text-emerald-600">Notificações</span></h1>
-            <p className="text-slate-500 font-medium text-xs sm:text-sm">Monitoramento unificado de notificações antigas (planilha) e novas (sistema).</p>
+            <p className="text-slate-600 font-medium text-sm">Monitoramento unificado de notificações antigas (planilha) e novas (sistema).</p>
           </div>
         </div>
         <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
           <div className="relative flex-1 sm:w-80">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
             <input 
               type="text" 
               placeholder="Pesquisar por N° notificação, ofício, interessado, CPF..." 
-              className="w-full pl-10 pr-4 py-2.5 sm:py-3 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-sm"
+              className="w-full min-h-[42px] pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-800 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-sm"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -741,21 +741,21 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
         <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 flex items-center gap-5 group hover:border-emerald-500/30 transition-all">
           <div className="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600 group-hover:scale-110 transition-transform"><Bell size={28} /></div>
           <div>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Total de Notificações</p>
+            <p className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Total de Notificações</p>
             <p className="text-3xl font-black text-slate-900 tracking-tighter">{stats.total}</p>
           </div>
         </div>
         <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 flex items-center gap-5 group hover:border-blue-500/30 transition-all">
           <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600 group-hover:scale-110 transition-transform"><Database size={28} /></div>
           <div>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Novas Notificações</p>
+            <p className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Novas Notificações</p>
             <p className="text-3xl font-black text-slate-900 tracking-tighter">{stats.novas}</p>
           </div>
         </div>
         <div className="bg-white p-6 rounded-3xl shadow-sm border border-slate-200 flex items-center gap-5 group hover:border-amber-500/30 transition-all">
           <div className="w-14 h-14 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-600 group-hover:scale-110 transition-transform"><Globe size={28} /></div>
           <div>
-            <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">Notificações Antigas</p>
+            <p className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-1">Notificações Antigas</p>
             <p className="text-3xl font-black text-slate-900 tracking-tighter">{stats.antigas}</p>
           </div>
         </div>
@@ -768,21 +768,21 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
               <div className="flex flex-wrap items-center gap-4 w-full lg:w-auto">
                 <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Lat:</span>
+                    <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Lat:</span>
                     <input 
                       type="text" 
                       placeholder='Ex: 15° 35&apos; 55" S' 
-                      className="w-32 sm:w-40 p-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500/20 outline-none" 
+                      className="w-36 sm:w-44 min-h-[40px] px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 placeholder:text-slate-500 focus:ring-2 focus:ring-emerald-500/20 outline-none" 
                       value={searchCoords.lat} 
                       onChange={e => setSearchCoords({...searchCoords, lat: e.target.value})} 
                     />
                   </div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Long:</span>
+                    <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Long:</span>
                     <input 
                       type="text" 
                       placeholder='Ex: 56° 05&apos; 47" W' 
-                      className="w-32 sm:w-40 p-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500/20 outline-none" 
+                      className="w-36 sm:w-44 min-h-[40px] px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 placeholder:text-slate-500 focus:ring-2 focus:ring-emerald-500/20 outline-none" 
                       value={searchCoords.long} 
                       onChange={e => setSearchCoords({...searchCoords, long: e.target.value})} 
                     />
@@ -790,13 +790,13 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                   <div className="flex items-center gap-2">
                     <button 
                       onClick={handleLocalizar} 
-                      className="px-3 py-2 bg-slate-900 text-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-emerald-600 transition-all shadow-sm flex items-center gap-2"
+                      className="min-h-[40px] px-4 py-2 bg-slate-900 text-white text-xs font-bold uppercase tracking-wider rounded-xl hover:bg-emerald-600 transition-all shadow-sm flex items-center gap-2 cursor-pointer"
                     >
-                      <MapPin size={14} /> Localizar
+                      <MapPin size={15} /> Localizar
                     </button>
                     <button 
                       onClick={handleLimparBusca} 
-                      className="px-3 py-2 bg-white text-slate-500 text-[10px] font-black uppercase tracking-widest rounded-xl border border-slate-200 hover:bg-slate-50 transition-all"
+                      className="min-h-[40px] px-4 py-2 bg-white text-slate-700 text-xs font-bold uppercase tracking-wider rounded-xl border border-slate-300 hover:bg-slate-50 transition-all cursor-pointer"
                     >
                       Limpar
                     </button>
@@ -807,20 +807,20 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
 
                 <button 
                   onClick={() => setShowFilters(!showFilters)}
-                  className={`lg:hidden flex items-center gap-2 px-4 py-2 rounded-xl border transition-all ${showFilters ? 'bg-emerald-50 border-emerald-200 text-emerald-600' : 'bg-white border-slate-200 text-slate-600'}`}
+                  className={`lg:hidden min-h-[40px] flex items-center gap-2 px-4 py-2 rounded-xl border transition-all cursor-pointer ${showFilters ? 'bg-emerald-50 border-emerald-300 text-emerald-700' : 'bg-white border-slate-300 text-slate-700'}`}
                 >
                   <Filter size={16} />
-                  <span className="text-xs font-bold uppercase tracking-widest">Filtros</span>
+                  <span className="text-xs font-bold uppercase tracking-wider">Filtros</span>
                 </button>
 
                 <div className={`${showFilters ? 'flex' : 'hidden'} lg:flex flex-wrap items-center gap-4 w-full lg:w-auto`}>
                   <div className="relative group/select">
-                    <div className="flex items-center gap-2 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:border-emerald-500/50 transition-all">
-                      <Filter size={14} className="text-slate-400" />
+                    <div className="min-h-[40px] flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-xl cursor-pointer hover:border-emerald-500/50 transition-all">
+                      <Filter size={15} className="text-slate-600 shrink-0" />
                       <input 
                         type="text"
                         placeholder="Mês/Ano"
-                        className="text-[10px] font-black text-slate-600 uppercase tracking-widest bg-transparent border-none focus:ring-0 w-24"
+                        className="text-xs font-bold text-slate-800 placeholder:text-slate-500 uppercase tracking-wider bg-transparent border-none focus:ring-0 focus:outline-none w-24"
                         value={filters.mesAno}
                         onChange={(e) => setFilters(f => ({ ...f, mesAno: e.target.value }))}
                       />
@@ -833,30 +833,30 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                         setShowMuniDropdown(!showMuniDropdown);
                         setShowDpaDropdown(false);
                       }}
-                      className="flex items-center justify-between gap-2 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:border-emerald-500/50 transition-all min-w-[180px]"
+                      className="min-h-[40px] flex items-center justify-between gap-2 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl cursor-pointer hover:border-emerald-500/50 transition-all min-w-[180px]"
                     >
                       <div className="flex items-center gap-2">
-                        <Filter size={14} className="text-slate-400" />
-                        <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest truncate max-w-[130px]">
+                        <Filter size={15} className="text-slate-600" />
+                        <span className="text-xs font-bold text-slate-700 uppercase tracking-wider truncate max-w-[140px]">
                           {filters.municipios.length === 0 
                             ? 'Municípios' 
                             : `${filters.municipios.length} Selec.`}
                         </span>
                       </div>
-                      <ChevronDown size={12} className={`text-slate-400 transition-transform ${showMuniDropdown ? 'rotate-180' : ''}`} />
+                      <ChevronDown size={14} className={`text-slate-600 transition-transform ${showMuniDropdown ? 'rotate-180' : ''}`} />
                     </div>
                     
                     {showMuniDropdown && (
                       <div className="absolute top-full left-0 mt-2 w-64 bg-white border border-slate-200 rounded-2xl shadow-xl z-[1100] max-h-[400px] overflow-y-auto custom-scrollbar p-2 animate-fade-in">
-                        <div className="p-2 border-b border-slate-100 mb-2 flex justify-between items-center bg-slate-50/50 rounded-t-xl">
-                          <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Filtrar Municípios</span>
+                        <div className="p-2.5 border-b border-slate-100 mb-2 flex justify-between items-center bg-slate-50 rounded-t-xl">
+                          <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Filtrar Municípios</span>
                           {filters.municipios.length > 0 && (
                             <button 
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setFilters(f => ({ ...f, municipios: [] }));
                               }}
-                              className="text-[9px] font-black text-rose-500 uppercase hover:underline"
+                              className="text-xs font-bold text-rose-600 uppercase hover:underline px-1.5 py-0.5 cursor-pointer"
                             >
                               Limpar
                             </button>
@@ -864,7 +864,7 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                         </div>
                         <div className="space-y-1">
                           {OPS_MUNICIPIOS.map(muni => (
-                            <label key={muni} className="flex items-center gap-2 p-2.5 hover:bg-slate-50 rounded-lg cursor-pointer transition-colors active:bg-slate-100">
+                            <label key={muni} className="flex items-center gap-2.5 p-2.5 hover:bg-slate-50 rounded-lg cursor-pointer transition-colors active:bg-slate-100">
                               <input 
                                 type="checkbox" 
                                 checked={filters.municipios.includes(muni)}
@@ -876,7 +876,7 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                                 }}
                                 className="w-4 h-4 text-emerald-600 border-slate-300 rounded focus:ring-emerald-500"
                               />
-                              <span className="text-xs font-bold text-slate-700">{muni}</span>
+                              <span className="text-sm font-medium text-slate-700">{muni}</span>
                             </label>
                           ))}
                         </div>
@@ -891,30 +891,30 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                           setShowDpaDropdown(!showDpaDropdown);
                           setShowMuniDropdown(false);
                         }}
-                        className="flex items-center justify-between gap-2 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer hover:border-emerald-500/50 transition-all min-w-[120px]"
+                        className="min-h-[40px] flex items-center justify-between gap-2 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl cursor-pointer hover:border-emerald-500/50 transition-all min-w-[130px]"
                       >
                         <div className="flex items-center gap-2">
-                          <Filter size={14} className="text-slate-400" />
-                          <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest truncate max-w-[100px]">
+                          <Filter size={15} className="text-slate-600" />
+                          <span className="text-xs font-bold text-slate-700 uppercase tracking-wider truncate max-w-[110px]">
                             {filters.dpa.length === 0 
                               ? 'DPA' 
                               : `${filters.dpa.length} DPA`}
                           </span>
                         </div>
-                        <ChevronDown size={12} className={`text-slate-400 transition-transform ${showDpaDropdown ? 'rotate-180' : ''}`} />
+                        <ChevronDown size={14} className={`text-slate-600 transition-transform ${showDpaDropdown ? 'rotate-180' : ''}`} />
                       </div>
                       
                       {showDpaDropdown && (
-                        <div className="absolute top-full left-0 mt-2 w-48 bg-white border border-slate-200 rounded-2xl shadow-xl z-[1100] p-2 animate-fade-in">
-                          <div className="p-2 border-b border-slate-100 mb-2 flex justify-between items-center bg-slate-50/50 rounded-t-xl">
-                            <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Filtrar DPA</span>
+                        <div className="absolute top-full left-0 mt-2 w-52 bg-white border border-slate-200 rounded-2xl shadow-xl z-[1100] p-2 animate-fade-in">
+                          <div className="p-2.5 border-b border-slate-100 mb-2 flex justify-between items-center bg-slate-50 rounded-t-xl">
+                            <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Filtrar DPA</span>
                             {filters.dpa.length > 0 && (
                               <button 
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   setFilters(f => ({ ...f, dpa: [] }));
                                 }}
-                                className="text-[9px] font-black text-rose-500 uppercase hover:underline"
+                                className="text-xs font-bold text-rose-600 uppercase hover:underline px-1.5 py-0.5 cursor-pointer"
                               >
                                 Limpar
                               </button>
@@ -922,7 +922,7 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                           </div>
                           <div className="space-y-1">
                             {dpaOptions.map(dpa => (
-                              <label key={dpa} className="flex items-center gap-2 p-2.5 hover:bg-slate-50 rounded-lg cursor-pointer transition-colors active:bg-slate-100">
+                              <label key={dpa} className="flex items-center gap-2.5 p-2.5 hover:bg-slate-50 rounded-lg cursor-pointer transition-colors active:bg-slate-100">
                                 <input 
                                   type="checkbox" 
                                   checked={filters.dpa.includes(dpa)}
@@ -934,7 +934,7 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                                   }}
                                   className="w-4 h-4 text-emerald-600 border-slate-300 rounded focus:ring-emerald-500"
                                 />
-                                <span className="text-xs font-bold text-slate-700">{dpa}</span>
+                                <span className="text-sm font-medium text-slate-700">{dpa}</span>
                               </label>
                             ))}
                           </div>
@@ -944,8 +944,8 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                   )}
 
                   <div className="flex flex-col gap-1">
-                    <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest ml-1">Atendida (Antigas)</span>
-                    <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-200">
+                    <span className="text-xs font-bold text-slate-600 uppercase tracking-wider ml-1">Atendida (Antigas)</span>
+                    <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-xl border border-slate-300">
                       <button 
                         onClick={() => {
                           const next = new Set(activeFilters);
@@ -953,7 +953,7 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                           else next.add('notificacaoAntigaAtendida');
                           setActiveFilters(next);
                         }}
-                        className={`px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${activeFilters.has('notificacaoAntigaAtendida') ? 'bg-emerald-500 text-white shadow-sm' : 'text-slate-400 hover:bg-slate-100'}`}
+                        className={`min-h-[32px] px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${activeFilters.has('notificacaoAntigaAtendida') ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-200/70'}`}
                       >
                         SIM
                       </button>
@@ -964,7 +964,7 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                           else next.add('notificacaoAntigaPendente');
                           setActiveFilters(next);
                         }}
-                        className={`px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest transition-all ${activeFilters.has('notificacaoAntigaPendente') ? 'bg-rose-500 text-white shadow-sm' : 'text-slate-400 hover:bg-slate-100'}`}
+                        className={`min-h-[32px] px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${activeFilters.has('notificacaoAntigaPendente') ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-200/70'}`}
                       >
                         NÃO
                       </button>
@@ -976,7 +976,7 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
               <div className="hidden lg:block h-8 w-px bg-slate-200 mx-2" />
 
               <div className="flex flex-wrap items-center gap-4 border-t lg:border-t-0 lg:border-l border-slate-200 pt-4 lg:pt-0 lg:pl-6 w-full lg:w-auto">
-                <label className="flex items-center gap-2 cursor-pointer group">
+                <label className="min-h-[36px] flex items-center gap-2 cursor-pointer group">
                   <input 
                     type="checkbox" 
                     checked={showNovas} 
@@ -993,9 +993,9 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                     }} 
                     className="w-4 h-4 text-blue-600 border-slate-300 rounded focus:ring-blue-500"
                   />
-                  <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest group-hover:text-blue-600 transition-colors">Novas</span>
+                  <span className="text-xs font-bold text-slate-700 uppercase tracking-wider group-hover:text-blue-600 transition-colors">Novas</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer group">
+                <label className="min-h-[36px] flex items-center gap-2 cursor-pointer group">
                   <input 
                     type="checkbox" 
                     checked={showAntigas} 
@@ -1012,9 +1012,9 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                     }} 
                     className="w-4 h-4 text-amber-600 border-slate-300 rounded focus:ring-amber-500"
                   />
-                  <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest group-hover:text-amber-600 transition-colors">Antigas</span>
+                  <span className="text-xs font-bold text-slate-700 uppercase tracking-wider group-hover:text-amber-600 transition-colors">Antigas</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer group">
+                <label className="min-h-[36px] flex items-center gap-2 cursor-pointer group">
                   <input 
                     type="checkbox" 
                     checked={showSnisb} 
@@ -1026,11 +1026,11 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                       else next.delete('snisb');
                       setActiveFilters(next);
                     }} 
-                    className="w-4 h-4 text-sky-400 border-slate-300 rounded focus:ring-sky-500"
+                    className="w-4 h-4 text-sky-500 border-slate-300 rounded focus:ring-sky-500"
                   />
-                  <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest group-hover:text-sky-400 transition-colors">SNISB</span>
+                  <span className="text-xs font-bold text-slate-700 uppercase tracking-wider group-hover:text-sky-600 transition-colors">SNISB</span>
                 </label>
-                <label className="flex items-center gap-2 cursor-pointer group">
+                <label className="min-h-[36px] flex items-center gap-2 cursor-pointer group">
                   <input 
                     type="checkbox" 
                     checked={showAneel} 
@@ -1042,9 +1042,9 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                       else next.delete('aneel');
                       setActiveFilters(next);
                     }} 
-                    className="w-4 h-4 text-emerald-400 border-slate-300 rounded focus:ring-emerald-500"
+                    className="w-4 h-4 text-emerald-500 border-slate-300 rounded focus:ring-emerald-500"
                   />
-                  <span className="text-[10px] font-black text-slate-600 uppercase tracking-widest group-hover:text-emerald-400 transition-colors">ANEEL</span>
+                  <span className="text-xs font-bold text-slate-700 uppercase tracking-wider group-hover:text-emerald-600 transition-colors">ANEEL</span>
                 </label>
               </div>
             </div>
@@ -1070,22 +1070,22 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
       </div>
 
       <div className="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
-        <div className="p-6 border-b border-slate-100 bg-slate-50/50 flex flex-col md:flex-row justify-between items-center gap-4">
-          <h3 className="text-sm font-black text-slate-900 uppercase tracking-widest flex items-center gap-2"><List size={18} className="text-emerald-500" /> Listagem de Notificações</h3>
-          <div className="flex items-center gap-4">
-            <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Itens por página:</span>
-            <select className="text-xs font-bold border rounded-lg px-2 py-1 bg-white" value={itemsPerPage} onChange={e => {setItemsPerPage(Number(e.target.value)); setCurrentPage(1);}}>
+        <div className="p-6 border-b border-slate-200 bg-slate-50/70 flex flex-col md:flex-row justify-between items-center gap-4">
+          <h3 className="text-base font-black text-slate-900 uppercase tracking-wider flex items-center gap-2"><List size={20} className="text-emerald-600" /> Listagem de Notificações</h3>
+          <div className="flex items-center gap-3">
+            <span className="text-xs font-bold text-slate-600 uppercase tracking-wider">Itens por página:</span>
+            <select className="min-h-[38px] text-sm font-bold text-slate-800 border border-slate-300 rounded-xl px-3 py-1.5 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20" value={itemsPerPage} onChange={e => {setItemsPerPage(Number(e.target.value)); setCurrentPage(1);}}>
               {[10, 20, 30, 40, 50, 100].map(val => (<option key={val} value={val}>{val}</option>))}
             </select>
           </div>
         </div>
 
         {/* Mobile / Tablet Screen Card List */}
-        <div className="md:hidden divide-y divide-slate-100">
+        <div className="md:hidden divide-y divide-slate-200">
           {paginatedNotificacoes.map((n) => (
             <div 
               key={n.id} 
-              className="p-5 space-y-3 cursor-pointer active:bg-slate-50 hover:bg-slate-50/40 transition-colors"
+              className="p-5 space-y-3.5 cursor-pointer active:bg-slate-50 hover:bg-slate-50/60 transition-colors"
               onClick={() => {
                 const lat = parseGMS(n.lat);
                 const lng = parseGMS(n.long);
@@ -1101,25 +1101,25 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                 }
               }}
             >
-              <div className="flex justify-between items-start">
-                <div className="flex flex-col gap-1 items-start">
-                  <span className="text-xs font-black text-slate-900 bg-slate-100 px-2.5 py-1 rounded-lg">
+              <div className="flex justify-between items-start gap-3">
+                <div className="flex flex-col gap-1.5 items-start">
+                  <span className="text-sm font-black text-slate-900 bg-slate-100 border border-slate-200 px-3 py-1 rounded-lg">
                     {n.numNotificacao || 'S/N'}
                   </span>
                   {renderSituacaoBadge(n)}
 
                   {/* Atalhos: Visualizar, editar e excluir logo abaixo da situação */}
                   <div 
-                    className="flex items-center gap-1 mt-1 pt-1 border-t border-slate-100" 
+                    className="flex items-center gap-1.5 mt-1 pt-1.5 border-t border-slate-100" 
                     onClick={(e) => e.stopPropagation()}
                   >
                     <button
                       type="button"
                       onClick={() => handleView(n)}
                       title="Visualizar Notificação"
-                      className="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors border border-transparent hover:border-emerald-200"
+                      className="min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors border border-transparent hover:border-emerald-200 cursor-pointer"
                     >
-                      <Eye size={14} />
+                      <Eye size={16} />
                     </button>
                     
                     {canEdit && (
@@ -1128,13 +1128,13 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                         onClick={() => handleEdit(n)}
                         disabled={!canUserEdit(n)}
                         title={canUserEdit(n) ? "Editar Notificação" : "Registros históricos não podem ser editados"}
-                        className={`p-1.5 rounded-lg transition-colors border border-transparent ${
+                        className={`min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg transition-colors border border-transparent ${
                           canUserEdit(n) 
-                            ? 'text-slate-400 hover:text-blue-600 hover:bg-blue-50 hover:border-blue-200' 
-                            : 'text-slate-300 opacity-40 cursor-not-allowed'
+                            ? 'text-slate-600 hover:text-blue-700 hover:bg-blue-50 hover:border-blue-200 cursor-pointer' 
+                            : 'text-slate-400 opacity-40 cursor-not-allowed'
                         }`}
                       >
-                        <Edit size={14} />
+                        <Edit size={16} />
                       </button>
                     )}
                     
@@ -1144,62 +1144,62 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                         onClick={() => handleDeleteClick(n)}
                         disabled={!canUserDelete(n)}
                         title={canUserDelete(n) ? "Excluir Notificação" : "Registros históricos não podem ser excluídos"}
-                        className={`p-1.5 rounded-lg transition-colors border border-transparent ${
+                        className={`min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg transition-colors border border-transparent ${
                           canUserDelete(n) 
-                            ? 'text-slate-400 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200' 
-                            : 'text-slate-300 opacity-40 cursor-not-allowed'
+                            ? 'text-slate-600 hover:text-rose-700 hover:bg-rose-50 hover:border-rose-200 cursor-pointer' 
+                            : 'text-slate-400 opacity-40 cursor-not-allowed'
                         }`}
                       >
-                        <Trash2 size={14} />
+                        <Trash2 size={16} />
                       </button>
                     )}
                   </div>
                 </div>
-                <span className={`px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest border ${
-                  n.origem === 'Nova' ? 'bg-blue-50 text-blue-600 border-blue-200' : 'bg-amber-50 text-amber-600 border-amber-200'
+                <span className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
+                  n.origem === 'Nova' ? 'bg-blue-50 text-blue-700 border-blue-300' : 'bg-amber-50 text-amber-800 border-amber-300'
                 }`}>
                   {n.origem}
                 </span>
               </div>
 
               <div>
-                <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Empreendedor / Propriedade</p>
-                <p className="text-sm font-bold text-slate-900 leading-tight">{n.empreendedor}</p>
-                {n.propriedade && <p className="text-xs text-slate-500 font-medium">{n.propriedade}</p>}
+                <p className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-0.5">Empreendedor / Propriedade</p>
+                <p className="text-sm font-bold text-slate-900 leading-snug">{n.empreendedor}</p>
+                {n.propriedade && <p className="text-xs text-slate-600 font-medium mt-0.5">{n.propriedade}</p>}
               </div>
 
-              <div className="grid grid-cols-2 gap-4 py-2 border-t border-b border-slate-50 text-xs">
+              <div className="grid grid-cols-2 gap-4 py-2.5 border-t border-b border-slate-100">
                 <div>
-                  <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Município</p>
-                  <p className="font-bold text-slate-700 leading-tight">{n.municipio}</p>
+                  <p className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-0.5">Município</p>
+                  <p className="text-sm font-bold text-slate-800 leading-snug">{n.municipio}</p>
                   {(n.lat || n.long) && (
-                    <div className="text-[10px] font-mono text-slate-500 leading-tight mt-0.5 space-y-0.5">
+                    <div className="text-xs font-mono text-slate-600 leading-snug mt-1 space-y-0.5">
                       {n.lat && <div>Lat: {formatCoordGMS(n.lat)}</div>}
                       {n.long && <div>Long: {formatCoordGMS(n.long)}</div>}
                     </div>
                   )}
                 </div>
                 <div>
-                  <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-0.5">Analista / Data</p>
-                  <p className="font-bold text-slate-800 leading-tight">{getAnalistaName(n) || '---'}</p>
-                  <p className="text-[10px] text-slate-500 font-medium">{n.dataEmissao || '---'}</p>
+                  <p className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-0.5">Analista / Data</p>
+                  <p className="text-sm font-bold text-slate-800 leading-snug">{getAnalistaName(n) || '---'}</p>
+                  <p className="text-xs text-slate-600 font-medium mt-0.5">{n.dataEmissao || '---'}</p>
                 </div>
               </div>
 
-              <div className="flex justify-between items-end pt-1">
-                <div className="max-w-[70%]">
-                  <p className="text-[9px] font-black text-slate-400 uppercase tracking-widest mb-0.5">CPF / CNPJ</p>
-                  <p className="font-mono text-xs text-slate-500">{n.cpfCnpj || '---'}</p>
+              <div className="flex justify-between items-end pt-1 gap-3">
+                <div className="max-w-[65%]">
+                  <p className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-0.5">CPF / CNPJ</p>
+                  <p className="font-mono text-xs text-slate-700">{n.cpfCnpj || '---'}</p>
                 </div>
                 <div className="text-right">
                   {n.origem === 'Antiga' ? (
-                    <span className={`px-2.5 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-wider ${
-                      n.atendida === 'SIM' ? 'bg-emerald-500 text-white shadow-sm' : 'bg-rose-500 text-white shadow-sm'
+                    <span className={`inline-block px-2.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider ${
+                      n.atendida === 'SIM' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-rose-600 text-white shadow-sm'
                     }`}>
                       Atendida: {n.atendida}
                     </span>
                   ) : (
-                    <span className="px-2.5 py-1.5 bg-slate-100 text-slate-500 rounded-lg text-[10px] font-black uppercase">
+                    <span className="inline-block px-2.5 py-1.5 bg-slate-100 text-slate-700 border border-slate-200 rounded-lg text-xs font-bold uppercase">
                       Nova
                     </span>
                   )}
@@ -1207,15 +1207,15 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
               </div>
 
               {n.respostaFinal && (
-                <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100 text-[11px] text-slate-600 italic whitespace-normal break-words leading-relaxed">
-                  <span className="font-bold uppercase text-[8px] text-slate-400 block tracking-wider not-italic mb-0.5">Resposta / Observações</span>
+                <div className="bg-slate-50 p-3.5 rounded-2xl border border-slate-200 text-sm text-slate-700 whitespace-normal break-words leading-relaxed">
+                  <span className="font-bold uppercase text-xs text-slate-600 block tracking-wider mb-1">Resposta / Observações</span>
                   <p className="break-words whitespace-normal text-slate-700">{n.respostaFinal}</p>
                 </div>
               )}
             </div>
           ))}
           {paginatedNotificacoes.length === 0 && (
-            <div className="p-8 text-center text-slate-400 text-sm font-bold italic">
+            <div className="p-8 text-center text-slate-600 text-sm font-semibold">
               Nenhuma notificação encontrada.
             </div>
           )}
@@ -1225,21 +1225,21 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
         <div className="hidden md:block overflow-x-auto">
           <table className="w-full">
             <thead>
-              <tr className="bg-slate-50/50 text-[10px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-200">
+              <tr className="bg-slate-50 text-xs font-bold text-slate-700 uppercase tracking-wider border-b border-slate-200">
                 <th className="p-4 text-left">N° Notificação</th>
                 <th className="p-4 text-left">Empreendedor</th>
                 <th className="p-4 text-left">CPF/CNPJ</th>
                 <th className="p-4 text-left">Município</th>
                 <th className="p-4 text-left">Analista</th>
                 <th className="p-4 text-left">Origem</th>
-                <th className="p-4 text-left min-w-[220px] max-w-[340px]">Status/Resposta</th>
+                <th className="p-4 text-left min-w-[240px] max-w-[360px]">Status/Resposta</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-200">
               {paginatedNotificacoes.map((n) => (
                 <tr 
                   key={n.id} 
-                  className="hover:bg-slate-50 transition-colors group cursor-pointer"
+                  className="hover:bg-slate-50/80 transition-colors group cursor-pointer"
                   onMouseEnter={() => {
                     const lat = parseGMS(n.lat);
                     const lng = parseGMS(n.long);
@@ -1262,22 +1262,22 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                   }}
                 >
                   <td className="p-4 align-top">
-                    <div className="flex flex-col gap-1 items-start">
+                    <div className="flex flex-col gap-1.5 items-start">
                       <span className="text-sm font-black text-slate-900">{n.numNotificacao}</span>
                       {renderSituacaoBadge(n)}
 
                       {/* Atalhos: Visualizar, editar e excluir logo abaixo da situação */}
                       <div 
-                        className="flex items-center gap-1 mt-1 pt-1.5 border-t border-slate-100" 
+                        className="flex items-center gap-1 mt-1 pt-1.5 border-t border-slate-200/70" 
                         onClick={(e) => e.stopPropagation()}
                       >
                         <button
                           type="button"
                           onClick={() => handleView(n)}
                           title="Visualizar Notificação"
-                          className="p-1.5 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors border border-transparent hover:border-emerald-200"
+                          className="min-w-[34px] min-h-[34px] flex items-center justify-center text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors border border-transparent hover:border-emerald-200 cursor-pointer"
                         >
-                          <Eye size={15} />
+                          <Eye size={16} />
                         </button>
                         
                         {canEdit && (
@@ -1286,13 +1286,13 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                             onClick={() => handleEdit(n)}
                             disabled={!canUserEdit(n)}
                             title={canUserEdit(n) ? "Editar Notificação" : "Registros históricos não podem ser editados"}
-                            className={`p-1.5 rounded-lg transition-colors border border-transparent ${
+                            className={`min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg transition-colors border border-transparent ${
                               canUserEdit(n) 
-                                ? 'text-slate-400 hover:text-blue-600 hover:bg-blue-50 hover:border-blue-200' 
-                                : 'text-slate-300 opacity-40 cursor-not-allowed'
+                                ? 'text-slate-600 hover:text-blue-700 hover:bg-blue-50 hover:border-blue-200 cursor-pointer' 
+                                : 'text-slate-400 opacity-40 cursor-not-allowed'
                             }`}
                           >
-                            <Edit size={15} />
+                            <Edit size={16} />
                           </button>
                         )}
                         
@@ -1302,30 +1302,30 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                             onClick={() => handleDeleteClick(n)}
                             disabled={!canUserDelete(n)}
                             title={canUserDelete(n) ? "Excluir Notificação" : "Registros históricos não podem ser excluídos"}
-                            className={`p-1.5 rounded-lg transition-colors border border-transparent ${
+                            className={`min-w-[34px] min-h-[34px] flex items-center justify-center rounded-lg transition-colors border border-transparent ${
                               canUserDelete(n) 
-                                ? 'text-slate-400 hover:text-rose-600 hover:bg-rose-50 hover:border-rose-200' 
-                                : 'text-slate-300 opacity-40 cursor-not-allowed'
+                                ? 'text-slate-600 hover:text-rose-700 hover:bg-rose-50 hover:border-rose-200 cursor-pointer' 
+                                : 'text-slate-400 opacity-40 cursor-not-allowed'
                             }`}
                           >
-                            <Trash2 size={15} />
+                            <Trash2 size={16} />
                           </button>
                         )}
                       </div>
                     </div>
                   </td>
-                  <td className="p-4 text-sm font-medium text-slate-700 align-top">
-                    <div className="flex flex-col">
+                  <td className="p-4 text-sm font-semibold text-slate-900 align-top">
+                    <div className="flex flex-col gap-0.5">
                       <span>{n.empreendedor}</span>
-                      <span className="text-[10px] text-slate-400">{n.propriedade}</span>
+                      {n.propriedade && <span className="text-xs font-medium text-slate-600">{n.propriedade}</span>}
                     </div>
                   </td>
-                  <td className="p-4 text-xs font-mono text-slate-500 align-top">{n.cpfCnpj}</td>
+                  <td className="p-4 text-xs font-mono text-slate-700 align-top">{n.cpfCnpj}</td>
                   <td className="p-4 align-top">
-                    <div className="flex flex-col">
-                      <span className="text-sm font-bold text-slate-700">{n.municipio || '---'}</span>
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-sm font-bold text-slate-800">{n.municipio || '---'}</span>
                       {(n.lat || n.long) && (
-                        <div className="text-[10px] font-mono text-slate-500 flex flex-col leading-tight mt-0.5 whitespace-nowrap">
+                        <div className="text-xs font-mono text-slate-600 flex flex-col leading-snug mt-0.5 whitespace-nowrap">
                           {n.lat && <span>Lat: {formatCoordGMS(n.lat)}</span>}
                           {n.long && <span>Long: {formatCoordGMS(n.long)}</span>}
                         </div>
@@ -1333,25 +1333,25 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                     </div>
                   </td>
                   <td className="p-4 align-top">
-                    <div className="flex flex-col">
-                      <span className="text-xs font-bold text-slate-800">
+                    <div className="flex flex-col gap-0.5">
+                      <span className="text-sm font-bold text-slate-800">
                         {getAnalistaName(n) || '---'}
                       </span>
-                      <span className="text-[11px] text-slate-500 font-medium">
+                      <span className="text-xs text-slate-600 font-medium">
                         {n.dataEmissao || '---'}
                       </span>
                     </div>
                   </td>
                   <td className="p-4 align-top">
-                    <span className={`px-2 py-1 rounded-full text-[9px] font-black uppercase tracking-widest border ${n.origem === 'Nova' ? 'bg-blue-50 text-blue-600 border-blue-200' : 'bg-amber-50 text-amber-600 border-amber-200'}`}>{n.origem}</span>
+                    <span className={`inline-block px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${n.origem === 'Nova' ? 'bg-blue-50 text-blue-700 border-blue-300' : 'bg-amber-50 text-amber-800 border-amber-300'}`}>{n.origem}</span>
                   </td>
-                  <td className="p-4 align-top text-xs text-slate-600 italic whitespace-normal break-words leading-relaxed max-w-[340px]">
-                    <div className="flex flex-col gap-1.5 whitespace-normal break-words">
-                      <span className="text-slate-700 leading-snug break-words">
+                  <td className="p-4 align-top text-sm text-slate-700 whitespace-normal break-words leading-relaxed max-w-[360px]">
+                    <div className="flex flex-col gap-2 whitespace-normal break-words">
+                      <span className="text-slate-700 leading-relaxed break-words">
                         {n.respostaFinal || '---'}
                       </span>
                       {n.origem === 'Antiga' && (
-                        <span className={`text-[9px] font-black uppercase tracking-wider inline-flex items-center gap-1 w-fit px-1.5 py-0.5 rounded ${n.atendida === 'SIM' ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-50 text-rose-700 border border-rose-200'}`}>
+                        <span className={`text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1 w-fit px-2 py-0.5 rounded-md ${n.atendida === 'SIM' ? 'bg-emerald-50 text-emerald-800 border border-emerald-300' : 'bg-rose-50 text-rose-800 border border-rose-300'}`}>
                           Atendida: {n.atendida}
                         </span>
                       )}
@@ -1362,15 +1362,15 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
             </tbody>
           </table>
         </div>
-        <div className="p-4 sm:p-6 border-t border-slate-100 bg-slate-50/30 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs font-bold text-slate-500 uppercase tracking-widest text-center sm:text-left">
+        <div className="p-4 sm:p-6 border-t border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-xs font-bold text-slate-600 uppercase tracking-wider text-center sm:text-left">
             Mostrando {paginatedNotificacoes.length} de {allFilteredNotificacoes.length} itens (Pág. {currentPage} de {totalPages || 1})
           </p>
           <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-1">
             <button 
               onClick={() => setCurrentPage(prev => Math.max(1, prev - 1))} 
               disabled={currentPage === 1} 
-              className="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-white transition-all flex items-center gap-1 text-xs font-bold touch-manipulation active:scale-95"
+              className="min-h-[38px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-white transition-all flex items-center gap-1 text-xs font-bold touch-manipulation active:scale-95 cursor-pointer"
               title="Página anterior"
             >
               <ChevronLeft size={16} />
@@ -1384,7 +1384,7 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
                   <button 
                     key={pageNum} 
                     onClick={() => setCurrentPage(pageNum)} 
-                    className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl font-bold text-xs sm:text-sm border transition-all touch-manipulation active:scale-95 ${currentPage === pageNum ? 'bg-emerald-500 text-white border-emerald-500 shadow-lg' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}
+                    className={`min-w-[38px] min-h-[38px] sm:w-10 sm:h-10 rounded-xl font-bold text-xs sm:text-sm border transition-all touch-manipulation active:scale-95 cursor-pointer ${currentPage === pageNum ? 'bg-emerald-600 text-white border-emerald-600 shadow-lg' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'}`}
                   >
                     {pageNum}
                   </button>
@@ -1394,7 +1394,7 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
             <button 
               onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))} 
               disabled={currentPage === totalPages} 
-              className="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-white transition-all flex items-center gap-1 text-xs font-bold touch-manipulation active:scale-95"
+              className="min-h-[38px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-white transition-all flex items-center gap-1 text-xs font-bold touch-manipulation active:scale-95 cursor-pointer"
               title="Próxima página"
             >
               <span className="hidden sm:inline">Próxima</span>
@@ -1426,103 +1426,104 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
             className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 space-y-6"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex justify-between items-start border-b border-slate-100 pb-4">
-              <div className="space-y-1">
-                <div className="flex items-center gap-2">
-                  <span className="text-base font-black text-slate-900 bg-slate-100 px-3 py-1 rounded-xl">
+            <div className="flex justify-between items-start border-b border-slate-200 pb-4">
+              <div className="space-y-1.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-base font-black text-slate-900 bg-slate-100 border border-slate-200 px-3 py-1 rounded-xl">
                     {selectedViewNotificacao.numNotificacao || 'S/N'}
                   </span>
-                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-widest border ${
-                    selectedViewNotificacao.origem === 'Nova' ? 'bg-blue-50 text-blue-600 border-blue-200' : 'bg-amber-50 text-amber-600 border-amber-200'
+                  <span className={`px-2.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
+                    selectedViewNotificacao.origem === 'Nova' ? 'bg-blue-50 text-blue-700 border-blue-300' : 'bg-amber-50 text-amber-800 border-amber-300'
                   }`}>
                     {selectedViewNotificacao.origem}
                   </span>
                   {renderSituacaoBadge(selectedViewNotificacao)}
                 </div>
-                <h4 className="text-lg font-black text-slate-800">
+                <h4 className="text-lg font-black text-slate-900">
                   Detalhes da Notificação
                 </h4>
               </div>
               <button 
                 onClick={() => setSelectedViewNotificacao(null)}
-                className="p-2 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-all"
+                className="min-w-[38px] min-h-[38px] flex items-center justify-center text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-all cursor-pointer"
+                aria-label="Fechar"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-2">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
                 <div>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Empreendedor</p>
-                  <p className="font-bold text-slate-900 text-sm">{selectedViewNotificacao.empreendedor || '---'}</p>
+                  <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">Empreendedor</p>
+                  <p className="font-bold text-slate-900 text-sm mt-0.5">{selectedViewNotificacao.empreendedor || '---'}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">CPF / CNPJ</p>
-                  <p className="font-mono text-slate-700">{selectedViewNotificacao.cpfCnpj || '---'}</p>
+                  <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">CPF / CNPJ</p>
+                  <p className="font-mono text-sm text-slate-800 mt-0.5">{selectedViewNotificacao.cpfCnpj || '---'}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Empreendimento / Propriedade</p>
-                  <p className="font-medium text-slate-700">{selectedViewNotificacao.propriedade || '---'}</p>
+                  <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">Empreendimento / Propriedade</p>
+                  <p className="font-medium text-slate-800 text-sm mt-0.5">{selectedViewNotificacao.propriedade || '---'}</p>
                 </div>
                 {selectedViewNotificacao.carMt && (
                   <div>
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">CAR / MT</p>
-                    <p className="font-mono text-slate-700">{selectedViewNotificacao.carMt}</p>
+                    <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">CAR / MT</p>
+                    <p className="font-mono text-sm text-slate-800 mt-0.5">{selectedViewNotificacao.carMt}</p>
                   </div>
                 )}
               </div>
 
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-2">
+              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
                 <div>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Município</p>
-                  <p className="font-bold text-slate-900">{selectedViewNotificacao.municipio || '---'}</p>
+                  <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">Município</p>
+                  <p className="font-bold text-slate-900 text-sm mt-0.5">{selectedViewNotificacao.municipio || '---'}</p>
                 </div>
                 <div>
-                  <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Coordenadas</p>
-                  <p className="font-mono text-slate-700">
+                  <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">Coordenadas</p>
+                  <p className="font-mono text-sm text-slate-800 mt-0.5">
                     {selectedViewNotificacao.lat ? `Lat: ${formatCoordGMS(selectedViewNotificacao.lat)}` : '---'}
                     {selectedViewNotificacao.lat && selectedViewNotificacao.long ? ' | ' : ''}
                     {selectedViewNotificacao.long ? `Long: ${formatCoordGMS(selectedViewNotificacao.long)}` : ''}
                   </p>
                 </div>
-                <div className="grid grid-cols-2 gap-2 pt-1">
+                <div className="grid grid-cols-2 gap-3 pt-1">
                   <div>
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Emissão</p>
-                    <p className="font-bold text-slate-700">{selectedViewNotificacao.dataEmissao || '---'}</p>
+                    <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">Emissão</p>
+                    <p className="font-bold text-slate-800 text-sm mt-0.5">{selectedViewNotificacao.dataEmissao || '---'}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Prazo</p>
-                    <p className="font-bold text-slate-700">{selectedViewNotificacao.prazo || '---'}</p>
+                    <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">Prazo</p>
+                    <p className="font-bold text-slate-800 text-sm mt-0.5">{selectedViewNotificacao.prazo || '---'}</p>
                   </div>
                 </div>
                 {selectedViewNotificacao.analista && (
                   <div>
-                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Analista Responsável</p>
-                    <p className="font-medium text-slate-700">{selectedViewNotificacao.analista}</p>
+                    <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">Analista Responsável</p>
+                    <p className="font-medium text-slate-800 text-sm mt-0.5">{selectedViewNotificacao.analista}</p>
                   </div>
                 )}
               </div>
             </div>
 
             {selectedViewNotificacao.respostaFinal && (
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-1">
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Status / Resposta / Observações</p>
-                <p className="text-xs text-slate-700 italic leading-relaxed whitespace-pre-line break-words">
+              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">Status / Resposta / Observações</p>
+                <p className="text-sm text-slate-800 leading-relaxed whitespace-pre-line break-words">
                   {selectedViewNotificacao.respostaFinal}
                 </p>
                 {selectedViewNotificacao.origem === 'Antiga' && (
-                  <p className="text-xs font-bold pt-2">
-                    Situação de Atendimento: <span className={selectedViewNotificacao.atendida === 'SIM' ? 'text-emerald-600' : 'text-rose-600'}>{selectedViewNotificacao.atendida === 'SIM' ? 'Atendida' : 'Não Atendida'}</span>
+                  <p className="text-sm font-bold pt-2 text-slate-800">
+                    Situação de Atendimento: <span className={selectedViewNotificacao.atendida === 'SIM' ? 'text-emerald-700' : 'text-rose-700'}>{selectedViewNotificacao.atendida === 'SIM' ? 'Atendida' : 'Não Atendida'}</span>
                   </p>
                 )}
               </div>
             )}
 
             {selectedViewNotificacao.raw?.textoNotificacao && (
-              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100 space-y-1">
-                <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Texto da Notificação</p>
-                <div className="p-3 bg-white rounded-xl border border-slate-200 text-xs font-mono text-slate-700 max-h-48 overflow-y-auto whitespace-pre-wrap leading-relaxed">
+              <div className="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-1.5">
+                <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">Texto da Notificação</p>
+                <div className="p-3.5 bg-white rounded-xl border border-slate-300 text-sm font-mono text-slate-800 max-h-48 overflow-y-auto whitespace-pre-wrap leading-relaxed">
                   {selectedViewNotificacao.raw.textoNotificacao}
                 </div>
               </div>
@@ -1532,7 +1533,7 @@ const ControleNotificacoes: React.FC<ControleNotificacoesProps> = ({
               <button
                 type="button"
                 onClick={() => setSelectedViewNotificacao(null)}
-                className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-bold text-xs uppercase tracking-wider transition-all"
+                className="min-h-[40px] px-5 py-2.5 bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 rounded-xl font-bold text-sm transition-all cursor-pointer"
               >
                 Fechar
               </button>

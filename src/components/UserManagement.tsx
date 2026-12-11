@@ -452,7 +452,7 @@ export const UserManagement: React.FC = () => {
             type="button"
             onClick={() => void loadUsers()}
             disabled={loading}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold shadow-2xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[40px] rounded-2xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 text-sm font-bold shadow-2xs transition-colors cursor-pointer"
           >
             <RefreshCw size={15} className={loading ? 'animate-spin text-emerald-600' : ''} />
             <span>Atualizar</span>
@@ -461,7 +461,7 @@ export const UserManagement: React.FC = () => {
           <button
             type="button"
             onClick={openCreateModal}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black uppercase tracking-wider shadow-lg shadow-emerald-600/20 transition-all active:scale-95 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[40px] rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-black uppercase tracking-wider shadow-lg shadow-emerald-600/20 transition-all active:scale-95 cursor-pointer"
           >
             <Plus size={16} />
             <span>+Adicionar usuário</span>
@@ -472,13 +472,13 @@ export const UserManagement: React.FC = () => {
       {/* Stats + Filters */}
       <div className="bg-white border border-slate-200/80 rounded-3xl p-4 sm:p-5 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
         <div className="relative flex-1 max-w-md">
-          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Buscar por nome, e-mail, matrícula ou perfil..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-slate-800 outline-none transition-all"
+            className="w-full pl-10 pr-4 py-2.5 min-h-[42px] rounded-2xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-slate-900 placeholder:text-slate-500 outline-none transition-all"
           />
         </div>
 
@@ -486,10 +486,10 @@ export const UserManagement: React.FC = () => {
           <button
             type="button"
             onClick={() => setStatusFilter('all')}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+            className={`px-3.5 py-2 min-h-[38px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
               statusFilter === 'all'
                 ? 'bg-slate-900 text-white'
-                : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
             }`}
           >
             Todos ({counts.total})
@@ -497,10 +497,10 @@ export const UserManagement: React.FC = () => {
           <button
             type="button"
             onClick={() => setStatusFilter('ativo')}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+            className={`px-3.5 py-2 min-h-[38px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
               statusFilter === 'ativo'
                 ? 'bg-emerald-600 text-white'
-                : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
             }`}
           >
             Ativos ({counts.active})
@@ -508,10 +508,10 @@ export const UserManagement: React.FC = () => {
           <button
             type="button"
             onClick={() => setStatusFilter('inativo')}
-            className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+            className={`px-3.5 py-2 min-h-[38px] rounded-xl text-xs font-bold transition-colors cursor-pointer ${
               statusFilter === 'inativo'
                 ? 'bg-amber-600 text-white'
-                : 'bg-amber-50 text-amber-700 hover:bg-amber-100'
+                : 'bg-amber-50 text-amber-800 hover:bg-amber-100'
             }`}
           >
             Inativos ({counts.inactive})
@@ -521,7 +521,7 @@ export const UserManagement: React.FC = () => {
 
       {/* Alertas de migração / duplicidade de matrícula */}
       {!loading && !error && !matriculaColumnAvailable && (
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-amber-900 text-xs">
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-amber-900 text-sm">
           <AlertTriangle size={18} className="shrink-0 text-amber-600 mt-0.5" />
           <div className="space-y-0.5">
             <p className="font-bold">
@@ -536,7 +536,7 @@ export const UserManagement: React.FC = () => {
       )}
 
       {!loading && !error && duplicateMatriculas.length > 0 && (
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-amber-900 text-xs">
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start gap-3 text-amber-900 text-sm">
           <AlertTriangle size={18} className="shrink-0 text-amber-600 mt-0.5" />
           <div className="space-y-1">
             <p className="font-bold">
@@ -555,9 +555,9 @@ export const UserManagement: React.FC = () => {
 
       {/* Content */}
       {loading || authLoading ? (
-        <div className="bg-white border border-slate-100 rounded-[2rem] p-12 flex flex-col items-center justify-center gap-4 shadow-xs">
+        <div className="bg-white border border-slate-200 rounded-[2rem] p-12 flex flex-col items-center justify-center gap-4 shadow-xs">
           <Loader2 className="text-emerald-500 animate-spin" size={38} />
-          <p className="text-slate-400 font-bold uppercase tracking-widest text-xs">
+          <p className="text-slate-600 font-bold uppercase tracking-widest text-xs">
             Carregando usuários do Supabase...
           </p>
         </div>
@@ -568,16 +568,16 @@ export const UserManagement: React.FC = () => {
           <button
             type="button"
             onClick={() => void loadUsers()}
-            className="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer"
+            className="px-4 py-2.5 min-h-[38px] rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer"
           >
             Tentar novamente
           </button>
         </div>
       ) : filteredUsers.length === 0 ? (
         <div className="bg-white border border-slate-200 rounded-3xl p-10 text-center space-y-2 shadow-xs">
-          <UserIcon size={32} className="mx-auto text-slate-300" />
-          <p className="text-sm font-bold text-slate-700">Nenhum usuário encontrado.</p>
-          <p className="text-xs text-slate-500">
+          <UserIcon size={32} className="mx-auto text-slate-400" />
+          <p className="text-base font-bold text-slate-800">Nenhum usuário encontrado.</p>
+          <p className="text-sm text-slate-600">
             Ajuste os filtros ou clique em "+Adicionar usuário" para cadastrar uma nova conta.
           </p>
         </div>
@@ -586,7 +586,7 @@ export const UserManagement: React.FC = () => {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50/80 border-b border-slate-200/80 text-[10px] font-black uppercase tracking-widest text-slate-500">
+                <tr className="bg-slate-50/80 border-b border-slate-200/80 text-xs font-extrabold uppercase tracking-wider text-slate-600">
                   <th className="py-3.5 px-5">Usuário</th>
                   <th className="py-3.5 px-4">Matrícula</th>
                   <th className="py-3.5 px-4">Perfil</th>
@@ -607,7 +607,7 @@ export const UserManagement: React.FC = () => {
                     <tr
                       key={item.id}
                       className={`hover:bg-slate-50/70 transition-colors ${
-                        !isActive ? 'opacity-75 bg-slate-50/40' : ''
+                        !isActive ? 'opacity-80 bg-slate-50/40' : ''
                       }`}
                     >
                       <td className="py-4 px-5">
@@ -616,7 +616,7 @@ export const UserManagement: React.FC = () => {
                             className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                               isActive
                                 ? 'bg-emerald-50 text-emerald-600'
-                                : 'bg-slate-200 text-slate-500'
+                                : 'bg-slate-200 text-slate-600'
                             }`}
                           >
                             <UserIcon size={18} />
@@ -627,12 +627,12 @@ export const UserManagement: React.FC = () => {
                                 {item.nome || 'Sem nome'}
                               </span>
                               {self && (
-                                <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 text-[10px] font-black uppercase tracking-wider">
+                                <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-extrabold uppercase tracking-wider">
                                   Você
                                 </span>
                               )}
                             </div>
-                            <p className="text-xs text-slate-500 truncate">{item.email}</p>
+                            <p className="text-xs sm:text-sm text-slate-600 truncate">{item.email}</p>
                           </div>
                         </div>
                       </td>
@@ -640,13 +640,13 @@ export const UserManagement: React.FC = () => {
                       <td className="py-4 px-4">
                         {item.matricula ? (
                           <div className="inline-flex items-center gap-1.5 flex-wrap">
-                            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-800 text-xs font-mono font-bold tabular-nums">
-                              <BadgeCheck size={12} className="text-emerald-600 shrink-0" />
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-800 text-xs sm:text-sm font-mono font-bold tabular-nums">
+                              <BadgeCheck size={13} className="text-emerald-600 shrink-0" />
                               {item.matricula}
                             </span>
                             {isDuplicateMatricula && (
                               <span
-                                className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold"
+                                className="px-2 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold"
                                 title="Matrícula informada em mais de um usuário"
                               >
                                 Duplicada
@@ -654,30 +654,30 @@ export const UserManagement: React.FC = () => {
                             )}
                           </div>
                         ) : (
-                          <span className="text-xs text-slate-400">—</span>
+                          <span className="text-sm text-slate-500">—</span>
                         )}
                       </td>
 
                       <td className="py-4 px-4">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-bold ${getRoleBadgeClass(
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-bold ${getRoleBadgeClass(
                             item.perfil
                           )}`}
                         >
-                          <Shield size={12} />
+                          <Shield size={13} />
                           {item.perfil}
                         </span>
                       </td>
 
                       <td className="py-4 px-4">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold ${
+                          className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
                             isActive
-                              ? 'bg-emerald-100 text-emerald-700'
-                              : 'bg-amber-100 text-amber-800'
+                              ? 'bg-emerald-100 text-emerald-800'
+                              : 'bg-amber-100 text-amber-900'
                           }`}
                         >
-                          {isActive ? <CheckCircle2 size={12} /> : <UserX size={12} />}
+                          {isActive ? <CheckCircle2 size={13} /> : <UserX size={13} />}
                           {isActive ? 'Ativo' : 'Inativo'}
                         </span>
                       </td>
@@ -687,20 +687,20 @@ export const UserManagement: React.FC = () => {
                           <button
                             type="button"
                             onClick={() => openResetModal(item)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-xl bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
                             title="Resetar senha"
                           >
-                            <KeyRound size={13} />
+                            <KeyRound size={14} />
                             <span className="hidden sm:inline">Resetar senha</span>
                           </button>
 
                           <button
                             type="button"
                             onClick={() => openEditModal(item)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-xl bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 text-xs font-bold transition-colors cursor-pointer"
                             title="Editar usuário"
                           >
-                            <Edit3 size={13} />
+                            <Edit3 size={14} />
                             <span className="hidden sm:inline">Editar</span>
                           </button>
 
@@ -708,12 +708,12 @@ export const UserManagement: React.FC = () => {
                             type="button"
                             disabled={self || isBusy}
                             onClick={() => void handleToggleStatus(item)}
-                            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                            className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-xl text-xs font-bold transition-colors ${
                               self
                                 ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
                                 : isActive
-                                  ? 'bg-amber-50 hover:bg-amber-100 text-amber-700 cursor-pointer'
-                                  : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 cursor-pointer'
+                                  ? 'bg-amber-50 hover:bg-amber-100 text-amber-800 cursor-pointer'
+                                  : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer'
                             }`}
                             title={
                               self
@@ -724,11 +724,11 @@ export const UserManagement: React.FC = () => {
                             }
                           >
                             {isBusy ? (
-                              <Loader2 size={13} className="animate-spin" />
+                              <Loader2 size={14} className="animate-spin" />
                             ) : isActive ? (
-                              <UserX size={13} />
+                              <UserX size={14} />
                             ) : (
-                              <UserCheck size={13} />
+                              <UserCheck size={14} />
                             )}
                             <span className="hidden sm:inline">
                               {isActive ? 'Inativar' : 'Ativar'}
@@ -739,7 +739,7 @@ export const UserManagement: React.FC = () => {
                             type="button"
                             disabled={self}
                             onClick={() => setDeleteTarget(item)}
-                            className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold transition-colors ${
+                            className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-xl text-xs font-bold transition-colors ${
                               self
                                 ? 'bg-slate-100 text-slate-400 cursor-not-allowed'
                                 : 'bg-rose-50 hover:bg-rose-100 text-rose-700 cursor-pointer'
@@ -750,7 +750,7 @@ export const UserManagement: React.FC = () => {
                                 : 'Excluir usuário'
                             }
                           >
-                            <Trash2 size={13} />
+                            <Trash2 size={14} />
                             <span className="hidden sm:inline">Excluir</span>
                           </button>
                         </div>
@@ -781,7 +781,7 @@ export const UserManagement: React.FC = () => {
                   <h2 className="text-base font-black tracking-tight">
                     {editingUser ? 'Editar usuário' : 'Adicionar usuário'}
                   </h2>
-                  <p className="text-xs text-slate-400">
+                  <p className="text-xs sm:text-sm text-slate-300">
                     {editingUser
                       ? 'Atualize os dados e permissões no Supabase'
                       : 'Crie e ative o usuário diretamente no Supabase'}
@@ -792,7 +792,7 @@ export const UserManagement: React.FC = () => {
                 type="button"
                 onClick={() => setIsFormModalOpen(false)}
                 disabled={savingForm}
-                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+                className="p-2 min-w-[36px] min-h-[36px] rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer flex items-center justify-center"
               >
                 <X size={18} />
               </button>
@@ -800,43 +800,43 @@ export const UserManagement: React.FC = () => {
 
             <form onSubmit={handleSaveUser} className="p-6 space-y-4">
               {formError && (
-                <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
+                <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold flex items-start gap-2">
                   <AlertCircle size={16} className="shrink-0 mt-0.5" />
                   <span>{formError}</span>
                 </div>
               )}
 
               <div className="space-y-1.5">
-                <label htmlFor="um-nome" className="block text-xs font-bold text-slate-700">
+                <label htmlFor="um-nome" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                   Nome completo
                 </label>
                 <div className="relative">
-                  <UserIcon size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <UserIcon size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                   <input
                     id="um-nome"
                     type="text"
                     value={formNome}
                     onChange={(e) => setFormNome(e.target.value)}
                     placeholder="Ex.: Maria Oliveira"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm outline-none"
+                    className="w-full pl-10 pr-4 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-slate-900 outline-none"
                     disabled={savingForm}
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="um-email" className="block text-xs font-bold text-slate-700">
+                <label htmlFor="um-email" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                   E-mail de acesso
                 </label>
                 <div className="relative">
-                  <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                   <input
                     id="um-email"
                     type="email"
                     value={formEmail}
                     onChange={(e) => setFormEmail(e.target.value)}
                     placeholder="usuario@sema.mt.gov.br"
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm outline-none"
+                    className="w-full pl-10 pr-4 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-slate-900 outline-none"
                     disabled={savingForm}
                   />
                 </div>
@@ -844,11 +844,11 @@ export const UserManagement: React.FC = () => {
 
               {editingUser && (
                 <div className="space-y-1.5">
-                  <label htmlFor="um-matricula" className="block text-xs font-bold text-slate-700">
+                  <label htmlFor="um-matricula" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                     Matrícula funcional
                   </label>
                   <div className="relative">
-                    <BadgeCheck size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                    <BadgeCheck size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                     <input
                       id="um-matricula"
                       type="text"
@@ -857,18 +857,18 @@ export const UserManagement: React.FC = () => {
                       value={formMatricula}
                       onChange={(e) => setFormMatricula(e.target.value)}
                       placeholder="Ex.: 001234"
-                      className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm font-mono outline-none"
+                      className="w-full pl-10 pr-4 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-slate-900 font-mono outline-none"
                       disabled={savingForm}
                     />
                   </div>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-xs text-slate-600">
                     Armazenada como texto preservando zeros à esquerda. Deixe em branco para remover.
                   </p>
                 </div>
               )}
 
               <div className="space-y-1.5">
-                <label htmlFor="um-perfil" className="block text-xs font-bold text-slate-700">
+                <label htmlFor="um-perfil" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                   Perfil de acesso
                 </label>
                 <select
@@ -876,21 +876,21 @@ export const UserManagement: React.FC = () => {
                   value={formPerfil}
                   onChange={(e) => setFormPerfil(e.target.value as UserRole)}
                   disabled={savingForm || Boolean(editingUser && isCurrentUser(editingUser))}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm font-medium outline-none disabled:opacity-60"
+                  className="w-full px-3.5 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-slate-900 font-medium outline-none disabled:opacity-60"
                 >
                   <option value="Administrador">Administrador</option>
                   <option value="Analista">Analista</option>
                   <option value="Visualizador">Visualizador</option>
                 </select>
                 {editingUser && isCurrentUser(editingUser) && (
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-xs text-slate-600">
                     Você não pode alterar seu próprio perfil de Administrador.
                   </p>
                 )}
               </div>
 
               {!editingUser && (
-                <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold flex items-start gap-2">
+                <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-sm font-semibold flex items-start gap-2">
                   <AlertCircle size={16} className="shrink-0 mt-0.5 text-amber-600" />
                   <span>
                     A criação direta de usuários está temporariamente bloqueada até a configuração de um fluxo seguro por convite ou definição de senha pelo próprio usuário. Nenhuma conta é criada com senha padrão.
@@ -900,10 +900,10 @@ export const UserManagement: React.FC = () => {
 
               <label className="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
                 <div>
-                  <p className="text-xs font-bold text-slate-800">
+                  <p className="text-sm font-bold text-slate-800">
                     {editingUser ? 'Usuário ativo no sistema' : 'Ativar usuário ao salvar'}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-xs text-slate-600">
                     Usuários ativos podem entrar imediatamente no Notifica.
                   </p>
                 </div>
@@ -921,14 +921,14 @@ export const UserManagement: React.FC = () => {
                   type="button"
                   onClick={() => setIsFormModalOpen(false)}
                   disabled={savingForm}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-bold cursor-pointer"
+                  className="px-4 py-2.5 min-h-[40px] rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-bold cursor-pointer"
                 >
                   {editingUser ? 'Cancelar' : 'Fechar'}
                 </button>
                 <button
                   type="submit"
                   disabled={!editingUser || savingForm}
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer"
                 >
                   {savingForm && <Loader2 size={14} className="animate-spin" />}
                   <span>{editingUser ? 'Salvar alterações' : 'Criação bloqueada'}</span>
@@ -954,7 +954,7 @@ export const UserManagement: React.FC = () => {
                 </div>
                 <div className="min-w-0">
                   <h2 className="text-base font-black tracking-tight">Resetar senha</h2>
-                  <p className="text-xs text-slate-400 truncate">
+                  <p className="text-xs sm:text-sm text-slate-300 truncate">
                     {resetTarget.nome || resetTarget.email}
                   </p>
                 </div>
@@ -963,7 +963,7 @@ export const UserManagement: React.FC = () => {
                 type="button"
                 onClick={() => setResetTarget(null)}
                 disabled={resettingPassword}
-                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                className="p-2 min-w-[36px] min-h-[36px] rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer flex items-center justify-center"
               >
                 <X size={18} />
               </button>
@@ -971,36 +971,36 @@ export const UserManagement: React.FC = () => {
 
             <form onSubmit={handleResetPassword} className="p-6 space-y-4">
               {resetError && (
-                <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-start gap-2">
+                <div className="p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-sm font-semibold flex items-start gap-2">
                   <AlertCircle size={16} className="shrink-0 mt-0.5" />
                   <span>{resetError}</span>
                 </div>
               )}
 
               <div className="space-y-1.5">
-                <label htmlFor="um-reset-password" className="block text-xs font-bold text-slate-700">
+                <label htmlFor="um-reset-password" className="block text-xs font-bold uppercase tracking-wider text-slate-700">
                   Nova senha temporária para o usuário
                 </label>
                 <div className="relative">
-                  <KeyRound size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+                  <KeyRound size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                   <input
                     id="um-reset-password"
                     type={showResetPassword ? 'text' : 'password'}
                     value={resetPasswordValue}
                     onChange={(e) => setResetPasswordValue(e.target.value)}
                     placeholder="Digite uma nova senha forte (mínimo 6 caracteres)"
-                    className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm outline-none"
+                    className="w-full pl-10 pr-10 py-2.5 min-h-[42px] rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-sm text-slate-900 outline-none"
                     disabled={resettingPassword}
                   />
                   <button
                     type="button"
                     onClick={() => setShowResetPassword((v) => !v)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-700 cursor-pointer p-1"
                   >
                     {showResetPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
                 </div>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-xs text-slate-600">
                   O usuário será obrigado a definir uma nova senha pessoal no próximo acesso.
                 </p>
               </div>
@@ -1010,14 +1010,14 @@ export const UserManagement: React.FC = () => {
                   type="button"
                   onClick={() => setResetTarget(null)}
                   disabled={resettingPassword}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-bold cursor-pointer"
+                  className="px-4 py-2.5 min-h-[40px] rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-bold cursor-pointer"
                 >
                   Cancelar
                 </button>
                 <button
                   type="submit"
                   disabled={resettingPassword}
-                  className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-xs font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 min-h-[40px] rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-60 text-white text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer"
                 >
                   {resettingPassword && <Loader2 size={14} className="animate-spin" />}
                   <span>Confirmar reset</span>
@@ -1043,7 +1043,7 @@ export const UserManagement: React.FC = () => {
                 </div>
                 <div>
                   <h2 className="text-base font-black text-slate-900">Excluir usuário</h2>
-                  <p className="text-xs text-slate-600 mt-1">
+                  <p className="text-sm text-slate-700 mt-1 leading-relaxed">
                     Deseja excluir permanentemente <strong>{deleteTarget.nome || deleteTarget.email}</strong> ({deleteTarget.email})? O acesso e o perfil no Supabase serão removidos.
                   </p>
                 </div>
@@ -1054,7 +1054,7 @@ export const UserManagement: React.FC = () => {
                   type="button"
                   onClick={() => setDeleteTarget(null)}
                   disabled={deletingUser}
-                  className="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50 text-xs font-bold cursor-pointer"
+                  className="px-4 py-2.5 min-h-[40px] rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-bold cursor-pointer"
                 >
                   Cancelar
                 </button>
@@ -1062,7 +1062,7 @@ export const UserManagement: React.FC = () => {
                   type="button"
                   onClick={() => void handleConfirmDelete()}
                   disabled={deletingUser}
-                  className="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-white text-xs font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer"
+                  className="px-5 py-2.5 min-h-[40px] rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-white text-xs sm:text-sm font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer"
                 >
                   {deletingUser && <Loader2 size={14} className="animate-spin" />}
                   <span>Excluir usuário</span>

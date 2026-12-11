@@ -1023,12 +1023,12 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
       {/* Top Bar */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-slate-200 pb-4 mb-5 static md:sticky md:top-[61px] bg-slate-50/95 backdrop-blur-sm z-20 gap-3 pt-1">
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <button onClick={onBack} className="p-2 hover:bg-slate-100 rounded-full text-slate-500 transition-colors shrink-0">
+          <button onClick={onBack} className="min-w-[40px] min-h-[40px] flex items-center justify-center hover:bg-slate-100 rounded-full text-slate-600 transition-colors shrink-0 cursor-pointer" aria-label="Voltar">
             <ArrowLeft size={22} />
           </button>
           <div className="min-w-0">
-            <h1 className="text-lg sm:text-xl font-bold text-slate-800 truncate">Nova Notificação</h1>
-            <p className="text-xs text-slate-500 truncate">Preencha os dados para gerar o documento oficial</p>
+            <h1 className="text-lg sm:text-xl font-bold text-slate-900 truncate">Nova Notificação</h1>
+            <p className="text-sm text-slate-600 truncate">Preencha os dados para gerar o documento oficial</p>
           </div>
         </div>
         <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 w-full md:w-auto">
@@ -1036,21 +1036,21 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
             <>
               <button 
                 onClick={handleClear}
-                className="flex items-center justify-center gap-1.5 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50 transition-all shadow-sm"
+                className="min-h-[40px] flex items-center justify-center gap-1.5 px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-50 transition-all shadow-sm cursor-pointer"
               >
                 <Eraser size={15} /> Limpar
               </button>
               <button 
                 onClick={() => handleSave('Rascunho')}
                 disabled={isSaving}
-                className="flex items-center justify-center gap-1.5 px-3 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-50 transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed"
+                className="min-h-[40px] flex items-center justify-center gap-1.5 px-3.5 py-2 bg-white border border-slate-300 rounded-xl text-xs font-bold text-slate-700 hover:bg-slate-50 transition-all shadow-sm disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isSaving ? <Loader2 size={15} className="animate-spin" /> : <Save size={15} />} Salvar Rascunho
               </button>
               <button 
                 onClick={() => handleSave('Concluído')}
                 disabled={isSaving}
-                className="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition-all shadow-md shadow-emerald-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="min-h-[40px] col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-3.5 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition-all shadow-md shadow-emerald-200 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isSaving ? <Loader2 size={15} className="animate-spin" /> : <CheckCircle size={15} />} Concluir
               </button>
@@ -1058,14 +1058,14 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
           )}
           <button 
             onClick={handleDownloadPDF}
-            className="flex items-center justify-center gap-1.5 px-3 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold hover:bg-rose-700 transition-all shadow-md shadow-rose-200"
+            className="min-h-[40px] flex items-center justify-center gap-1.5 px-3.5 py-2 bg-rose-600 text-white rounded-xl text-xs font-bold hover:bg-rose-700 transition-all shadow-md shadow-rose-200 cursor-pointer"
             title="Exportar Notificação em PDF"
           >
             <FileDown size={15} /> Salvar PDF
           </button>
           <button 
             onClick={handleDownloadDocx}
-            className="flex items-center justify-center gap-1.5 px-3 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-all shadow-md shadow-blue-200"
+            className="min-h-[40px] flex items-center justify-center gap-1.5 px-3.5 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition-all shadow-md shadow-blue-200 cursor-pointer"
           >
             <FileDown size={15} /> Salvar Docx
           </button>
@@ -1073,7 +1073,7 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
             <button
               type="button"
               onClick={() => setIsRetificarOpen(true)}
-              className="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-amber-600 text-white rounded-xl text-xs font-bold hover:bg-amber-700 transition-all shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[40px] col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-3.5 py-2 bg-amber-600 text-white rounded-xl text-xs font-bold hover:bg-amber-700 transition-all shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RefreshCw size={15} /> Retificar
             </button>
@@ -1082,7 +1082,7 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
             <button
               type="button"
               onClick={() => setIsSolicitarVistoriaOpen(true)}
-              className="col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition-all shadow-md whitespace-nowrap shrink-0 cursor-pointer"
+              className="min-h-[40px] col-span-2 sm:col-span-1 flex items-center justify-center gap-1.5 px-3.5 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold hover:bg-slate-800 transition-all shadow-md whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ClipboardList size={15} /> Solicitar vistoria
             </button>
@@ -1091,9 +1091,9 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
       </div>
 
       {(readOnly || formData.retificadoDeId) && (
-        <div className="mb-5 space-y-2 text-xs">
+        <div className="mb-5 space-y-2 text-sm">
           {isConcludedStatus(formData.status) && (
-            <div className="p-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 flex flex-wrap items-center justify-between gap-2">
+            <div className="p-3.5 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 flex flex-wrap items-center justify-between gap-3">
               <span>
                 Notificação concluída em modo somente leitura. Alterações exigem retificação auditável preservando o documento original.
               </span>
@@ -1101,7 +1101,7 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                 <button
                   type="button"
                   onClick={() => setIsRetificarOpen(true)}
-                  className="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] cursor-pointer"
+                  className="min-h-[36px] px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs cursor-pointer"
                 >
                   Abrir retificação auditável
                 </button>
@@ -1109,12 +1109,12 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
             </div>
           )}
           {!isConcludedStatus(formData.status) && readOnly && (
-            <div className="p-3 rounded-xl border border-slate-200 bg-slate-100 text-slate-700">
+            <div className="p-3.5 rounded-xl border border-slate-300 bg-slate-100 text-slate-800">
               Visualização somente leitura: documento pertence a outro autor ou seu perfil não possui permissão de edição.
             </div>
           )}
           {formData.retificadoDeId && (
-            <div className="p-3 rounded-xl border border-sky-200 bg-sky-50 text-sky-900">
+            <div className="p-3.5 rounded-xl border border-sky-300 bg-sky-50 text-sky-900">
               Retificação v{formData.versaoRetificacao || 2} originada de <strong>{formData.retificadoDeId}</strong>
               {formData.retificacaoJustificativa ? ` — Justificativa: ${formData.retificacaoJustificativa}` : ''}
             </div>
@@ -1157,13 +1157,13 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                   }
                 }
               }}
-              className="group flex items-center gap-3 p-3 bg-white border-2 border-slate-200 rounded-2xl shadow-lg hover:border-emerald-500 hover:shadow-emerald-200 transition-all text-slate-400 hover:text-emerald-600"
+              className="group flex items-center gap-3 p-3 bg-white border-2 border-slate-300 rounded-2xl shadow-lg hover:border-emerald-500 hover:shadow-emerald-200 transition-all text-slate-600 hover:text-emerald-700 cursor-pointer"
               title={item.label}
             >
               <div className="bg-slate-50 group-hover:bg-emerald-50 p-2 rounded-xl transition-colors">
                 {item.icon}
               </div>
-              <span className="text-[10px] font-black uppercase tracking-widest pr-2 hidden group-hover:block whitespace-nowrap">
+              <span className="text-xs font-bold uppercase tracking-wider pr-2 hidden group-hover:block whitespace-nowrap">
                 {item.label}
               </span>
             </button>
@@ -1307,13 +1307,13 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
         <section id="section-1" className="bg-white rounded-xl shadow-sm border border-slate-200 relative z-10">
           <button 
             onClick={() => toggleSection(1)}
-            className="w-full flex items-center justify-between p-6 hover:bg-slate-50 transition-colors text-left"
+            className="w-full flex items-center justify-between p-6 hover:bg-slate-50 transition-colors text-left cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <Building2 className="text-emerald-600" size={20} />
-              <h2 className="text-lg font-bold text-slate-800 uppercase tracking-tight">1. Identificação do Empreendedor</h2>
+              <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">1. Identificação do Empreendedor</h2>
             </div>
-            {expandedSections[1] ? <ChevronUp size={20} className="text-slate-400" /> : <ChevronDown size={20} className="text-slate-400" />}
+            {expandedSections[1] ? <ChevronUp size={20} className="text-slate-600" /> : <ChevronDown size={20} className="text-slate-600" />}
           </button>
           
           <AnimatePresence>
@@ -1324,13 +1324,13 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
               >
-                <div className="p-6 pt-0 border-t border-slate-50">
+                <div className="p-6 pt-0 border-t border-slate-100">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
                     <div className="md:col-span-2">
-                      <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Identificação do Empreendedor</label>
+                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Identificação do Empreendedor</label>
                       <input 
                         type="text" 
-                        className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                        className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                         value={formData.empreendedorNome}
                         onChange={(e) => handleInputChange('empreendedorNome', e.target.value)}
                         placeholder="Ex: Fazenda Santa Yara Dias Ltda"
@@ -1338,13 +1338,13 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Tipo de Documento</label>
-                      <div className="flex gap-4 p-1 bg-slate-100 rounded-lg">
+                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Tipo de Documento</label>
+                      <div className="flex gap-2 p-1 bg-slate-100 border border-slate-200 rounded-xl">
                         {['CPF', 'CNPJ'].map(tipo => (
                           <button
                             key={tipo}
                             onClick={() => handleInputChange('tipoDocumentoIdentificacao', tipo)}
-                            className={`flex-1 py-2 text-xs font-bold rounded-md transition-all ${formData.tipoDocumentoIdentificacao === tipo ? 'bg-white text-emerald-600 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}
+                            className={`flex-1 min-h-[38px] py-2 text-xs font-bold rounded-lg transition-all cursor-pointer ${formData.tipoDocumentoIdentificacao === tipo ? 'bg-white text-emerald-700 shadow-sm border border-slate-200' : 'text-slate-700 hover:text-slate-900'}`}
                             disabled={readOnly}
                           >
                             {tipo}
@@ -1353,10 +1353,10 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                       </div>
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-500 uppercase mb-1">{formData.tipoDocumentoIdentificacao}</label>
+                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">{formData.tipoDocumentoIdentificacao}</label>
                       <input 
                         type="text" 
-                        className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                        className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                         value={formData.documentoIdentificacao}
                         onChange={(e) => {
                           const val = e.target.value;
@@ -1369,30 +1369,30 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                     </div>
                     <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-4 gap-4">
                       <div className="md:col-span-2">
-                        <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Logradouro</label>
+                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Logradouro</label>
                         <input 
                           type="text" 
-                          className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                          className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                           value={formData.logradouro}
                           onChange={(e) => handleInputChange('logradouro', e.target.value)}
                           disabled={readOnly}
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Número</label>
+                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Número</label>
                         <input 
                           type="text" 
-                          className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                          className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                           value={formData.numero}
                           onChange={(e) => handleInputChange('numero', e.target.value)}
                           disabled={readOnly}
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Complemento</label>
+                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Complemento</label>
                         <input 
                           type="text" 
-                          className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                          className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                           value={formData.complemento}
                           onChange={(e) => handleInputChange('complemento', e.target.value)}
                           disabled={readOnly}
@@ -1401,20 +1401,20 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                     </div>
                     <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
                       <div>
-                        <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Bairro</label>
+                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Bairro</label>
                         <input 
                           type="text" 
-                          className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                          className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                           value={formData.bairro}
                           onChange={(e) => handleInputChange('bairro', e.target.value)}
                           disabled={readOnly}
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Município/UF</label>
+                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Município/UF</label>
                         <input 
-                          type="text"
-                          className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                          type="text" 
+                          className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                           value={formData.municipioCorrespondencia}
                           onChange={(e) => handleInputChange('municipioCorrespondencia', e.target.value)}
                           placeholder="Ex: Cuiabá/MT"
@@ -1422,10 +1422,10 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bold text-slate-500 uppercase mb-1">CEP</label>
+                        <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">CEP</label>
                         <input 
                           type="text" 
-                          className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                          className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                           value={formData.cepCorrespondencia}
                           onChange={(e) => handleInputChange('cepCorrespondencia', formatCEP(e.target.value))}
                           placeholder="00000-000"
@@ -1434,12 +1434,12 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                       </div>
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Telefone</label>
+                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Telefone</label>
                       <div className="relative">
-                        <Phone className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
+                        <Phone className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={16} />
                         <input 
                           type="text" 
-                          className="w-full pl-10 pr-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                          className="w-full min-h-[42px] pl-10 pr-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                           value={formData.telefone}
                           onChange={(e) => handleInputChange('telefone', formatPhone(e.target.value))}
                           placeholder="(65)99999-9999"
@@ -1450,8 +1450,8 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                     {!readOnly && (
                       <div className="md:col-span-2 pt-3 border-t border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         {formData.empreendedorId ? (
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700">
-                            <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+                          <span className="inline-flex items-center gap-1.5 text-sm font-bold text-emerald-700">
+                            <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
                             Empreendedor cadastrado e vinculado à base Administra.
                           </span>
                         ) : (
@@ -1463,12 +1463,12 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                               type="button"
                               disabled={registeringEntity !== null}
                               onClick={() => void handleRegisterEmpreendedor()}
-                              className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50 cursor-pointer shrink-0"
+                              className="min-h-[40px] px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50 cursor-pointer shrink-0"
                             >
                               {registeringEntity === 'empreendedor' ? (
-                                <Loader2 size={14} className="animate-spin" />
+                                <Loader2 size={15} className="animate-spin" />
                               ) : (
-                                <PlusCircle size={14} />
+                                <PlusCircle size={15} />
                               )}
                               Cadastrar Empreendedor na Base de Dados
                             </button>
@@ -1487,13 +1487,13 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
         <section id="section-2" className="bg-white rounded-xl shadow-sm border border-slate-200 relative z-10">
           <button 
             onClick={() => toggleSection(2)}
-            className="w-full flex items-center justify-between p-6 hover:bg-slate-50 transition-colors text-left"
+            className="w-full flex items-center justify-between p-6 hover:bg-slate-50 transition-colors text-left cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <MapPin className="text-emerald-600" size={20} />
-              <h2 className="text-lg font-bold text-slate-800 uppercase tracking-tight">2. Identificação do Empreendimento</h2>
+              <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">2. Identificação do Empreendimento</h2>
             </div>
-            {expandedSections[2] ? <ChevronUp size={20} className="text-slate-400" /> : <ChevronDown size={20} className="text-slate-400" />}
+            {expandedSections[2] ? <ChevronUp size={20} className="text-slate-600" /> : <ChevronDown size={20} className="text-slate-600" />}
           </button>
 
           <AnimatePresence>
@@ -1506,30 +1506,30 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
               >
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-slate-100/50 rounded-[2rem] border border-slate-200 shadow-inner">
                         <div className="md:col-span-2">
-                          <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Empreendimento (Fazenda/Barragem)</label>
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Empreendimento (Fazenda/Barragem)</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                             value={formData.nomeFantasia}
                             onChange={(e) => handleInputChange('nomeFantasia', e.target.value)}
                             disabled={readOnly}
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Atividade</label>
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Atividade</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                             value={formData.atividade}
                             onChange={(e) => handleInputChange('atividade', e.target.value)}
                             disabled={readOnly}
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-bold text-slate-500 uppercase mb-1">CAR/MT</label>
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">CAR/MT</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                             value={formData.carMt || ''}
                             onChange={(e) => handleInputChange('carMt', formatCARMT(e.target.value))}
                             placeholder="MT123456/2026"
@@ -1537,10 +1537,10 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                           />
                         </div>
                         <div className="md:col-span-2">
-                          <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Endereço do Empreendimento</label>
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Endereço do Empreendimento</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                             value={formData.enderecoEmpreendimento}
                             onChange={(e) => handleInputChange('enderecoEmpreendimento', e.target.value)}
                             placeholder="Ex: Fazenda Santa Yara Dias"
@@ -1548,9 +1548,9 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Município</label>
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Município</label>
                           <select 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 transition-all outline-none"
                             value={formData.municipioEmpreendimento}
                             onChange={(e) => handleInputChange('municipioEmpreendimento', e.target.value)}
                             disabled={readOnly}
@@ -1559,10 +1559,10 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                           </select>
                         </div>
                         <div>
-                          <label className="block text-xs font-bold text-slate-500 uppercase mb-1">CEP</label>
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">CEP</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                             value={formData.cepEmpreendimento}
                             onChange={(e) => handleInputChange('cepEmpreendimento', formatCEP(e.target.value))}
                             placeholder="18101-810"
@@ -1571,12 +1571,12 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                         </div>
                         {/* Coordenadas das Barragens (Formato GMS) - Múltiplas com Hierarquia */}
                         <div className="md:col-span-2 space-y-3 pt-2">
-                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
                             <div>
-                              <label className="block text-xs font-bold text-slate-700 uppercase tracking-wide">
+                              <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">
                                 Coordenadas das Barragens (Formato GMS)
                               </label>
-                              <p className="text-[11px] text-slate-500 font-medium">
+                              <p className="text-xs text-slate-600 font-medium mt-0.5">
                                 Adicione as barragens identificadas no imóvel. Use as setas para alterar a ordem hierárquica.
                               </p>
                             </div>
@@ -1584,15 +1584,14 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                               <button
                                 type="button"
                                 onClick={handleAddBarragem}
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold rounded-xl shadow-xs transition-all cursor-pointer shrink-0 self-start sm:self-auto"
+                                className="min-h-[38px] inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-bold rounded-xl shadow-xs transition-all cursor-pointer shrink-0 self-start sm:self-auto"
                               >
-                                <Plus size={14} />
+                                <Plus size={15} />
                                 <span>Adicionar Barragem (+)</span>
                               </button>
                             )}
                           </div>
 
-                          {/* Lista ordenada de barragens */}
                           {/* Lista ordenada de barragens */}
                           <div className="space-y-3">
                             {(formData.barragens && formData.barragens.length > 0 ? formData.barragens : [{ id: '1', nome: 'Barragem 1', lat: formData.lat || '', long: formData.long || '' }]).map((barragem, index, array) => {
@@ -1607,23 +1606,23 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                       : 'bg-white border-2 border-slate-200 hover:border-slate-300'
                                   }`}
                                 >
-                                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-slate-100">
+                                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-slate-100">
                                     <div className="flex flex-wrap items-center gap-2.5">
                                       <span className={`w-6 h-6 rounded-full font-black text-xs flex items-center justify-center shadow-xs transition-all ${
                                         isSelected 
                                           ? 'bg-emerald-600 text-white ring-2 ring-amber-400' 
-                                          : 'bg-slate-500 text-white'
+                                          : 'bg-slate-600 text-white'
                                       }`}>
                                         {index + 1}
                                       </span>
-                                      <span className="text-xs font-black uppercase tracking-wider text-slate-700">
+                                      <span className="text-xs font-black uppercase tracking-wider text-slate-800">
                                         Barragem #{index + 1}
                                       </span>
                                       
                                       {/* Indicador de Seleção Ativa */}
                                       {isSelected ? (
-                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-xs">
-                                          <Crosshair size={11} className="text-emerald-700 animate-spin-slow" />
+                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-xs">
+                                          <Crosshair size={12} className="text-emerald-700 animate-spin-slow" />
                                           <span>Editando no Mapa</span>
                                         </span>
                                       ) : (
@@ -1633,7 +1632,7 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                             e.stopPropagation();
                                             setActiveBarragemIndex(index);
                                           }}
-                                          className="text-[10px] font-bold text-slate-400 hover:text-emerald-700 underline cursor-pointer"
+                                          className="min-h-[32px] px-1 text-xs font-bold text-slate-600 hover:text-emerald-700 underline cursor-pointer"
                                         >
                                           Selecionar para o mapa
                                         </button>
@@ -1646,17 +1645,17 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                         onChange={(e) => handleBarragemChange(index, 'nome', e.target.value)}
                                         placeholder={`Nome / Identificação da Barragem ${index + 1}`}
                                         disabled={readOnly}
-                                        className="text-xs font-bold px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-700 focus:bg-white focus:border-emerald-500 outline-none w-full sm:w-56"
+                                        className="min-h-[38px] text-sm font-semibold px-3 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-emerald-500 outline-none w-full sm:w-56"
                                       />
 
                                       <span
-                                        className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${
+                                        className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold uppercase ${
                                           barragem.barragemId
-                                            ? 'bg-emerald-100 text-emerald-800'
-                                            : 'bg-amber-100 text-amber-800'
+                                            ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                                            : 'bg-amber-100 text-amber-800 border border-amber-200'
                                         }`}
                                       >
-                                        <Database size={10} />
+                                        <Database size={12} />
                                         {barragem.barragemId ? 'Administra' : 'Não cadastrada'}
                                       </span>
 
@@ -1668,13 +1667,13 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                             e.stopPropagation();
                                             void handleRegisterBarragem(index);
                                           }}
-                                          className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-black inline-flex items-center gap-1.5 transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
+                                          className="min-h-[36px] px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
                                         >
                                           {registeringEntity === 'barragem' &&
                                           (registeringBarragemIndex === index || registeringBarragemIndex === null) ? (
-                                            <Loader2 size={12} className="animate-spin" />
+                                            <Loader2 size={14} className="animate-spin" />
                                           ) : (
-                                            <PlusCircle size={12} />
+                                            <PlusCircle size={14} />
                                           )}
                                           Cadastrar Barragem na Base de Dados
                                         </button>
@@ -1683,20 +1682,20 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
 
                                     {/* Botões de Ação Hierárquica e Exclusão */}
                                     {!readOnly && (
-                                      <div className="flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
+                                      <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
                                         <button
                                           type="button"
                                           onClick={() => handleMoveBarragem(index, 'up')}
                                           disabled={index === 0}
                                           title="Subir ordem hierárquica (mover para cima)"
-                                          className={`p-1.5 rounded-lg border text-xs font-bold transition-all flex items-center gap-1 ${
+                                          className={`min-h-[36px] min-w-[36px] px-2.5 py-1.5 rounded-lg border text-xs font-bold transition-all flex items-center justify-center gap-1 ${
                                             index === 0 
-                                              ? 'border-slate-100 text-slate-300 cursor-not-allowed bg-slate-50' 
-                                              : 'border-slate-200 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 cursor-pointer active:scale-95'
+                                              ? 'border-slate-200 text-slate-400 cursor-not-allowed bg-slate-50' 
+                                              : 'border-slate-300 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 cursor-pointer active:scale-95'
                                           }`}
                                         >
-                                          <ArrowUp size={14} />
-                                          <span className="hidden sm:inline text-[10px]">Subir</span>
+                                          <ArrowUp size={15} />
+                                          <span className="hidden sm:inline text-xs">Subir</span>
                                         </button>
 
                                         <button
@@ -1704,14 +1703,14 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                           onClick={() => handleMoveBarragem(index, 'down')}
                                           disabled={index === array.length - 1}
                                           title="Descer ordem hierárquica (mover para baixo)"
-                                          className={`p-1.5 rounded-lg border text-xs font-bold transition-all flex items-center gap-1 ${
+                                          className={`min-h-[36px] min-w-[36px] px-2.5 py-1.5 rounded-lg border text-xs font-bold transition-all flex items-center justify-center gap-1 ${
                                             index === array.length - 1 
-                                              ? 'border-slate-100 text-slate-300 cursor-not-allowed bg-slate-50' 
-                                              : 'border-slate-200 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 cursor-pointer active:scale-95'
+                                              ? 'border-slate-200 text-slate-400 cursor-not-allowed bg-slate-50' 
+                                              : 'border-slate-300 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 hover:border-emerald-300 cursor-pointer active:scale-95'
                                           }`}
                                         >
-                                          <ArrowDown size={14} />
-                                          <span className="hidden sm:inline text-[10px]">Descer</span>
+                                          <ArrowDown size={15} />
+                                          <span className="hidden sm:inline text-xs">Descer</span>
                                         </button>
 
                                         {array.length > 1 && (
@@ -1719,9 +1718,9 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                             type="button"
                                             onClick={() => handleRemoveBarragem(index)}
                                             title="Excluir coordenada desta barragem"
-                                            className="p-1.5 ml-1 rounded-lg border border-red-200 text-red-500 hover:bg-red-50 hover:border-red-300 transition-all cursor-pointer active:scale-95"
+                                            className="min-w-[36px] min-h-[36px] flex items-center justify-center p-1.5 ml-0.5 rounded-lg border border-red-300 text-red-600 hover:bg-red-50 hover:border-red-400 transition-all cursor-pointer active:scale-95"
                                           >
-                                            <Trash2 size={14} />
+                                            <Trash2 size={15} />
                                           </button>
                                         )}
                                       </div>
@@ -1736,9 +1735,9 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                       includeUnlinked: true,
                                     });
                                     return (
-                                      <div className="mb-3 space-y-1.5" onClick={(e) => e.stopPropagation()}>
+                                      <div className="mb-3 space-y-2" onClick={(e) => e.stopPropagation()}>
                                         <div className="relative">
-                                          <Search size={12} className="absolute left-2.5 top-2 text-slate-400" />
+                                          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                                           <input
                                             type="text"
                                             value={rowQuery}
@@ -1749,13 +1748,13 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                               }))
                                             }
                                             placeholder={`Filtrar dentre ${registraBarragens.length} barragens (nome, SNISB, município ou ID)...`}
-                                            className="w-full pl-7 pr-3 py-1 bg-white border border-slate-200 rounded-lg text-[11px] font-medium text-slate-700 focus:border-emerald-500 outline-none"
+                                            className="w-full min-h-[38px] pl-9 pr-3 py-1.5 bg-white border border-slate-300 rounded-lg text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 outline-none"
                                           />
                                         </div>
                                         <select
                                           value={barragem.barragemId || ''}
                                           onChange={(e) => handleAssignAdministraBarragemToRow(index, e.target.value)}
-                                          className="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-[11px] font-bold text-slate-700 focus:border-emerald-500 outline-none"
+                                          className="w-full min-h-[40px] px-3 py-2 bg-slate-50 border border-slate-300 rounded-lg text-sm font-semibold text-slate-800 focus:border-emerald-500 outline-none"
                                         >
                                           <option value="">
                                             -- Selecionar barragem ({rowMatches.length} encontrada(s)) ou manter cadastro local --
@@ -1780,15 +1779,15 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
 
                                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                     <div>
-                                      <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">
+                                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                                         Latitude (S) — Barragem #{index + 1} {isSelected && '(Ativa)'}
                                       </label>
                                       <input 
                                         type="text" 
-                                        className={`w-full px-3.5 py-2.5 rounded-xl border-2 font-bold text-slate-700 transition-all outline-none font-mono text-sm ${
+                                        className={`w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border-2 font-bold text-slate-800 placeholder:text-slate-400 transition-all outline-none font-mono text-sm ${
                                           isSelected
                                             ? 'bg-white border-emerald-500 ring-2 ring-emerald-500/20'
-                                            : 'bg-slate-50/70 border-slate-200 focus:bg-white focus:border-emerald-600'
+                                            : 'bg-slate-50/70 border-slate-300 focus:bg-white focus:border-emerald-600'
                                         }`}
                                         value={barragem.lat}
                                         onFocus={() => setActiveBarragemIndex(index)}
@@ -1798,15 +1797,15 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                       />
                                     </div>
                                     <div>
-                                      <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">
+                                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                                         Longitude (O) — Barragem #{index + 1} {isSelected && '(Ativa)'}
                                       </label>
                                       <input 
                                         type="text" 
-                                        className={`w-full px-3.5 py-2.5 rounded-xl border-2 font-bold text-slate-700 transition-all outline-none font-mono text-sm ${
+                                        className={`w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border-2 font-bold text-slate-800 placeholder:text-slate-400 transition-all outline-none font-mono text-sm ${
                                           isSelected
                                             ? 'bg-white border-emerald-500 ring-2 ring-emerald-500/20'
-                                            : 'bg-slate-50/70 border-slate-200 focus:bg-white focus:border-emerald-600'
+                                            : 'bg-slate-50/70 border-slate-300 focus:bg-white focus:border-emerald-600'
                                         }`}
                                         value={barragem.long}
                                         onFocus={() => setActiveBarragemIndex(index)}
@@ -1816,12 +1815,12 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                       />
                                     </div>
                                     <div>
-                                      <label className="block text-[11px] font-bold text-slate-500 uppercase mb-1">
+                                      <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                                         Código SNISB (Opcional)
                                       </label>
-                                      <input
-                                        type="text"
-                                        className="w-full px-3.5 py-2.5 rounded-xl border-2 bg-slate-50/70 border-slate-200 focus:bg-white focus:border-emerald-600 font-bold text-slate-700 transition-all outline-none text-sm"
+                                      <input 
+                                        type="text" 
+                                        className="w-full min-h-[42px] px-3.5 py-2.5 rounded-xl border-2 bg-slate-50/70 border-slate-300 focus:bg-white focus:border-emerald-600 font-bold text-slate-800 placeholder:text-slate-400 transition-all outline-none text-sm"
                                         value={barragem.codigoSnisb || ''}
                                         onFocus={() => setActiveBarragemIndex(index)}
                                         onChange={(e) => handleBarragemChange(index, 'codigoSnisb', e.target.value)}
@@ -1836,10 +1835,10 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                           </div>
 
                           {/* Alerta de sincronização dinâmica com o mapa e documento */}
-                          <div className="flex items-center justify-between text-xs text-slate-500 bg-emerald-50/70 border border-emerald-100 px-3.5 py-2 rounded-xl">
+                          <div className="flex items-center justify-between gap-3 text-xs text-slate-700 bg-emerald-50/70 border border-emerald-200 px-4 py-2.5 rounded-xl">
                             <div className="flex items-center gap-2">
-                              <MapPin size={15} className="text-emerald-600 shrink-0" />
-                              <span className="font-semibold text-slate-700 text-[11px]">
+                              <MapPin size={16} className="text-emerald-600 shrink-0" />
+                              <span className="font-semibold text-slate-800 text-xs">
                                 {formData.barragens && formData.barragens.length > 0
                                   ? `Barragem selecionada para receber coordenadas do minimapa: #${activeBarragemIndex + 1} (${formData.barragens[activeBarragemIndex]?.nome || 'Sem nome'}).`
                                   : 'Digite as coordenadas das barragens para visualizá-las numeradas no minimapa.'}
@@ -1851,7 +1850,7 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                 const el = document.getElementById('section-minimapa');
                                 if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
                               }}
-                              className="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 underline flex items-center gap-1 cursor-pointer shrink-0 ml-2"
+                              className="min-h-[32px] text-xs font-bold text-emerald-700 hover:text-emerald-800 underline flex items-center gap-1 cursor-pointer shrink-0 ml-2"
                             >
                               Ver no Minimapa ↓
                             </button>
@@ -1972,13 +1971,13 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
         <section id="section-3" className={`bg-white rounded-xl shadow-sm border border-slate-200 relative transition-all ${showAnalistaDropdown ? 'z-50' : 'z-10'}`}>
           <button 
             onClick={() => toggleSection(3)}
-            className="w-full flex items-center justify-between p-6 hover:bg-slate-50 transition-colors text-left"
+            className="w-full flex items-center justify-between p-6 hover:bg-slate-50 transition-colors text-left cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <ClipboardList className="text-emerald-600" size={20} />
-              <h2 className="text-lg font-bold text-slate-800 uppercase tracking-tight">3. Trâmites Administrativos</h2>
+              <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">3. Trâmites Administrativos</h2>
             </div>
-            {expandedSections[3] ? <ChevronUp size={20} className="text-slate-400" /> : <ChevronDown size={20} className="text-slate-400" />}
+            {expandedSections[3] ? <ChevronUp size={20} className="text-slate-600" /> : <ChevronDown size={20} className="text-slate-600" />}
           </button>
 
           <AnimatePresence>
@@ -1991,10 +1990,10 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
               >
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-slate-100/50 rounded-[2rem] border border-slate-200 shadow-inner">
                         <div>
-                          <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Nº do Processo</label>
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Nº do Processo</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                             value={formData.numProcesso}
                             onChange={(e) => handleInputChange('numProcesso', e.target.value)}
                             placeholder="SEMA-PRO1810/2026"
@@ -2002,16 +2001,16 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-bold text-slate-500 uppercase mb-1 flex items-center gap-2">
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5 flex items-center gap-2">
                             Situação da Notificação
                             {formData.situacao === 'Não cumprida no prazo' && (
-                              <div className="flex items-center justify-center w-3.5 h-3.5 rounded-full bg-[#FF9800] shadow-sm">
-                                <div className="w-2.5 h-2.5 rounded-full bg-[#7B3FE4] flex items-center justify-center text-[7px] text-white font-black leading-none border border-white/20">!</div>
+                              <div className="flex items-center justify-center w-4 h-4 rounded-full bg-[#FF9800] shadow-sm">
+                                <div className="w-3 h-3 rounded-full bg-[#7B3FE4] flex items-center justify-center text-xs text-white font-black leading-none border border-white/20">!</div>
                               </div>
                             )}
                           </label>
                           <select 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 transition-all outline-none"
                             value={formData.situacao || 'Em aberto'}
                             onChange={(e) => handleInputChange('situacao', e.target.value)}
                             disabled={readOnly}
@@ -2023,30 +2022,30 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                           </select>
                         </div>
                         <div>
-                          <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Prazo de Vencimento (dias)</label>
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Prazo de Vencimento (dias)</label>
                           <input 
                             type="number" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 transition-all outline-none"
                             value={formData.prazoVencimento}
                             onChange={(e) => handleInputChange('prazoVencimento', e.target.value)}
                             disabled={readOnly}
                           />
                         </div>
                         <div className="md:col-span-2">
-                          <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Objetivo</label>
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Objetivo</label>
                           <textarea 
                             rows={2}
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 transition-all outline-none leading-relaxed"
                             value={formData.objetivo}
                             onChange={(e) => handleInputChange('objetivo', e.target.value)}
                             disabled={readOnly}
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Notificação Gerada (Nº)</label>
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Notificação Gerada (Nº)</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                             value={formData.notificacaoGerada}
                             onChange={(e) => handleInputChange('notificacaoGerada', e.target.value.replace(/\D/g, ''))}
                             placeholder="181000126"
@@ -2054,10 +2053,10 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Ofício Gerado</label>
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Ofício Gerado</label>
                           <input 
                             type="text" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 placeholder:text-slate-400 transition-all outline-none"
                             value={formData.oficioGerado}
                             onChange={(e) => handleInputChange('oficioGerado', e.target.value)}
                             placeholder="Ex: 123/2024/CSB"
@@ -2067,8 +2066,8 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                         
                         {/* Analistas Responsáveis */}
                         <div className="md:col-span-2 space-y-4 pt-4 border-t border-slate-200">
-                          <label className="block text-xs font-bold text-slate-500 uppercase flex items-center gap-2">
-                            <Users size={14} className="text-emerald-600" /> Analistas Responsáveis
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                            <Users size={15} className="text-emerald-600" /> Analistas Responsáveis
                           </label>
                           
                           <div className="relative" ref={analistaDropdownRef}>
@@ -2081,12 +2080,12 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                   (formData.analistas || []).map(fullName => {
                                     const name = fullName.split('/')[0];
                                     return (
-                                      <span key={fullName} className="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-2 animate-in zoom-in-95 duration-200">
+                                      <span key={fullName} className="bg-emerald-100 text-emerald-800 border border-emerald-200 px-3 py-1 rounded-lg text-xs font-bold flex items-center gap-2 animate-in zoom-in-95 duration-200">
                                         {name}
                                         {!readOnly && (
                                           <X 
                                             size={14} 
-                                            className="hover:text-emerald-900 cursor-pointer" 
+                                            className="hover:text-emerald-950 cursor-pointer" 
                                             onClick={(e) => {
                                               e.stopPropagation();
                                               handleAnalistaToggle(fullName);
@@ -2097,20 +2096,20 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                     );
                                   })
                                 ) : (
-                                  <span className="text-slate-400 text-sm italic font-medium">Clique para selecionar os analistas...</span>
+                                  <span className="text-slate-500 text-sm font-medium">Clique para selecionar os analistas...</span>
                                 )}
                               </div>
-                              <ChevronDown size={20} className={`text-slate-400 transition-transform duration-300 ${showAnalistaDropdown ? 'rotate-180' : ''}`} />
+                              <ChevronDown size={20} className={`text-slate-600 transition-transform duration-300 ${showAnalistaDropdown ? 'rotate-180' : ''}`} />
                             </div>
 
                             {showAnalistaDropdown && (
                               <div className="absolute z-50 w-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl max-h-80 overflow-hidden flex flex-col animate-in fade-in zoom-in-95 duration-200 origin-top">
-                                <div className="p-3 border-b border-slate-100 bg-slate-50/50 flex items-center gap-2">
-                                  <Search size={16} className="text-slate-400" />
+                                <div className="p-3 border-b border-slate-100 bg-slate-50 flex items-center gap-2">
+                                  <Search size={16} className="text-slate-500" />
                                   <input 
                                     type="text" 
                                     placeholder="Pesquisar ou digitar nome..."
-                                    className="flex-1 bg-transparent border-none focus:ring-0 text-sm font-bold text-slate-700 placeholder:text-slate-400"
+                                    className="flex-1 bg-transparent border-none focus:ring-0 focus:outline-none text-sm font-bold text-slate-800 placeholder:text-slate-400"
                                     value={analistaSearch}
                                     onChange={(e) => setAnalistaSearch(e.target.value)}
                                     onKeyDown={(e) => {
@@ -2128,10 +2127,10 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                         e.stopPropagation();
                                         handleManualAnalistaAdd();
                                       }}
-                                      className="p-1.5 bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-colors shadow-sm"
+                                      className="min-w-[34px] min-h-[34px] flex items-center justify-center p-1.5 bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors shadow-sm cursor-pointer"
                                       title="Adicionar nome manualmente"
                                     >
-                                      <Plus size={14} />
+                                      <Plus size={16} />
                                     </button>
                                   )}
                                 </div>
@@ -2139,13 +2138,13 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                   {analistaSearch && !OPS_ANALISTA.some(n => n.toLowerCase() === analistaSearch.toLowerCase()) && (
                                     <div 
                                       onClick={() => handleManualAnalistaAdd()}
-                                      className="flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-all mb-2 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 border-dashed"
+                                      className="flex items-center gap-3 p-3 rounded-xl cursor-pointer transition-all mb-2 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 border border-emerald-300 border-dashed"
                                     >
-                                      <div className="w-8 h-8 rounded-lg bg-emerald-500 text-white flex items-center justify-center shadow-sm">
+                                      <div className="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shadow-sm">
                                         <Plus size={16} />
                                       </div>
                                       <div className="flex flex-col">
-                                        <span className="text-xs font-black uppercase tracking-widest opacity-60">Adicionar Manualmente</span>
+                                        <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">Adicionar Manualmente</span>
                                         <span className="text-sm font-bold">{analistaSearch}</span>
                                       </div>
                                     </div>
@@ -2159,10 +2158,10 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                       <div 
                                         key={name}
                                         onClick={() => handleAnalistaToggle(fullName)}
-                                        className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all mb-1 ${isSelected ? 'bg-emerald-50 text-emerald-700' : 'hover:bg-slate-50 text-slate-600'}`}
+                                        className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all mb-1 ${isSelected ? 'bg-emerald-50 text-emerald-800' : 'hover:bg-slate-50 text-slate-700'}`}
                                       >
                                         <span className={`text-sm ${isSelected ? 'font-bold' : 'font-medium'}`}>{name}</span>
-                                        <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all ${isSelected ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-200 bg-white'}`}>
+                                        <div className={`w-5 h-5 rounded-lg border flex items-center justify-center transition-all ${isSelected ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 bg-white'}`}>
                                           {isSelected && <CheckCircle size={14} strokeWidth={3} />}
                                         </div>
                                       </div>
@@ -2170,7 +2169,7 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                                   })}
                                   {filteredAnalistas.length === 0 && !analistaSearch && (
                                     <div className="p-8 text-center space-y-2">
-                                      <p className="text-sm text-slate-400 italic">Nenhum analista encontrado.</p>
+                                      <p className="text-sm text-slate-600">Nenhum analista encontrado.</p>
                                     </div>
                                   )}
                                 </div>
@@ -2179,10 +2178,10 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                           </div>
                         </div>
                         <div>
-                          <label className="block text-xs font-bold text-slate-500 uppercase mb-1">Data da Notificação</label>
+                          <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Data da Notificação</label>
                           <input 
                             type="date" 
-                            className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none"
+                            className="w-full min-h-[42px] px-4 py-2.5 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-semibold text-slate-800 transition-all outline-none"
                             value={formData.dataNotificacao}
                             onChange={(e) => handleInputChange('dataNotificacao', e.target.value)}
                             disabled={readOnly}
@@ -2198,13 +2197,13 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
         <section id="section-4" className="bg-white rounded-xl shadow-sm border border-slate-200 relative z-10">
           <button 
             onClick={() => toggleSection(4)}
-            className="w-full flex items-center justify-between p-6 hover:bg-slate-50 transition-colors text-left"
+            className="w-full flex items-center justify-between p-6 hover:bg-slate-50 transition-colors text-left cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <Eye className="text-emerald-600" size={20} />
-              <h2 className="text-lg font-bold text-slate-800 uppercase tracking-tight">4. Notificação - Revisão</h2>
+              <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">4. Notificação - Revisão</h2>
             </div>
-            {expandedSections[4] ? <ChevronUp size={20} className="text-slate-400" /> : <ChevronDown size={20} className="text-slate-400" />}
+            {expandedSections[4] ? <ChevronUp size={20} className="text-slate-600" /> : <ChevronDown size={20} className="text-slate-600" />}
           </button>
 
           <AnimatePresence>
@@ -2215,19 +2214,19 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
               >
-                <div className="p-6 pt-0 border-t border-slate-50">
-                  <div className="bg-slate-50 p-4 rounded-lg border border-slate-200 mt-6">
+                <div className="p-6 pt-0 border-t border-slate-100">
+                  <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 mt-6">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
                       <div>
-                        <label className="block text-xs font-bold text-slate-700 uppercase">Texto Gerado (Editável)</label>
-                        <p className="text-[11px] text-slate-500">
+                        <label className="block text-xs font-bold text-slate-800 uppercase tracking-wider">Texto Gerado (Editável)</label>
+                        <p className="text-xs text-slate-600 mt-0.5">
                           Texto oficial gerado automaticamente a partir dos dados preenchidos nos tópicos anteriores.
                         </p>
                       </div>
                       <button
                         type="button"
                         onClick={handleForceUpdateText}
-                        className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-lg text-xs font-bold transition-all shadow-xs shrink-0 cursor-pointer"
+                        className="min-h-[38px] inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-lg text-xs font-bold transition-all shadow-xs shrink-0 cursor-pointer"
                         title="Forçar atualização do texto com as informações dos tópicos anteriores"
                       >
                         <RefreshCw size={14} />
@@ -2236,7 +2235,7 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                     </div>
                     <textarea 
                       rows={12}
-                      className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none font-mono leading-relaxed"
+                      className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-medium text-slate-800 transition-all outline-none font-mono leading-relaxed"
                       value={formData.textoNotificacao}
                       onChange={(e) => {
                         setIsTextoEdited(true);
@@ -2255,7 +2254,7 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
         <section id="section-5" className="bg-slate-900 rounded-2xl shadow-xl text-white overflow-hidden">
           <button 
             onClick={() => toggleSection(5)}
-            className="w-full flex items-center justify-between p-8 hover:bg-slate-800 transition-colors text-left"
+            className="w-full flex items-center justify-between p-6 sm:p-8 hover:bg-slate-800 transition-colors text-left cursor-pointer"
           >
             <div className="flex items-center gap-3">
               <div className="p-2 bg-emerald-500 rounded-lg">
@@ -2263,10 +2262,10 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
               </div>
               <div>
                 <h2 className="text-xl font-bold">Conclusão da Notificação</h2>
-                <p className="text-slate-400 text-sm">Revise o texto final e gere o documento oficial</p>
+                <p className="text-slate-300 text-sm">Revise o texto final e gere o documento oficial</p>
               </div>
             </div>
-            {expandedSections[5] ? <ChevronUp size={24} className="text-slate-600" /> : <ChevronDown size={24} className="text-slate-600" />}
+            {expandedSections[5] ? <ChevronUp size={24} className="text-slate-300" /> : <ChevronDown size={24} className="text-slate-300" />}
           </button>
           
           <AnimatePresence>
@@ -2277,9 +2276,9 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
               >
-                <div className="p-8 pt-0 border-t border-slate-800">
+                <div className="p-6 sm:p-8 pt-0 border-t border-slate-800">
                   <div className="bg-slate-800 p-6 rounded-xl border border-slate-700 mb-8 max-h-96 overflow-y-auto custom-scrollbar mt-6">
-                    <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-300">
+                    <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-slate-200">
                       {formData.textoNotificacao}
                     </pre>
                   </div>
@@ -2287,13 +2286,13 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                   <div className="flex flex-col sm:flex-row gap-4">
                     <button 
                       onClick={handleDownloadPDF}
-                      className="flex-1 flex items-center justify-center gap-3 px-6 py-4 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold transition-all shadow-lg shadow-rose-600/20"
+                      className="min-h-[48px] flex-1 flex items-center justify-center gap-3 px-6 py-3.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-rose-600/20 cursor-pointer"
                     >
                       <FileDown size={20} /> SALVAR PDF
                     </button>
                     <button 
                       onClick={handleDownloadDocx}
-                      className="flex-1 flex items-center justify-center gap-3 px-6 py-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition-all shadow-lg shadow-blue-600/20"
+                      className="min-h-[48px] flex-1 flex items-center justify-center gap-3 px-6 py-3.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-sm transition-all shadow-lg shadow-blue-600/20 cursor-pointer"
                     >
                       <FileDown size={20} /> SALVAR DOCX
                     </button>
@@ -2301,7 +2300,7 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                       <button 
                         onClick={() => handleSave('Concluído')}
                         disabled={isSaving}
-                        className="flex-1 flex items-center justify-center gap-3 px-6 py-4 bg-slate-700 hover:bg-slate-600 text-white rounded-xl font-bold transition-all border border-slate-600 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="min-h-[48px] flex-1 flex items-center justify-center gap-3 px-6 py-3.5 bg-slate-700 hover:bg-slate-600 text-white rounded-xl font-bold text-sm transition-all border border-slate-600 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                       >
                         {isSaving ? <Loader2 size={20} className="animate-spin" /> : <CheckCircle size={20} />} FINALIZAR NO SISTEMA
                       </button>
@@ -2317,21 +2316,21 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
         <section id="section-6" className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden relative z-10">
           <button 
             onClick={() => toggleSection(6)}
-            className="w-full flex items-center justify-between p-6 hover:bg-slate-50 transition-colors text-left"
+            className="w-full flex items-center justify-between p-6 hover:bg-slate-50 transition-colors text-left cursor-pointer"
           >
             <div className="flex items-center gap-3">
               <div className="p-2.5 bg-emerald-600 text-white rounded-xl shadow-sm">
                 <FileText size={22} />
               </div>
               <div>
-                <div className="flex items-center gap-2">
-                  <h2 className="text-lg font-bold text-slate-800 uppercase tracking-tight">TÓPICO 6 — RELATÓRIO TÉCNICO</h2>
-                  <span className="px-2 py-0.5 bg-emerald-100 text-emerald-800 font-bold text-[10px] rounded-full uppercase">Novo Produto</span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">TÓPICO 6 — RELATÓRIO TÉCNICO</h2>
+                  <span className="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-xs rounded-full uppercase">Novo Produto</span>
                 </div>
-                <p className="text-slate-500 text-xs">Vistoria remota com imagens de satélite, escala métrica, norte e exportação DOCX oficial</p>
+                <p className="text-slate-600 text-sm mt-0.5">Vistoria remota com imagens de satélite, escala métrica, norte e exportação DOCX oficial</p>
               </div>
             </div>
-            {expandedSections[6] ? <ChevronUp size={20} className="text-slate-400" /> : <ChevronDown size={20} className="text-slate-400" />}
+            {expandedSections[6] ? <ChevronUp size={20} className="text-slate-600" /> : <ChevronDown size={20} className="text-slate-600" />}
           </button>
 
           <AnimatePresence>
@@ -2354,13 +2353,13 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
         <section id="section-7" className="bg-white rounded-xl shadow-sm border border-slate-200 relative z-10">
           <button 
             onClick={() => toggleSection(7)}
-            className="w-full flex items-center justify-between p-6 hover:bg-slate-50 transition-colors text-left"
+            className="w-full flex items-center justify-between p-6 hover:bg-slate-50 transition-colors text-left cursor-pointer"
           >
             <div className="flex items-center gap-2">
               <FileText className="text-blue-600" size={20} />
-              <h2 className="text-lg font-bold text-slate-800 uppercase tracking-tight">7. OFÍCIO PARA O SIGADOC</h2>
+              <h2 className="text-lg font-bold text-slate-900 uppercase tracking-tight">7. OFÍCIO PARA O SIGADOC</h2>
             </div>
-            {expandedSections[7] ? <ChevronUp size={20} className="text-slate-400" /> : <ChevronDown size={20} className="text-slate-400" />}
+            {expandedSections[7] ? <ChevronUp size={20} className="text-slate-600" /> : <ChevronDown size={20} className="text-slate-600" />}
           </button>
 
           <AnimatePresence>
@@ -2371,13 +2370,13 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                 exit={{ height: 0, opacity: 0 }}
                 transition={{ duration: 0.3, ease: 'easeInOut' }}
               >
-                <div className="p-6 pt-0 border-t border-slate-50">
-                  <p className="text-xs text-slate-500 mb-4 mt-4">Texto pré-formatado para copiar e inserir no sistema SigaDoc:</p>
-                  <div className="bg-blue-50 p-4 rounded-xl border border-blue-100 relative group">
+                <div className="p-6 pt-0 border-t border-slate-100">
+                  <p className="text-sm text-slate-600 mb-4 mt-4">Texto pré-formatado para copiar e inserir no sistema SigaDoc:</p>
+                  <div className="bg-blue-50 p-4 rounded-xl border border-blue-200 relative group">
                     <textarea 
                       rows={8}
                       readOnly
-                      className="w-full bg-transparent border-none focus:ring-0 font-medium text-slate-700 text-sm leading-relaxed resize-none outline-none"
+                      className="w-full bg-transparent border-none focus:ring-0 font-medium text-slate-800 text-sm leading-relaxed resize-none outline-none"
                       value={formData.textoSigaDoc}
                     />
                     <button 
@@ -2385,21 +2384,21 @@ const NotificaForm: React.FC<NotificaFormProps> = ({ onBack, initialData, readOn
                         navigator.clipboard.writeText(formData.textoSigaDoc || '');
                         toast.success('Texto copiado para a área de transferência!');
                       }}
-                      className="absolute top-2 right-2 p-2 bg-white border border-blue-200 rounded-lg text-blue-600 hover:bg-blue-600 hover:text-white transition-all shadow-sm opacity-0 group-hover:opacity-100"
+                      className="min-w-[36px] min-h-[36px] flex items-center justify-center absolute top-2.5 right-2.5 p-2 bg-white border border-blue-300 rounded-lg text-blue-700 hover:bg-blue-600 hover:text-white transition-all shadow-sm opacity-90 sm:opacity-75 group-hover:opacity-100 cursor-pointer"
                       title="Copiar texto"
                     >
-                      <ClipboardList size={14} />
+                      <ClipboardList size={16} />
                     </button>
                   </div>
 
                   {/* Anotações Internas */}
-                  <div className="mt-8 pt-8 border-t border-slate-100">
-                    <label className="block text-xs font-bold text-slate-500 uppercase mb-3 flex items-center gap-2">
+                  <div className="mt-8 pt-8 border-t border-slate-200">
+                    <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-2">
                       <Eraser size={14} /> Anotações Internas (Apenas para conhecimento interno)
                     </label>
                     <textarea 
                       rows={4}
-                      className="w-full px-4 py-3 bg-slate-50 border-2 border-slate-200 rounded-xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 font-medium text-slate-600 transition-all outline-none"
+                      className="w-full px-4 py-3 bg-slate-50 border-2 border-slate-300 rounded-xl focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 text-sm font-medium text-slate-800 placeholder:text-slate-400 transition-all outline-none leading-relaxed"
                       placeholder="Insira aqui observações que não devem constar no documento oficial..."
                       value={formData.anotacoesInternas}
                       onChange={(e) => handleInputChange('anotacoesInternas', e.target.value)}

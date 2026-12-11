@@ -57,32 +57,32 @@ const MultiSelect: React.FC<MultiSelectProps> = ({ label, options, selected, onC
 
   return (
     <div className="relative" ref={containerRef}>
-      <label className="block text-xs font-bold text-slate-500 mb-1">{label}</label>
+      <label className="block text-xs font-bold text-slate-700 mb-1.5">{label}</label>
       <div 
-        className="w-full border border-slate-300 rounded-lg p-2 bg-white flex items-center justify-between cursor-pointer hover:border-emerald-500 transition-colors min-h-[42px]"
+        className="w-full border border-slate-300 rounded-lg px-3 py-2 bg-white flex items-center justify-between cursor-pointer hover:border-emerald-500 transition-colors min-h-[42px]"
         onClick={() => setIsOpen(!isOpen)}
       >
         <div className="flex flex-wrap gap-1 max-w-[90%] overflow-hidden">
           {selected.length === 0 ? (
-            <span className="text-sm text-slate-400">Selecionar...</span>
+            <span className="text-sm text-slate-500">Selecionar...</span>
           ) : (
-            <span className="text-sm text-slate-700 font-medium">
+            <span className="text-sm text-slate-800 font-medium">
               {selected.length === 1 ? selected[0] : `${selected.length} selecionados`}
             </span>
           )}
         </div>
-        <ChevronDown size={16} className={`text-slate-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown size={16} className={`text-slate-500 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </div>
 
       {isOpen && (
-        <div className="absolute z-50 w-full mt-1 bg-white border border-slate-200 rounded-lg shadow-xl max-h-64 overflow-hidden flex flex-col">
+        <div className="absolute z-50 w-full mt-1 bg-white border border-slate-300 rounded-lg shadow-xl max-h-64 overflow-hidden flex flex-col">
           {searchable && (
-            <div className="p-2 border-b border-slate-100 bg-slate-50">
+            <div className="p-2 border-b border-slate-200 bg-slate-50">
               <div className="relative">
-                <Search size={14} className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Search size={15} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-500" />
                 <input 
                   type="text" 
-                  className="w-full pl-8 pr-2 py-1 text-sm border border-slate-300 rounded focus:outline-none focus:border-emerald-500"
+                  className="w-full pl-8 pr-2.5 py-1.5 min-h-[36px] text-sm text-slate-900 placeholder:text-slate-500 border border-slate-300 rounded focus:outline-none focus:border-emerald-500"
                   placeholder="Buscar..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
@@ -96,17 +96,17 @@ const MultiSelect: React.FC<MultiSelectProps> = ({ label, options, selected, onC
               filteredOptions.map(opt => (
                 <div 
                   key={opt} 
-                  className={`flex items-center gap-2 px-3 py-2 text-sm rounded cursor-pointer ${selected.includes(opt) ? 'bg-emerald-50 text-emerald-700' : 'hover:bg-slate-50 text-slate-600'}`}
+                  className={`flex items-center gap-2 px-3 py-2 text-sm rounded cursor-pointer ${selected.includes(opt) ? 'bg-emerald-50 text-emerald-800 font-semibold' : 'hover:bg-slate-50 text-slate-700'}`}
                   onClick={() => toggleOption(opt)}
                 >
-                  <div className={`w-4 h-4 rounded border flex items-center justify-center ${selected.includes(opt) ? 'bg-emerald-500 border-emerald-500' : 'border-slate-300'}`}>
+                  <div className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${selected.includes(opt) ? 'bg-emerald-600 border-emerald-600' : 'border-slate-300'}`}>
                     {selected.includes(opt) && <Check size={12} className="text-white" />}
                   </div>
                   {opt}
                 </div>
               ))
             ) : (
-              <div className="p-3 text-center text-xs text-slate-400">Nenhum resultado</div>
+              <div className="p-3 text-center text-xs text-slate-500">Nenhum resultado</div>
             )}
           </div>
         </div>
@@ -669,28 +669,28 @@ const ParecerList: React.FC<ParecerListProps> = ({ onEditParecer, onViewParecer 
                       Banco de Dados
                   </h1>
                   <div className="flex flex-wrap items-center gap-2">
-                      <p className="text-xs sm:text-sm text-slate-500 mt-0.5">Listagem completa e detalhada dos pareceres e ofícios emitidos.</p>
+                      <p className="text-sm text-slate-600 mt-0.5">Listagem completa e detalhada dos pareceres e ofícios emitidos.</p>
                   </div>
                 </div>
             </div>
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 w-full md:w-auto">
                 <button 
                   onClick={() => setShowFilters(!showFilters)}
-                  className={`flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all touch-manipulation active:scale-95 ${showFilters ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-50'}`}
+                  className={`flex items-center justify-center gap-2 px-4 py-2.5 min-h-[42px] rounded-xl text-sm font-bold transition-all touch-manipulation active:scale-95 cursor-pointer ${showFilters ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/20' : 'bg-white border border-slate-300 text-slate-800 hover:bg-slate-50'}`}
                 >
                   <Filter size={18} />
                   Filtros
                   {Object.values(filters).some((f: any) => f.length > 0) && (
-                    <span className="ml-1 w-5 h-5 bg-emerald-100 text-emerald-700 rounded-full flex items-center justify-center text-[10px] font-black">
+                    <span className="ml-1 min-w-[22px] h-[22px] px-1 bg-emerald-100 text-emerald-800 rounded-full flex items-center justify-center text-xs font-black">
                       {Object.values(filters).filter((f: any) => f.length > 0).length}
                     </span>
                   )}
                 </button>
                 <div className="relative flex-1 w-full md:w-80 md:flex-none">
-                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
                     <input 
                       type="text" placeholder="Buscar por protocolo, interessado, nº notificação, nº ofício..." 
-                      className="w-full pl-10 pr-4 py-2.5 bg-white sm:bg-[#F5F5F5] border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
+                      className="w-full pl-10 pr-4 py-2.5 min-h-[42px] bg-white sm:bg-[#F5F5F5] border border-slate-300 rounded-xl text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 shadow-sm"
                       value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)}
                     />
                 </div>
@@ -700,11 +700,11 @@ const ParecerList: React.FC<ParecerListProps> = ({ onEditParecer, onViewParecer 
         {showFilters && (
             <div className="bg-white p-6 rounded-xl shadow-lg border border-slate-200 mb-8 animate-in slide-in-from-top-4 duration-300">
                 <div className="flex justify-between items-center mb-6">
-                    <h3 className="font-black text-slate-900 uppercase tracking-widest text-xs flex items-center gap-2">
-                        <Filter size={14} className="text-emerald-600" />
+                    <h3 className="font-black text-slate-900 uppercase tracking-wider text-xs sm:text-sm flex items-center gap-2">
+                        <Filter size={16} className="text-emerald-600" />
                         Filtrar Resultados
                     </h3>
-                    <button onClick={clearFilters} className="text-[10px] font-black uppercase tracking-widest text-red-500 hover:text-red-700 transition-colors">
+                    <button onClick={clearFilters} className="text-xs font-black uppercase tracking-wider text-red-600 hover:text-red-800 transition-colors cursor-pointer px-2 py-1">
                         Limpar Filtros
                     </button>
                 </div>
@@ -771,77 +771,77 @@ const ParecerList: React.FC<ParecerListProps> = ({ onEditParecer, onViewParecer 
         )}
 
         <div className="bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden">
-            <div className="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center">
-                <span className="font-bold text-slate-700 text-sm">Registros encontrados: {filteredData.length}</span>
+            <div className="p-4 bg-slate-50 border-b border-slate-200 flex justify-between items-center gap-3">
+                <span className="font-bold text-slate-800 text-sm">Registros encontrados: {filteredData.length}</span>
                 <button 
                   onClick={exportToExcel}
-                  className="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 transition-all shadow-sm"
+                  className="flex items-center gap-2 px-4 py-2 min-h-[38px] bg-emerald-600 text-white rounded-lg text-xs font-bold hover:bg-emerald-700 transition-all shadow-sm cursor-pointer"
                 >
-                  <Download size={14} />
+                  <Download size={15} />
                   <span className="hidden sm:inline">Exportar Excel</span>
                   <span className="sm:hidden">Exportar</span>
                 </button>
             </div>
 
             {/* Mobile View: Cards */}
-            <div className="md:hidden divide-y divide-slate-100">
+            <div className="md:hidden divide-y divide-slate-200">
               {paginatedData.map((item) => (
                 <div key={item.id} className="p-4 space-y-3">
-                  <div className="flex justify-between items-start">
-                    <div className="flex flex-col gap-0.5">
-                      <span className={`px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider w-fit ${
-                        item.tipo_documento.startsWith('Parecer Técnico') ? 'bg-blue-50 text-blue-700 border border-blue-100' : 
-                        item.tipo_documento === 'Ofício de Pendências' ? 'bg-amber-50 text-amber-700 border border-amber-100' : 
-                        item.tipo_documento === 'Notificação' ? 'bg-purple-50 text-purple-700 border border-purple-100' :
-                        'bg-emerald-50 text-emerald-700 border border-emerald-100'
+                  <div className="flex justify-between items-start gap-2">
+                    <div className="flex flex-col gap-1">
+                      <span className={`px-2.5 py-0.5 rounded text-xs font-black uppercase tracking-wider w-fit ${
+                        item.tipo_documento.startsWith('Parecer Técnico') ? 'bg-blue-50 text-blue-800 border border-blue-200' : 
+                        item.tipo_documento === 'Ofício de Pendências' ? 'bg-amber-50 text-amber-800 border border-amber-200' : 
+                        item.tipo_documento === 'Notificação' ? 'bg-purple-50 text-purple-800 border border-purple-200' :
+                        'bg-emerald-50 text-emerald-800 border border-emerald-200'
                       }`}>
                         {item.tipo_documento.startsWith('Parecer Técnico') ? 'Parecer' : 
                          item.tipo_documento === 'Notificação' ? 'Notificação' : 
                          item.tipo_documento === 'Ofício de Pendências' ? 'Ofício' : 'Fiscalização'}
                       </span>
-                      <span className="text-[11px] font-black font-mono text-slate-900">
+                      <span className="text-xs font-black font-mono text-slate-900">
                         {getDocumentNumber(item)}
                       </span>
                     </div>
-                    <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-                      <button onClick={() => onViewParecer?.(item)} className="p-2 sm:p-2.5 text-slate-500 hover:text-emerald-600 bg-slate-100 hover:bg-emerald-50 rounded-xl transition-colors active:scale-95 touch-manipulation" title="Visualizar"><Eye size={15} /></button>
+                    <div className="flex items-center gap-1.5 shrink-0">
+                      <button onClick={() => onViewParecer?.(item)} className="min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-600 hover:text-emerald-700 bg-slate-100 hover:bg-emerald-50 rounded-xl transition-colors active:scale-95 touch-manipulation cursor-pointer" title="Visualizar"><Eye size={16} /></button>
                       {canUserEditDraft(item, currentActor) && (
-                        <button onClick={() => handleEdit(item)} className="p-2 sm:p-2.5 text-slate-500 hover:text-blue-600 bg-slate-100 hover:bg-blue-50 rounded-xl transition-colors active:scale-95 touch-manipulation" title="Editar"><Edit size={15} /></button>
+                        <button onClick={() => handleEdit(item)} className="min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-600 hover:text-blue-700 bg-slate-100 hover:bg-blue-50 rounded-xl transition-colors active:scale-95 touch-manipulation cursor-pointer" title="Editar"><Edit size={16} /></button>
                       )}
                       {canUserRectifyDocument(item, canEdit) && (
-                        <button onClick={() => setRectifyTarget(item)} className="p-2 sm:p-2.5 text-amber-700 bg-amber-50 hover:bg-amber-100 rounded-xl transition-colors active:scale-95 touch-manipulation" title="Retificar documento concluído"><RefreshCw size={15} /></button>
+                        <button onClick={() => setRectifyTarget(item)} className="min-w-[36px] min-h-[36px] flex items-center justify-center text-amber-800 bg-amber-50 hover:bg-amber-100 rounded-xl transition-colors active:scale-95 touch-manipulation cursor-pointer" title="Retificar documento concluído"><RefreshCw size={16} /></button>
                       )}
-                      <button onClick={() => handleExportPDF(item)} className="p-2 sm:p-2.5 text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 rounded-xl transition-colors active:scale-95 touch-manipulation" title="Exportar PDF"><FileDown size={15} /></button>
+                      <button onClick={() => handleExportPDF(item)} className="min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-600 hover:text-rose-700 bg-slate-100 hover:bg-rose-50 rounded-xl transition-colors active:scale-95 touch-manipulation cursor-pointer" title="Exportar PDF"><FileDown size={16} /></button>
                       {canUserDeleteDraft(item, currentActor) && (
-                        <button onClick={() => item.id && handleDelete(item.id, item)} className="p-2 sm:p-2.5 text-slate-500 hover:text-red-600 bg-slate-100 hover:bg-red-50 rounded-xl transition-colors active:scale-95 touch-manipulation" title="Excluir"><Trash2 size={15} /></button>
+                        <button onClick={() => item.id && handleDelete(item.id, item)} className="min-w-[36px] min-h-[36px] flex items-center justify-center text-slate-600 hover:text-red-700 bg-slate-100 hover:bg-red-50 rounded-xl transition-colors active:scale-95 touch-manipulation cursor-pointer" title="Excluir"><Trash2 size={16} /></button>
                       )}
                     </div>
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Protocolo / Empreendedor</p>
+                    <p className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-0.5">Protocolo / Empreendedor</p>
                     <p className="text-sm font-black text-slate-900">{(item as any).processo || (item as any).protocolo || (item as any).numProcesso}</p>
-                    <p className="text-xs font-bold text-slate-700">{getEmpreendedorName(item)}</p>
-                    <p className="text-[10px] text-slate-500 italic line-clamp-1">{getEmpreendimentoOnly(item)}</p>
+                    <p className="text-sm font-bold text-slate-800">{getEmpreendedorName(item)}</p>
+                    <p className="text-xs text-slate-600 italic line-clamp-1">{getEmpreendimentoOnly(item)}</p>
                   </div>
-                  <div className="flex justify-between items-center py-1 border-y border-slate-50">
+                  <div className="flex justify-between items-center py-2 border-y border-slate-100">
                     <div className="flex flex-col">
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Coordenadas / Município</p>
-                      <p className="text-[10px] font-mono text-slate-600">{getCoordinates(item)}</p>
-                      <p className="text-[10px] font-bold text-emerald-600 uppercase">{(item as any).municipio || (item as any).municipioEmpreendimento || (item as any).cidadeUf || '---'}</p>
+                      <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">Coordenadas / Município</p>
+                      <p className="text-xs font-mono text-slate-700">{getCoordinates(item)}</p>
+                      <p className="text-xs font-bold text-emerald-700 uppercase">{(item as any).municipio || (item as any).municipioEmpreendimento || (item as any).cidadeUf || '---'}</p>
                     </div>
                     <div className="text-right">
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Data</p>
-                      <p className="text-xs font-medium text-slate-700">{getFormattedDate(item)}</p>
+                      <p className="text-xs font-bold text-slate-600 uppercase tracking-wider">Data</p>
+                      <p className="text-xs sm:text-sm font-medium text-slate-800">{getFormattedDate(item)}</p>
                     </div>
                   </div>
                   <div className="flex justify-between items-end">
                     <div>
-                      <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-0.5">Analista Responsável</p>
-                      <p className="text-xs font-bold text-slate-700">{getAnalistaResponsavel(item)}</p>
+                      <p className="text-xs font-bold text-slate-600 uppercase tracking-wider mb-0.5">Analista Responsável</p>
+                      <p className="text-xs sm:text-sm font-bold text-slate-800">{getAnalistaResponsavel(item)}</p>
                     </div>
                     <div>
-                      <span className={`px-2 py-1 rounded-lg text-[9px] font-black uppercase tracking-wider ${
-                        item.status === 'Concluído' ? 'bg-emerald-500 text-white shadow-sm' : 'bg-slate-100 text-slate-500'
+                      <span className={`px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wider ${
+                        item.status === 'Concluído' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-200 text-slate-700'
                       }`}>
                         {item.status}
                       </span>
@@ -850,7 +850,7 @@ const ParecerList: React.FC<ParecerListProps> = ({ onEditParecer, onViewParecer 
                 </div>
               ))}
               {paginatedData.length === 0 && (
-                <div className="p-8 text-center text-slate-400 text-sm font-bold italic">
+                <div className="p-8 text-center text-slate-600 text-sm font-bold italic">
                   Nenhum documento encontrado.
                 </div>
               )}
@@ -858,8 +858,8 @@ const ParecerList: React.FC<ParecerListProps> = ({ onEditParecer, onViewParecer 
 
             {/* Desktop View: Table */}
             <div className="hidden md:block overflow-x-auto">
-                <table className="w-full text-left text-sm text-slate-600">
-                    <thead className="bg-slate-100 text-slate-700 font-bold uppercase text-xs tracking-wider border-b border-slate-200">
+                <table className="w-full text-left text-sm text-slate-700">
+                    <thead className="bg-slate-100 text-slate-800 font-bold uppercase text-xs tracking-wider border-b border-slate-200">
                     <tr>
                         <th className="px-6 py-4">Tipo</th>
                         <th className="px-6 py-4">Data</th>
@@ -872,16 +872,16 @@ const ParecerList: React.FC<ParecerListProps> = ({ onEditParecer, onViewParecer 
                         <th className="px-6 py-4 text-right">Ações</th>
                     </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-slate-200">
                     {paginatedData.map((item) => (
                         <tr key={item.id} className="hover:bg-slate-50 transition-colors group">
                             <td className="px-6 py-4">
                                 <div className="flex flex-col gap-1 items-start">
-                                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
-                                        item.tipo_documento.startsWith('Parecer Técnico') ? 'bg-blue-50 text-blue-700' : 
-                                        item.tipo_documento === 'Ofício de Pendências' ? 'bg-amber-50 text-amber-700' : 
-                                        item.tipo_documento === 'Notificação' ? 'bg-purple-50 text-purple-700' :
-                                        'bg-emerald-50 text-emerald-700'
+                                    <span className={`px-2 py-0.5 rounded text-xs font-bold uppercase ${
+                                        item.tipo_documento.startsWith('Parecer Técnico') ? 'bg-blue-50 text-blue-800' : 
+                                        item.tipo_documento === 'Ofício de Pendências' ? 'bg-amber-50 text-amber-800' : 
+                                        item.tipo_documento === 'Notificação' ? 'bg-purple-50 text-purple-800' :
+                                        'bg-emerald-50 text-emerald-800'
                                     }`}>
                                         {item.tipo_documento.startsWith('Parecer Técnico') ? 'Parecer' : 
                                          item.tipo_documento === 'Ofício de Pendências' ? 'Ofício' : 
@@ -891,79 +891,79 @@ const ParecerList: React.FC<ParecerListProps> = ({ onEditParecer, onViewParecer 
                                     <span className="text-xs font-black font-mono text-slate-900 tracking-tight">
                                         {getDocumentNumber(item)}
                                     </span>
-                                    <span className={`text-[10px] font-bold uppercase tracking-wider ${
-                                        item.status === 'Concluído' ? 'text-emerald-600' : 'text-slate-400'
+                                    <span className={`text-xs font-bold uppercase tracking-wider ${
+                                        item.status === 'Concluído' ? 'text-emerald-700' : 'text-slate-600'
                                     }`}>
                                         {item.status === 'Concluído' ? 'Homologado' : 'Rascunho'}
                                     </span>
                                 </div>
                             </td>
-                            <td className="px-6 py-4 whitespace-nowrap text-xs">{getFormattedDate(item)}</td>
-                            <td className="px-6 py-4 font-bold whitespace-nowrap">{(item as any).processo || (item as any).protocolo || (item as any).numProcesso || '---'}</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-xs sm:text-sm text-slate-700">{getFormattedDate(item)}</td>
+                            <td className="px-6 py-4 font-bold whitespace-nowrap text-slate-900">{(item as any).processo || (item as any).protocolo || (item as any).numProcesso || '---'}</td>
                             <td className="px-6 py-4 min-w-[200px] lg:min-w-[280px]">
                                 <div className="flex flex-col">
                                     <span className="text-sm font-bold text-slate-900 line-clamp-1">{getEmpreendedorName(item)}</span>
-                                    <span className="text-[10px] text-slate-500 line-clamp-1 italic">{getEmpreendimentoOnly(item)}</span>
+                                    <span className="text-xs text-slate-600 line-clamp-1 italic">{getEmpreendimentoOnly(item)}</span>
                                 </div>
                             </td>
-                            <td className="px-6 py-4 whitespace-nowrap text-xs hidden xl:table-cell">{getCpfCnpj(item)}</td>
+                            <td className="px-6 py-4 whitespace-nowrap text-xs sm:text-sm text-slate-700 hidden xl:table-cell">{getCpfCnpj(item)}</td>
                             <td className="px-6 py-4 whitespace-nowrap hidden lg:table-cell">
                                 <div className="flex flex-col">
-                                    <span className="text-[10px] font-mono text-slate-700">{getCoordinates(item)}</span>
-                                    <span className="text-[9px] font-black text-emerald-600 uppercase tracking-widest">{(item as any).municipio || (item as any).municipioEmpreendimento || (item as any).cidadeUf || '---'}</span>
+                                    <span className="text-xs font-mono text-slate-700">{getCoordinates(item)}</span>
+                                    <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider">{(item as any).municipio || (item as any).municipioEmpreendimento || (item as any).cidadeUf || '---'}</span>
                                 </div>
                             </td>
-                            <td className="px-6 py-4 text-xs hidden xl:table-cell">{getAnalistaResponsavel(item)}</td>
+                            <td className="px-6 py-4 text-xs sm:text-sm text-slate-700 hidden xl:table-cell">{getAnalistaResponsavel(item)}</td>
                             <td className="px-6 py-4">
                                 {item.tipo_documento === 'Ofício de Pendências' ? (
                                     <div className="flex items-center gap-2">
-                                        <div className={`w-3 h-3 rounded-full ${
+                                        <div className={`w-3 h-3 rounded-full shrink-0 ${
                                             (item as any).situacaoCumprimento === 'Pendente / Em aberto' ? 'bg-yellow-400' :
                                             (item as any).situacaoCumprimento === 'Cumprido' ? 'bg-yellow-400 ring-1 ring-emerald-500 ring-offset-1' :
                                             (item as any).situacaoCumprimento === 'Não cumprido no prazo' ? 'bg-red-500' :
-                                            (item as any).situacaoCumprimento === 'Arquivado' ? 'bg-slate-400' : 'bg-slate-200'
+                                            (item as any).situacaoCumprimento === 'Arquivado' ? 'bg-slate-400' : 'bg-slate-300'
                                         }`}></div>
-                                        <span className="text-[10px] font-bold uppercase text-slate-500">
+                                        <span className="text-xs font-bold uppercase text-slate-700">
                                             {(item as any).situacaoCumprimento || 'Pendente'}
                                         </span>
                                     </div>
                                 ) : item.tipo_documento === 'Notificação' ? (
                                     <div className="flex items-center gap-2">
                                         {(item as any).situacao === 'Não cumprida no prazo' ? (
-                                            <div className="flex items-center justify-center w-3.5 h-3.5 rounded-full bg-[#FF9800] shadow-sm">
-                                                <div className="w-2.5 h-2.5 rounded-full bg-[#7B3FE4] flex items-center justify-center text-[7px] text-white font-black leading-none border border-white/20">!</div>
+                                            <div className="flex items-center justify-center w-3.5 h-3.5 rounded-full bg-[#FF9800] shadow-sm shrink-0">
+                                                <div className="w-2.5 h-2.5 rounded-full bg-[#7B3FE4] flex items-center justify-center text-[9px] text-white font-black leading-none border border-white/20">!</div>
                                             </div>
                                         ) : (
-                                            <div className={`w-3 h-3 rounded-full flex items-center justify-center ${
+                                            <div className={`w-3 h-3 rounded-full flex items-center justify-center shrink-0 ${
                                                 (item as any).situacao === 'Em aberto' ? 'bg-[#7B3FE4]' :
-                                                (item as any).situacao === 'Cumprida' ? 'bg-white border border-[#7B3FE4] text-[6px] text-[#7B3FE4] font-bold' :
-                                                (item as any).situacao === 'Arquivada' ? 'bg-[#9C8ACF]' : 'bg-slate-200'
+                                                (item as any).situacao === 'Cumprida' ? 'bg-white border border-[#7B3FE4] text-[8px] text-[#7B3FE4] font-bold' :
+                                                (item as any).situacao === 'Arquivada' ? 'bg-[#9C8ACF]' : 'bg-slate-300'
                                             }`}>
                                                 {(item as any).situacao === 'Cumprida' && '✓'}
                                             </div>
                                         )}
-                                        <span className="text-[10px] font-bold uppercase text-slate-500">
+                                        <span className="text-xs font-bold uppercase text-slate-700">
                                             {(item as any).situacao || 'Em aberto'}
                                         </span>
                                     </div>
                                 ) : (
-                                    <span className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase ${item.status === 'Concluído' ? 'bg-emerald-500 text-white' : 'bg-slate-100 text-slate-500'}`}>
+                                    <span className={`px-2.5 py-1 rounded-md text-xs font-bold uppercase ${item.status === 'Concluído' ? 'bg-emerald-600 text-white' : 'bg-slate-200 text-slate-700'}`}>
                                         {item.status}
                                     </span>
                                 )}
                             </td>
                             <td className="px-6 py-4 text-right">
-                                <div className="flex justify-end gap-2">
-                                    <button onClick={() => onViewParecer?.(item as any)} className="p-2 text-slate-400 hover:text-emerald-600" title="Visualizar"><Eye size={16} /></button>
+                                <div className="flex justify-end gap-1.5">
+                                    <button onClick={() => onViewParecer?.(item as any)} className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 cursor-pointer" title="Visualizar"><Eye size={16} /></button>
                                     {canUserEditDraft(item, currentActor) && (
-                                      <button onClick={() => handleEdit(item)} className="p-2 text-slate-400 hover:text-blue-600" title="Editar"><Edit size={16} /></button>
+                                      <button onClick={() => handleEdit(item)} className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-slate-600 hover:text-blue-700 hover:bg-blue-50 cursor-pointer" title="Editar"><Edit size={16} /></button>
                                     )}
                                     {canUserRectifyDocument(item, canEdit) && (
-                                      <button onClick={() => setRectifyTarget(item)} className="p-2 text-amber-600 hover:text-amber-800" title="Retificar"><RefreshCw size={16} /></button>
+                                      <button onClick={() => setRectifyTarget(item)} className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-amber-700 hover:text-amber-900 hover:bg-amber-50 cursor-pointer" title="Retificar"><RefreshCw size={16} /></button>
                                     )}
-                                    <button onClick={() => handleExportPDF(item)} className="p-2 text-slate-400 hover:text-rose-600" title="Exportar PDF"><FileDown size={16} /></button>
+                                    <button onClick={() => handleExportPDF(item)} className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-slate-600 hover:text-rose-700 hover:bg-rose-50 cursor-pointer" title="Exportar PDF"><FileDown size={16} /></button>
                                     {canUserDeleteDraft(item, currentActor) && (
-                                      <button onClick={() => item.id && handleDelete(item.id, item)} className="p-2 text-slate-400 hover:text-red-600" title="Excluir"><Trash2 size={16} /></button>
+                                      <button onClick={() => item.id && handleDelete(item.id, item)} className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-slate-600 hover:text-red-700 hover:bg-red-50 cursor-pointer" title="Excluir"><Trash2 size={16} /></button>
                                     )}
                                 </div>
                             </td>
@@ -972,13 +972,13 @@ const ParecerList: React.FC<ParecerListProps> = ({ onEditParecer, onViewParecer 
                     </tbody>
                 </table>
             </div>
-            <div className="p-4 sm:p-6 border-t border-slate-200 bg-slate-50/50 flex flex-col lg:flex-row justify-between items-center gap-4 w-full">
+            <div className="p-4 sm:p-6 border-t border-slate-200 bg-slate-50/70 flex flex-col lg:flex-row justify-between items-center gap-4 w-full">
                 <div className="flex flex-col sm:flex-row items-center justify-between sm:justify-start gap-2.5 sm:gap-4 w-full lg:w-auto text-center sm:text-left">
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] sm:text-xs font-black text-slate-500 uppercase tracking-widest shrink-0">
+                    <span className="text-xs font-black text-slate-700 uppercase tracking-wider shrink-0">
                       Exibir:
                     </span>
-                    <div className="flex items-center gap-1 bg-slate-200/60 p-1 rounded-xl border border-slate-200">
+                    <div className="flex items-center gap-1 bg-slate-200/70 p-1 rounded-xl border border-slate-300">
                       {[10, 20, 30, -1].map((val) => (
                         <button
                           key={val}
@@ -986,10 +986,10 @@ const ParecerList: React.FC<ParecerListProps> = ({ onEditParecer, onViewParecer 
                             setItemsPerPage(val);
                             setCurrentPage(1);
                           }}
-                          className={`min-w-[36px] sm:min-w-[42px] px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all touch-manipulation active:scale-95 ${
+                          className={`min-w-[38px] sm:min-w-[44px] min-h-[34px] px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-all touch-manipulation active:scale-95 cursor-pointer ${
                             itemsPerPage === val 
                               ? 'bg-emerald-600 text-white shadow-sm' 
-                              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200'
+                              : 'text-slate-700 hover:text-slate-900 hover:bg-slate-200'
                           }`}
                         >
                           {val === -1 ? 'Todos' : val}
@@ -997,7 +997,7 @@ const ParecerList: React.FC<ParecerListProps> = ({ onEditParecer, onViewParecer 
                       ))}
                     </div>
                   </div>
-                  <span className="text-[11px] sm:text-xs font-bold text-slate-500">
+                  <span className="text-xs sm:text-sm font-bold text-slate-700">
                     Mostrando {paginatedData.length} de {filteredData.length} registros (Pág. {currentPage} de {totalPages || 1})
                   </span>
                 </div>
@@ -1006,7 +1006,7 @@ const ParecerList: React.FC<ParecerListProps> = ({ onEditParecer, onViewParecer 
                     <button 
                       onClick={() => setCurrentPage(p => Math.max(1, p - 1))} 
                       disabled={currentPage === 1 || totalPages <= 1} 
-                      className="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-white transition-all flex items-center gap-1 text-xs font-bold shrink-0 touch-manipulation active:scale-95"
+                      className="min-h-[36px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-white transition-all flex items-center gap-1 text-xs font-bold shrink-0 touch-manipulation active:scale-95 cursor-pointer"
                       title="Página anterior"
                     >
                       <ChevronLeft size={16} />
@@ -1018,10 +1018,10 @@ const ParecerList: React.FC<ParecerListProps> = ({ onEditParecer, onViewParecer 
                         <button 
                           key={pageNum} 
                           onClick={() => setCurrentPage(pageNum)} 
-                          className={`w-8 h-8 sm:w-10 sm:h-10 rounded-xl font-bold text-xs sm:text-sm border transition-all touch-manipulation active:scale-95 ${
+                          className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl font-bold text-xs sm:text-sm border transition-all touch-manipulation active:scale-95 cursor-pointer ${
                             currentPage === pageNum 
-                              ? 'bg-emerald-500 text-white border-emerald-500 shadow-md shadow-emerald-500/20' 
-                              : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50 hover:border-slate-300'
+                              ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-600/20' 
+                              : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50 hover:border-slate-400'
                           }`}
                         >
                           {pageNum}
@@ -1032,7 +1032,7 @@ const ParecerList: React.FC<ParecerListProps> = ({ onEditParecer, onViewParecer 
                     <button 
                       onClick={() => setCurrentPage(p => Math.min(totalPages, p + 1))} 
                       disabled={currentPage === totalPages || totalPages <= 1} 
-                      className="p-2 sm:px-3 sm:py-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-white transition-all flex items-center gap-1 text-xs font-bold shrink-0 touch-manipulation active:scale-95"
+                      className="min-h-[36px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:hover:bg-white transition-all flex items-center gap-1 text-xs font-bold shrink-0 touch-manipulation active:scale-95 cursor-pointer"
                       title="Próxima página"
                     >
                       <span className="hidden sm:inline">Próxima</span>

@@ -31,14 +31,14 @@ export const FilterSection: React.FC<FilterSectionProps> = ({ filters, setFilter
   return (
     <div className="bg-white p-6 rounded-2xl shadow-lg border border-emerald-100 animate-in slide-in-from-top-4 duration-300">
       <div className="flex items-center justify-between mb-6">
-        <h4 className="text-sm font-black text-slate-900 uppercase tracking-widest flex items-center gap-2">
-          <Database size={16} className="text-emerald-500" /> Filtros Avançados
+        <h4 className="text-sm font-extrabold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+          <Database size={17} className="text-emerald-600" /> Filtros Avançados
         </h4>
         <button 
           onClick={() => setFilters({
             municipios: [], dpa: [], cri: [], rt: [], analistas: [], status: [], tipoDocumento: [], datas: []
           })}
-          className="text-[10px] font-bold text-slate-400 uppercase hover:text-red-500 transition-colors"
+          className="text-xs font-bold text-slate-600 uppercase tracking-wide hover:text-rose-700 hover:bg-rose-50 px-3 py-1.5 rounded-lg transition-colors cursor-pointer"
         >
           Limpar Todos
         </button>

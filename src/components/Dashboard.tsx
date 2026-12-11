@@ -470,7 +470,7 @@ const Dashboard: React.FC<DashboardProps> = ({
     <div className="p-3 sm:p-6 md:p-10 space-y-6 sm:space-y-8 max-w-[1600px] mx-auto w-full animate-fade-in">
       <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-4 sm:gap-6 border-b border-slate-200 pb-6 sm:pb-8">
         <div className="space-y-2 w-full lg:w-auto">
-          <p className="text-slate-900 text-[10px] font-black uppercase tracking-[0.2em] animate-in fade-in slide-in-from-left-4 duration-700">
+          <p className="text-slate-600 text-xs font-bold uppercase tracking-wider">
             Olá! {getGreeting()}
           </p>
           <div className="flex items-center gap-3 sm:gap-4">
@@ -482,42 +482,42 @@ const Dashboard: React.FC<DashboardProps> = ({
                 referrerPolicy="no-referrer" 
               />
             </div>
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tighter">
+            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
               <span className="text-emerald-600">Notifica</span> CSB
             </h1>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <p className="text-slate-500 font-medium text-sm md:text-base">Painel de monitoramento e gestão de segurança de barragens.</p>
+            <p className="text-slate-600 font-medium text-sm md:text-base">Painel de monitoramento e gestão de segurança de barragens.</p>
           </div>
         </div>
         <div className="flex flex-col sm:flex-row flex-wrap gap-3 w-full lg:w-auto">
-          <div className="relative flex-1 min-w-[200px] lg:w-80">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+          <div className="relative flex-1 min-w-[220px] lg:w-80">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" size={18} />
             <input 
               type="text" placeholder="Filtrar por protocolo, interessado, nº notificação, nº ofício..." 
-              className="w-full pl-10 pr-4 py-3 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20 shadow-sm"
+              className="w-full min-h-[44px] pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-500/20 shadow-xs"
               value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
           <div className="flex flex-wrap gap-2 w-full sm:w-auto">
             <button 
               onClick={() => setShowFilters(!showFilters)} 
-              className={`flex-1 sm:flex-none px-4 py-3 rounded-xl shadow-sm transition-all font-bold flex items-center justify-center gap-2 border text-xs ${
-                showFilters ? 'bg-emerald-50 border-emerald-500 text-emerald-700' : 'bg-white border-slate-200 text-slate-700 hover:border-emerald-500'
+              className={`flex-1 sm:flex-none min-h-[44px] px-4 py-2.5 rounded-xl shadow-xs transition-all font-bold flex items-center justify-center gap-2 border text-sm cursor-pointer ${
+                showFilters ? 'bg-emerald-50 border-emerald-600 text-emerald-800' : 'bg-white border-slate-300 text-slate-700 hover:border-emerald-600'
               }`}
             >
               <Database size={18} /> Filtros {filters.municipios.length + filters.dpa.length + filters.cri.length + filters.rt.length + filters.analistas.length + filters.status.length + filters.tipoDocumento.length + filters.datas.length > 0 && `(${filters.municipios.length + filters.dpa.length + filters.cri.length + filters.rt.length + filters.analistas.length + filters.status.length + filters.tipoDocumento.length + filters.datas.length})`}
             </button>
             {canEdit && (
               <>
-                <button onClick={onNewParecer} className="flex-1 sm:flex-none bg-slate-900 hover:bg-emerald-600 text-white px-4 py-3 rounded-xl shadow-lg transition-all font-bold flex items-center justify-center gap-2 text-xs">
+                <button onClick={onNewParecer} className="flex-1 sm:flex-none min-h-[44px] bg-slate-900 hover:bg-emerald-600 text-white px-4 py-2.5 rounded-xl shadow-sm transition-all font-bold flex items-center justify-center gap-2 text-sm cursor-pointer">
                   <Plus size={18} /> Parecer
                 </button>
-                <button onClick={onNewOficio} className="flex-1 sm:flex-none bg-white border border-slate-200 hover:border-emerald-500 text-slate-700 px-4 py-3 rounded-xl shadow-sm transition-all font-bold flex items-center justify-center gap-2 text-xs">
+                <button onClick={onNewOficio} className="flex-1 sm:flex-none min-h-[44px] bg-white border border-slate-300 hover:border-emerald-600 text-slate-700 px-4 py-2.5 rounded-xl shadow-xs transition-all font-bold flex items-center justify-center gap-2 text-sm cursor-pointer">
                   <FileText size={18} /> Ofício
                 </button>
-                <button onClick={onNewNotificacao} className="flex-1 sm:flex-none bg-white border border-slate-200 hover:border-amber-500 text-slate-700 px-4 py-3 rounded-xl shadow-sm transition-all font-bold flex items-center justify-center gap-2 text-xs">
-                  <Plus size={18} className="text-amber-500" /> Notificação
+                <button onClick={onNewNotificacao} className="flex-1 sm:flex-none min-h-[44px] bg-white border border-slate-300 hover:border-amber-600 text-slate-700 px-4 py-2.5 rounded-xl shadow-xs transition-all font-bold flex items-center justify-center gap-2 text-sm cursor-pointer">
+                  <Plus size={18} className="text-amber-600" /> Notificação
                 </button>
               </>
             )}
@@ -536,8 +536,8 @@ const Dashboard: React.FC<DashboardProps> = ({
       <StatsCards stats={stats} />
 
       <div className="space-y-6 md:space-y-8">
-        <div className="bg-white p-4 md:p-8 rounded-2xl shadow-md border border-slate-200 h-[400px] sm:h-[500px] md:h-[600px] lg:h-[700px] flex flex-col relative overflow-hidden">
-          <div className="absolute top-4 right-4 z-10 flex items-center gap-2 bg-white/80 backdrop-blur-sm px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">
+        <div className="bg-white p-4 md:p-6 rounded-2xl shadow-sm border border-slate-200 h-[420px] sm:h-[520px] md:h-[600px] lg:h-[680px] flex flex-col relative overflow-hidden">
+          <div className="absolute top-4 right-4 z-10 flex items-center gap-2.5 bg-white/95 backdrop-blur-sm px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm">
             <input 
               type="checkbox" 
               id="optimizeMap" 
@@ -545,7 +545,7 @@ const Dashboard: React.FC<DashboardProps> = ({
               onChange={(e) => setOptimizeMap(e.target.checked)}
               className="w-4 h-4 text-emerald-600 border-slate-300 rounded focus:ring-emerald-500 cursor-pointer"
             />
-            <label htmlFor="optimizeMap" className="text-[10px] font-bold text-slate-600 uppercase tracking-wider cursor-pointer select-none">
+            <label htmlFor="optimizeMap" className="text-xs font-bold text-slate-700 cursor-pointer select-none">
               Desativar para otimizar o sistema
             </label>
           </div>
@@ -553,8 +553,8 @@ const Dashboard: React.FC<DashboardProps> = ({
           {optimizeMap ? (
             <div className="flex-1 flex items-center justify-center">
               <div className="text-center space-y-2">
-                <MapIcon className="w-12 h-12 text-slate-200 mx-auto" />
-                <p className="text-slate-400 font-medium italic">Mapa desativado para otimização</p>
+                <MapIcon className="w-12 h-12 text-slate-300 mx-auto" />
+                <p className="text-slate-600 text-sm font-medium italic">Mapa desativado para otimização</p>
               </div>
             </div>
           ) : (

@@ -392,24 +392,24 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
   };
 
   return (
-    <div className="rounded-2xl sm:rounded-3xl border-2 border-emerald-200/80 bg-gradient-to-br from-emerald-50/70 via-white to-slate-50 p-3.5 sm:p-5 md:p-6 space-y-4 sm:space-y-5 shadow-sm">
+    <div className="rounded-2xl sm:rounded-3xl border-2 border-emerald-200/80 bg-gradient-to-br from-emerald-50/70 via-white to-slate-50 p-4 sm:p-5 md:p-6 space-y-4 sm:space-y-5 shadow-sm">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-100 pb-3.5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-200/70 pb-4">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shadow-md shadow-emerald-600/20 shrink-0">
             <Database size={18} />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-sm font-black text-slate-900 tracking-tight">
+              <h3 className="text-sm sm:text-base font-black text-slate-900 tracking-tight">
                 Base Central • Administra Barragens
               </h3>
-              <span className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-black uppercase tracking-wider">
+              <span className="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-xs font-black uppercase tracking-wider">
                 Ecossistema CSB
               </span>
             </div>
-            <p className="text-[11px] text-slate-500 font-medium">
-              Consulte por <strong>Nome, CPF/CNPJ ou CAR/MT</strong> ({empreendedores.length} empreendedores,{' '}
+            <p className="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">
+              Consulte por <strong className="text-slate-800">Nome, CPF/CNPJ ou CAR/MT</strong> ({empreendedores.length} empreendedores,{' '}
               {barragens.length} barragens, {responsaveisTecnicos.length} RTs).
             </p>
           </div>
@@ -421,10 +421,10 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
               type="button"
               disabled={loading || refreshing || savingToAdministra}
               onClick={onSaveToAdministra}
-              className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold flex items-center gap-1.5 transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
+              className="px-3.5 py-2 min-h-[36px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs disabled:opacity-50 cursor-pointer"
               title="Salvar ou atualizar Empreendedor, Barragem e RT diretamente no Administra"
             >
-              {savingToAdministra ? <Loader2 size={12} className="animate-spin" /> : <Save size={12} />}
+              {savingToAdministra ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />}
               {selectedEmpreendedorId || selectedBarragemId ? 'Atualizar no Administra' : 'Salvar no Administra'}
             </button>
           )}
@@ -441,9 +441,9 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                   setRefreshing(false);
                 }
               }}
-              className="px-3 py-1.5 rounded-xl border border-emerald-200 bg-white text-[11px] font-bold text-emerald-700 hover:bg-emerald-50 flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3.5 py-2 min-h-[36px] rounded-xl border border-emerald-300 bg-white text-xs font-bold text-emerald-800 hover:bg-emerald-50 flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <RefreshCw size={12} className={loading || refreshing ? 'animate-spin' : ''} />
+              <RefreshCw size={14} className={loading || refreshing ? 'animate-spin' : ''} />
               Atualizar Base
             </button>
           )}
@@ -452,9 +452,9 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
             <button
               type="button"
               onClick={onClearLinks}
-              className="px-3 py-1.5 rounded-xl border border-slate-200 bg-white text-[11px] font-bold text-slate-600 hover:text-rose-600 hover:border-rose-200 flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3.5 py-2 min-h-[36px] rounded-xl border border-slate-300 bg-white text-xs font-bold text-slate-700 hover:text-rose-700 hover:border-rose-300 flex items-center gap-1.5 transition-colors cursor-pointer"
             >
-              <X size={13} /> Desvincular Seleção
+              <X size={14} /> Desvincular Seleção
             </button>
           )}
         </div>
@@ -465,26 +465,26 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
         <div className="grid grid-cols-1 gap-4">
           {/* Empreendedor Picker */}
           <div className="space-y-1.5 relative">
-            <label className="text-[10px] font-black uppercase tracking-widest text-slate-600 flex items-center gap-1.5">
-              <Building2 size={12} className="text-emerald-600" /> Buscar Empreendedor (Nome, CPF/CNPJ ou CAR)
+            <label className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+              <Building2 size={14} className="text-emerald-600" /> Buscar Empreendedor (Nome, CPF/CNPJ ou CAR)
             </label>
             <div className="relative">
-              <Search size={13} className="absolute left-3 top-3 text-slate-400" />
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
               <input
                 type="text"
                 value={empQuery}
                 onChange={(e) => setEmpQuery(e.target.value)}
                 placeholder="Nome, CPF/CNPJ ou CAR/MT..."
-                className="w-full pl-8 pr-8 py-2 bg-white border border-slate-300 rounded-t-xl text-xs font-semibold text-slate-700 focus:border-emerald-600 outline-none"
+                className="w-full pl-10 pr-10 py-2.5 min-h-[42px] bg-white border border-slate-300 rounded-t-xl text-sm font-semibold text-slate-900 placeholder:text-slate-500 focus:border-emerald-600 outline-none"
               />
               {empQuery && (
                 <button
                   type="button"
                   onClick={() => setEmpQuery('')}
-                  className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 cursor-pointer"
                   aria-label="Limpar busca de empreendedor"
                 >
-                  <X size={13} />
+                  <X size={15} />
                 </button>
               )}
             </div>
@@ -492,7 +492,7 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
             {empQuery.trim().length > 0 && (
               <div className="rounded-xl border border-emerald-300 bg-white shadow-lg max-h-72 overflow-y-auto divide-y divide-slate-100">
                 {pagedEmpreendedores.items.length === 0 ? (
-                  <p className="p-3 text-xs text-slate-500">
+                  <p className="p-3.5 text-sm text-slate-600">
                     Nenhum empreendedor encontrado para "{empQuery}". Você pode preencher manualmente nos campos abaixo.
                   </p>
                 ) : (
@@ -504,14 +504,14 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                       className="w-full text-left px-4 py-3 hover:bg-emerald-50 transition-colors flex items-center justify-between gap-3 cursor-pointer"
                     >
                       <div className="min-w-0 flex-1 space-y-0.5">
-                        <p className="text-xs sm:text-sm font-black text-slate-900 break-words">{emp.nome}</p>
-                        <p className="text-[11px] font-semibold text-slate-600 break-words">
+                        <p className="text-sm font-black text-slate-900 break-words">{emp.nome}</p>
+                        <p className="text-xs font-semibold text-slate-600 break-words">
                           {emp.cpfCnpj || 'S/Doc'}
                           {emp.carMt ? ` • CAR: ${emp.carMt}` : ''}
                           {emp.municipio ? ` • ${emp.municipio}/${emp.uf || 'MT'}` : ''}
                         </p>
                       </div>
-                      <span className="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[10px] font-black uppercase">
+                      <span className="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-black uppercase">
                         Usar
                       </span>
                     </button>
@@ -526,7 +526,7 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                 const found = allEmpreendedores.find((item) => item.id === e.target.value);
                 if (found) handleSelectEmpItem(found);
               }}
-              className="w-full px-3 py-2 bg-white border border-t-0 border-slate-300 rounded-b-xl text-xs font-bold text-slate-800 focus:border-emerald-600 outline-none"
+              className="w-full px-3.5 py-2.5 min-h-[42px] bg-white border border-t-0 border-slate-300 rounded-b-xl text-sm font-bold text-slate-900 focus:border-emerald-600 outline-none"
             >
               <option value="">
                 {allEmpreendedores.length === 0
@@ -548,8 +548,8 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
               ))}
             </select>
             {pagedEmpreendedores.totalPages > 1 && (
-              <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-                <span className="tabular-nums">
+              <div className="flex items-center justify-between text-xs text-slate-600 pt-1">
+                <span className="tabular-nums font-medium">
                   Página {pagedEmpreendedores.page} de {pagedEmpreendedores.totalPages} ({pagedEmpreendedores.total} empreendedores)
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -557,17 +557,17 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                     type="button"
                     disabled={empPage <= 1}
                     onClick={() => setEmpPage((p) => Math.max(1, p - 1))}
-                    className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold disabled:opacity-40 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold disabled:opacity-40 cursor-pointer"
                   >
-                    <ChevronLeft size={12} /> Anterior
+                    <ChevronLeft size={14} /> Anterior
                   </button>
                   <button
                     type="button"
                     disabled={empPage >= pagedEmpreendedores.totalPages}
                     onClick={() => setEmpPage((p) => Math.min(pagedEmpreendedores.totalPages, p + 1))}
-                    className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold disabled:opacity-40 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold disabled:opacity-40 cursor-pointer"
                   >
-                    Próxima <ChevronRight size={12} />
+                    Próxima <ChevronRight size={14} />
                   </button>
                 </div>
               </div>
@@ -576,26 +576,26 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
 
           {/* Barragem Picker */}
           <div className="space-y-1.5 relative">
-            <label className="text-[10px] font-black uppercase tracking-widest text-slate-600 flex items-center gap-1.5">
-              <Waves size={12} className="text-emerald-600" /> Buscar Barragem (Nome, SNISB, CAR, Município, Processo ou ID)
+            <label className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+              <Waves size={14} className="text-emerald-600" /> Buscar Barragem (Nome, SNISB, CAR, Município, Processo ou ID)
             </label>
             <div className="relative">
-              <Search size={13} className="absolute left-3 top-3 text-slate-400" />
+              <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
               <input
                 type="text"
                 value={barQuery}
                 onChange={(e) => setBarQuery(e.target.value)}
                 placeholder="Nome, SNISB, CAR, município, processo ou ID..."
-                className="w-full pl-8 pr-8 py-2 bg-white border border-slate-300 rounded-t-xl text-xs font-semibold text-slate-700 focus:border-emerald-600 outline-none"
+                className="w-full pl-10 pr-10 py-2.5 min-h-[42px] bg-white border border-slate-300 rounded-t-xl text-sm font-semibold text-slate-900 placeholder:text-slate-500 focus:border-emerald-600 outline-none"
               />
               {barQuery && (
                 <button
                   type="button"
                   onClick={() => setBarQuery('')}
-                  className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 cursor-pointer"
                   aria-label="Limpar busca de barragem"
                 >
-                  <X size={13} />
+                  <X size={15} />
                 </button>
               )}
             </div>
@@ -603,7 +603,7 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
             {barQuery.trim().length > 0 && (
               <div className="rounded-xl border border-emerald-300 bg-white shadow-lg max-h-72 overflow-y-auto divide-y divide-slate-100">
                 {pagedBarragens.items.length === 0 ? (
-                  <p className="p-3 text-xs text-slate-500">
+                  <p className="p-3.5 text-sm text-slate-600">
                     Nenhuma barragem encontrada para "{barQuery}".
                   </p>
                 ) : (
@@ -620,20 +620,20 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                         className="w-full text-left px-4 py-3 hover:bg-emerald-50 transition-colors flex items-center justify-between gap-3 cursor-pointer"
                       >
                         <div className="min-w-0 flex-1 space-y-0.5">
-                          <p className="text-xs sm:text-sm font-black text-slate-900 break-words">
+                          <p className="text-sm font-black text-slate-900 break-words">
                             {bar.nomeBarragem || bar.empreendimento || bar.id}
                           </p>
-                          <p className="text-[11px] font-semibold text-slate-600 break-words">
+                          <p className="text-xs font-semibold text-slate-600 break-words">
                             {bar.municipio || 'Município não informado'}
                             {bar.codigoSnisb ? ` • SNISB: ${bar.codigoSnisb}` : ''}
                             {bar.car ? ` • CAR: ${bar.car}` : ''}
                             {bar.empreendedorNome ? ` • ${bar.empreendedorNome}` : ''}
                           </p>
-                          <p className="text-[10px] font-semibold text-slate-500">
+                          <p className="text-xs font-semibold text-slate-600">
                             {rel.label} · {rel.coordinatesLabel}
                           </p>
                         </div>
-                        <span className="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[10px] font-black uppercase">
+                        <span className="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-black uppercase">
                           Usar
                         </span>
                       </button>
@@ -649,7 +649,7 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                 const found = allBarragens.find((item) => item.id === e.target.value);
                 if (found) onSelectBarragem(found);
               }}
-              className="w-full px-3 py-2 bg-white border border-t-0 border-slate-300 rounded-b-xl text-xs font-bold text-slate-800 focus:border-emerald-600 outline-none"
+              className="w-full px-3.5 py-2.5 min-h-[42px] bg-white border border-t-0 border-slate-300 rounded-b-xl text-sm font-bold text-slate-900 focus:border-emerald-600 outline-none"
             >
               <option value="">
                 {allBarragens.length === 0
@@ -678,8 +678,8 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
               })}
             </select>
             {pagedBarragens.totalPages > 1 && (
-              <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-                <span className="tabular-nums">
+              <div className="flex items-center justify-between text-xs text-slate-600 pt-1">
+                <span className="tabular-nums font-medium">
                   Página {pagedBarragens.page} de {pagedBarragens.totalPages} ({pagedBarragens.total} barragens)
                 </span>
                 <div className="flex items-center gap-1.5">
@@ -687,17 +687,17 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                     type="button"
                     disabled={barPage <= 1}
                     onClick={() => setBarPage((p) => Math.max(1, p - 1))}
-                    className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold disabled:opacity-40 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold disabled:opacity-40 cursor-pointer"
                   >
-                    <ChevronLeft size={12} /> Anterior
+                    <ChevronLeft size={14} /> Anterior
                   </button>
                   <button
                     type="button"
                     disabled={barPage >= pagedBarragens.totalPages}
                     onClick={() => setBarPage((p) => Math.min(pagedBarragens.totalPages, p + 1))}
-                    className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold disabled:opacity-40 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold disabled:opacity-40 cursor-pointer"
                   >
-                    Próxima <ChevronRight size={12} />
+                    Próxima <ChevronRight size={14} />
                   </button>
                 </div>
               </div>
@@ -707,33 +707,33 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
           {/* RT Picker */}
           {onSelectRT && (
             <div className="space-y-2 relative">
-              <label className="text-[10px] font-black uppercase tracking-widest text-slate-600 flex items-center gap-1.5">
-                <UserCheck size={12} className="text-emerald-600" /> Vincular RT da Base
+              <label className="text-xs font-black uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+                <UserCheck size={14} className="text-emerald-600" /> Vincular RT da Base
               </label>
               <div className="relative">
-                <Search size={13} className="absolute left-3 top-3 text-slate-400" />
+                <Search size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
                 <input
                   type="text"
                   value={rtQuery}
                   onChange={(e) => setRtQuery(e.target.value)}
                   placeholder="Filtrar RT, CREA, CPF ou ART..."
-                  className="w-full pl-8 pr-8 py-2 bg-white border border-slate-300 rounded-t-xl text-xs font-semibold text-slate-700 focus:border-emerald-600 outline-none"
+                  className="w-full pl-10 pr-10 py-2.5 min-h-[42px] bg-white border border-slate-300 rounded-t-xl text-sm font-semibold text-slate-900 placeholder:text-slate-500 focus:border-emerald-600 outline-none"
                 />
                 {rtQuery && (
                   <button
                     type="button"
                     onClick={() => setRtQuery('')}
-                    className="absolute right-2.5 top-2.5 text-slate-400 hover:text-slate-600"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 cursor-pointer"
                     aria-label="Limpar busca de RT"
                   >
-                    <X size={13} />
+                    <X size={15} />
                   </button>
                 )}
               </div>
               {rtQuery.trim().length > 0 && (
                 <div className="rounded-xl border border-emerald-300 bg-white shadow-lg max-h-72 overflow-y-auto divide-y divide-slate-100">
                   {pagedRTs.items.length === 0 ? (
-                    <p className="p-3 text-xs text-slate-500">
+                    <p className="p-3.5 text-sm text-slate-600">
                       Nenhum RT encontrado para "{rtQuery}". Preencha manualmente abaixo para cadastrar no Administra.
                     </p>
                   ) : (
@@ -745,8 +745,8 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                         className="w-full text-left px-4 py-3 hover:bg-emerald-50 transition-colors flex items-center justify-between gap-3 cursor-pointer"
                       >
                         <div className="min-w-0 flex-1 space-y-0.5">
-                          <p className="text-xs sm:text-sm font-black text-slate-900 break-words">{rt.nome}</p>
-                          <p className="text-[11px] font-semibold text-slate-600 break-words">
+                          <p className="text-sm font-black text-slate-900 break-words">{rt.nome}</p>
+                          <p className="text-xs font-semibold text-slate-600 break-words">
                             {rt.registroProfissional || 'Sem CREA/Registro'}
                             {rt.cpf ? ` • CPF: ${rt.cpf}` : ''}
                             {rt.formacaoProfissional ? ` • ${rt.formacaoProfissional}` : ''}
@@ -756,7 +756,7 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                               : ''}
                           </p>
                         </div>
-                        <span className="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-[10px] font-black uppercase">
+                        <span className="shrink-0 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-black uppercase">
                           Selecionar
                         </span>
                       </button>
@@ -776,7 +776,7 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                     setNewArtInput('');
                   }
                 }}
-                className="w-full px-3 py-2 bg-white border border-t-0 border-slate-300 rounded-b-xl text-xs font-bold text-slate-800 focus:border-emerald-600 outline-none"
+                className="w-full px-3.5 py-2.5 min-h-[42px] bg-white border border-t-0 border-slate-300 rounded-b-xl text-sm font-bold text-slate-900 focus:border-emerald-600 outline-none"
               >
                 <option value="">
                   {allResponsaveisTecnicos.length === 0
@@ -792,8 +792,8 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                 ))}
               </select>
               {pagedRTs.totalPages > 1 && (
-                <div className="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-                  <span className="tabular-nums">
+                <div className="flex items-center justify-between text-xs text-slate-600 pt-1">
+                  <span className="tabular-nums font-medium">
                     Página {pagedRTs.page} de {pagedRTs.totalPages} ({pagedRTs.total} RTs)
                   </span>
                   <div className="flex items-center gap-1.5">
@@ -801,17 +801,17 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                       type="button"
                       disabled={rtPage <= 1}
                       onClick={() => setRtPage((p) => Math.max(1, p - 1))}
-                      className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold disabled:opacity-40 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold disabled:opacity-40 cursor-pointer"
                     >
-                      <ChevronLeft size={12} /> Anterior
+                      <ChevronLeft size={14} /> Anterior
                     </button>
                     <button
                       type="button"
                       disabled={rtPage >= pagedRTs.totalPages}
                       onClick={() => setRtPage((p) => Math.min(pagedRTs.totalPages, p + 1))}
-                      className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold disabled:opacity-40 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 min-h-[32px] rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold disabled:opacity-40 cursor-pointer"
                     >
-                      Próxima <ChevronRight size={12} />
+                      Próxima <ChevronRight size={14} />
                     </button>
                   </div>
                 </div>
@@ -820,12 +820,12 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
               {stagedRt && (
                 <div className="rounded-2xl border border-emerald-200 bg-white p-4 space-y-3 shadow-xs">
                   <div className="flex items-start justify-between gap-3">
-                    <div className="space-y-0.5 min-w-0">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-emerald-700">
+                    <div className="space-y-1 min-w-0">
+                      <p className="text-xs font-black uppercase tracking-wider text-emerald-800">
                         RT Selecionado para Vínculo de ART
                       </p>
-                      <p className="text-sm font-black text-slate-900 break-words">{stagedRt.nome}</p>
-                      <p className="text-[11px] font-semibold text-slate-600 break-words">
+                      <p className="text-sm sm:text-base font-black text-slate-900 break-words">{stagedRt.nome}</p>
+                      <p className="text-xs font-semibold text-slate-600 break-words">
                         {stagedRt.registroProfissional || 'Sem CREA/Registro'}
                         {stagedRt.cpf ? ` • CPF: ${stagedRt.cpf}` : ''}
                         {stagedRt.formacaoProfissional ? ` • ${stagedRt.formacaoProfissional}` : ''}
@@ -837,16 +837,16 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                         setStagedRtId('');
                         setNewArtInput('');
                       }}
-                      className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
+                      className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors cursor-pointer shrink-0"
                       aria-label="Fechar vínculo de ART"
                     >
-                      <X size={14} />
+                      <X size={16} />
                     </button>
                   </div>
 
                   {stagedRtArts.length > 0 && (
                     <div className="space-y-1.5">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-slate-500">
+                      <p className="text-xs font-black uppercase tracking-wider text-slate-600">
                         ARTs já salvas no Administra (clique para usar)
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -858,11 +858,11 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                               onSelectRT(stagedRt, entry.art);
                               toast.success(`ART ${entry.art} aplicada ao documento.`);
                             }}
-                            className="px-3 py-1.5 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs font-bold flex flex-col items-start transition-colors cursor-pointer text-left"
+                            className="px-3.5 py-2 min-h-[38px] rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 text-xs font-bold flex flex-col items-start transition-colors cursor-pointer text-left"
                           >
                             <span>ART: {entry.art}</span>
                             {(entry.barragemNome || entry.empreendedorNome) && (
-                              <span className="text-[10px] font-medium text-emerald-700">
+                              <span className="text-xs font-medium text-emerald-800">
                                 {[entry.barragemNome, entry.empreendedorNome].filter(Boolean).join(' • ')}
                               </span>
                             )}
@@ -872,14 +872,14 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                     </div>
                   )}
 
-                  <div className="pt-2 border-t border-slate-100 space-y-2">
+                  <div className="pt-2.5 border-t border-slate-200 space-y-2">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">
+                      <label className="text-xs font-black uppercase tracking-wider text-slate-700">
                         Cadastrar Nova ART no Administra
                       </label>
-                      <span className="text-[10px] font-semibold text-slate-500">
+                      <span className="text-xs font-semibold text-slate-600">
                         Empreendimento:{' '}
-                        <strong className="text-slate-700">
+                        <strong className="text-slate-800">
                           {nomeBarragem?.trim() ||
                             selectedBarragem?.nomeBarragem ||
                             selectedEmpreendedor?.nome ||
@@ -899,18 +899,18 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                           }
                         }}
                         placeholder="Digite a nova ART (ex.: MT20260012345)..."
-                        className="flex-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:border-emerald-600 focus:bg-white outline-none"
+                        className="flex-1 px-3.5 py-2.5 min-h-[42px] bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold text-slate-900 placeholder:text-slate-500 focus:border-emerald-600 focus:bg-white outline-none"
                       />
                       <button
                         type="button"
                         disabled={savingArt || !newArtInput.trim()}
                         onClick={() => void handleSaveNewArt()}
-                        className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer shrink-0"
+                        className="px-4 py-2.5 min-h-[42px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer shrink-0"
                       >
                         {savingArt ? (
-                          <Loader2 size={14} className="animate-spin" />
+                          <Loader2 size={15} className="animate-spin" />
                         ) : (
-                          <PlusCircle size={14} />
+                          <PlusCircle size={15} />
                         )}
                         Salvar ART no Administra e Vincular
                       </button>
@@ -925,10 +925,10 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
 
       {/* Selected entities + Register pending entities */}
       <div className="flex flex-col gap-2.5">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           {selectedEmpreendedor ? (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border bg-emerald-50 border-emerald-200 text-emerald-800">
-              <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-emerald-50 border-emerald-200 text-emerald-900">
+              <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
               <span>
                 Empreendedor vinculado no Administra ({selectedEmpreendedor.nome}) • Origem:{' '}
                 <strong>{ECOSYSTEM_SYSTEM_LABELS[selectedEmpreendedor.sourceSystem].shortName}</strong>
@@ -936,9 +936,9 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
             </div>
           ) : (
             !effectiveReadOnly && (
-              <div className="flex flex-wrap items-center justify-between gap-2 w-full sm:w-auto px-3 py-2 rounded-xl text-[11px] font-bold border bg-amber-50 border-amber-200 text-amber-900">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 w-full sm:w-auto px-3.5 py-2.5 rounded-xl text-xs font-bold border bg-amber-50 border-amber-200 text-amber-950">
                 <div className="flex items-center gap-2">
-                  <Database size={13} className="text-amber-600 shrink-0" />
+                  <Database size={15} className="text-amber-700 shrink-0" />
                   <span>
                     Empreendedor não vinculado — salvo apenas no rascunho local até cadastrar no Administra.
                   </span>
@@ -948,12 +948,12 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                     type="button"
                     disabled={registeringEntity !== null}
                     onClick={() => void onRegisterEmpreendedor()}
-                    className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-black flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+                    className="px-3.5 py-2 min-h-[34px] rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
                   >
                     {registeringEntity === 'empreendedor' ? (
-                      <Loader2 size={12} className="animate-spin" />
+                      <Loader2 size={14} className="animate-spin" />
                     ) : (
-                      <PlusCircle size={12} />
+                      <PlusCircle size={14} />
                     )}
                     Cadastrar Empreendedor na Base de Dados
                   </button>
@@ -963,8 +963,8 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
           )}
 
           {selectedBarragem && !hasPendingBarragem ? (
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border bg-emerald-50 border-emerald-200 text-emerald-800">
-              <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-emerald-50 border-emerald-200 text-emerald-900">
+              <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
               <span>
                 {selectedBarragemRelationship?.label || 'Administra — vínculo oficial'} ({selectedBarragem.nomeBarragem || selectedBarragem.id})
                 {typeof barragemCount === 'number' && barragemCount > 1 ? ` (${barragemCount} no documento)` : ''}
@@ -975,9 +975,9 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
             </div>
           ) : (
             !effectiveReadOnly && (
-              <div className="flex flex-wrap items-center justify-between gap-2 w-full sm:w-auto px-3 py-2 rounded-xl text-[11px] font-bold border bg-amber-50 border-amber-200 text-amber-900">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 w-full sm:w-auto px-3.5 py-2.5 rounded-xl text-xs font-bold border bg-amber-50 border-amber-200 text-amber-950">
                 <div className="flex items-center gap-2">
-                  <Waves size={13} className="text-amber-600 shrink-0" />
+                  <Waves size={15} className="text-amber-700 shrink-0" />
                   <span>
                     {typeof barragemCount === 'number' && barragemCount > 1
                       ? 'Existem barragens pendentes de cadastro na base Administra.'
@@ -989,12 +989,12 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                     type="button"
                     disabled={registeringEntity !== null}
                     onClick={() => void onRegisterBarragem()}
-                    className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-black flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+                    className="px-3.5 py-2 min-h-[34px] rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
                   >
                     {registeringEntity === 'barragem' ? (
-                      <Loader2 size={12} className="animate-spin" />
+                      <Loader2 size={14} className="animate-spin" />
                     ) : (
-                      <PlusCircle size={12} />
+                      <PlusCircle size={14} />
                     )}
                     Cadastrar Barragem na Base de Dados
                   </button>
@@ -1004,9 +1004,9 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
           )}
 
           {!effectiveReadOnly && hasPendingRT && (
-            <div className="flex flex-wrap items-center justify-between gap-2 w-full sm:w-auto px-3 py-2 rounded-xl text-[11px] font-bold border bg-amber-50 border-amber-200 text-amber-900">
+            <div className="flex flex-wrap items-center justify-between gap-2.5 w-full sm:w-auto px-3.5 py-2.5 rounded-xl text-xs font-bold border bg-amber-50 border-amber-200 text-amber-950">
               <div className="flex items-center gap-2">
-                <UserCheck size={13} className="text-amber-600 shrink-0" />
+                <UserCheck size={15} className="text-amber-700 shrink-0" />
                 <span>
                   RT(s) pendente(s) no Administra
                   {unregisteredRtNames.length > 0 ? `: ${unregisteredRtNames.join(', ')}` : ''}.
@@ -1017,12 +1017,12 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                   type="button"
                   disabled={registeringEntity !== null}
                   onClick={() => void onRegisterRT()}
-                  className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-black flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
+                  className="px-3.5 py-2 min-h-[34px] rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-black flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 shrink-0"
                 >
                   {registeringEntity === 'rt' ? (
-                    <Loader2 size={12} className="animate-spin" />
+                    <Loader2 size={14} className="animate-spin" />
                   ) : (
-                    <PlusCircle size={12} />
+                    <PlusCircle size={14} />
                   )}
                   Cadastrar Responsável Técnico na Base de Dados
                 </button>
@@ -1031,8 +1031,8 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
           )}
 
           {!effectiveReadOnly && (
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-blue-50 border border-blue-200 text-blue-800">
-              <PencilLine size={13} className="text-blue-600 shrink-0" />
+            <span className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-50 border border-blue-200 text-blue-900">
+              <PencilLine size={15} className="text-blue-700 shrink-0" />
               Documentos do Notifica podem ser salvos e concluídos normalmente; escritas na base do Administra estão temporariamente indisponíveis.
             </span>
           )}
@@ -1041,9 +1041,9 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
 
       {/* Optional cross-system request shortcut if originating outside Notifica */}
       {externalLinkedRecords.length > 0 && !effectiveReadOnly && (
-        <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="text-[11px] text-slate-600">
-            <strong>Registro vinculado a outro módulo ({externalLinkedRecords.map((item) => item.label).join(' / ')}):</strong>{' '}
+        <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <strong className="text-slate-900">Registro vinculado a outro módulo ({externalLinkedRecords.map((item) => item.label).join(' / ')}):</strong>{' '}
             Ao editar nos campos abaixo e salvar o documento, a versão atualizada será salva normalmente. Caso deseje formalizar uma solicitação de revisão ao administrador de origem, use a opção ao lado.
           </div>
           <div className="flex flex-wrap gap-2 shrink-0">
@@ -1058,9 +1058,9 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                     record: item.record,
                   })
                 }
-                className="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-[10px] font-black uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3.5 py-2 min-h-[36px] bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-black uppercase tracking-wider flex items-center gap-1.5 transition-colors cursor-pointer"
               >
-                <GitPullRequest size={12} />
+                <GitPullRequest size={14} />
                 Solicitar Revisão ({item.type === 'EMPREENDEDOR' ? 'Empreendedor' : 'Barragem'})
               </button>
             ))}

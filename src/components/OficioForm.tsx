@@ -818,15 +818,19 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
       {/* Header */}
       <div className="static md:sticky md:top-[61px] z-20 bg-white/95 backdrop-blur-md border-b border-slate-200 px-3 sm:px-6 py-3 sm:py-4 flex flex-col lg:flex-row lg:justify-between lg:items-center gap-3 shadow-sm">
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <button onClick={onBack} className="p-2 hover:bg-slate-100 rounded-full transition-colors shrink-0">
-            <ArrowLeft size={20} className="text-slate-600" />
+          <button
+            onClick={onBack}
+            aria-label="Voltar"
+            className="min-w-[40px] min-h-[40px] flex items-center justify-center hover:bg-slate-100 rounded-full transition-colors shrink-0"
+          >
+            <ArrowLeft size={20} className="text-slate-700" />
           </button>
           <div className="min-w-0">
             <h1 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight truncate">
               Ofício de <span className="text-emerald-600">Pendências</span>
             </h1>
             <div className="flex items-center gap-2">
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest truncate">
+              <p className="text-xs font-bold text-slate-600 uppercase tracking-wider truncate">
                 {formData.id ? `Editando: ${formData.protocolo}` : 'Novo Documento'}
               </p>
             </div>
@@ -835,33 +839,33 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
         <div className="flex flex-wrap gap-2 w-full lg:w-auto">
           {!readOnly && (
             <>
-              <button onClick={handleClear} className="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-white border border-slate-200 text-slate-600 rounded-xl font-bold text-xs hover:bg-slate-50 transition-all flex items-center gap-1.5">
+              <button onClick={handleClear} className="flex-1 sm:flex-none justify-center px-3.5 sm:px-4 py-2 min-h-[38px] bg-white border border-slate-300 text-slate-700 rounded-xl font-bold text-xs hover:bg-slate-50 transition-all flex items-center gap-1.5">
                 <RotateCcw size={14} /> Limpar
               </button>
               {formData.id && (
-                <button onClick={handleDelete} className="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-white border border-red-200 text-red-600 rounded-xl font-bold text-xs hover:bg-red-50 transition-all flex items-center gap-1.5">
+                <button onClick={handleDelete} className="flex-1 sm:flex-none justify-center px-3.5 sm:px-4 py-2 min-h-[38px] bg-white border border-red-200 text-red-700 rounded-xl font-bold text-xs hover:bg-red-50 transition-all flex items-center gap-1.5">
                   <Trash2 size={14} /> Excluir
                 </button>
               )}
-              <button onClick={() => handleSave('Rascunho')} disabled={loading} className="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-xl font-bold text-xs hover:bg-slate-50 transition-all flex items-center gap-1.5">
+              <button onClick={() => handleSave('Rascunho')} disabled={loading} className="flex-1 sm:flex-none justify-center px-3.5 sm:px-4 py-2 min-h-[38px] bg-white border border-slate-300 text-slate-800 rounded-xl font-bold text-xs hover:bg-slate-50 transition-all flex items-center gap-1.5">
                 {loading ? <Loader2 size={14} className="animate-spin" /> : <Save size={14} />} Rascunho
               </button>
-              <button onClick={() => handleSave('Concluído')} disabled={loading} className="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-emerald-600 text-white rounded-xl font-bold text-xs hover:bg-emerald-700 transition-all flex items-center gap-1.5 shadow-lg shadow-emerald-600/20">
+              <button onClick={() => handleSave('Concluído')} disabled={loading} className="flex-1 sm:flex-none justify-center px-3.5 sm:px-4 py-2 min-h-[38px] bg-emerald-600 text-white rounded-xl font-bold text-xs hover:bg-emerald-700 transition-all flex items-center gap-1.5 shadow-lg shadow-emerald-600/20">
                 {loading ? <Loader2 size={14} className="animate-spin" /> : <CheckCircle size={14} />} Concluir
               </button>
             </>
           )}
-          <button onClick={handleDownloadPDF} className="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-rose-600 text-white rounded-xl font-bold text-xs hover:bg-rose-700 transition-all flex items-center gap-1.5 shadow-lg shadow-rose-600/20" title="Exportar Ofício em PDF">
+          <button onClick={handleDownloadPDF} className="flex-1 sm:flex-none justify-center px-3.5 sm:px-4 py-2 min-h-[38px] bg-rose-600 text-white rounded-xl font-bold text-xs hover:bg-rose-700 transition-all flex items-center gap-1.5 shadow-lg shadow-rose-600/20" title="Exportar Ofício em PDF">
             <Download size={14} /> Exportar PDF
           </button>
-          <button onClick={handleDownloadDocx} className="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-blue-600 text-white rounded-xl font-bold text-xs hover:bg-blue-700 transition-all flex items-center gap-1.5 shadow-lg shadow-blue-600/20">
+          <button onClick={handleDownloadDocx} className="flex-1 sm:flex-none justify-center px-3.5 sm:px-4 py-2 min-h-[38px] bg-blue-600 text-white rounded-xl font-bold text-xs hover:bg-blue-700 transition-all flex items-center gap-1.5 shadow-lg shadow-blue-600/20">
             <Download size={14} /> Exportar Docx
           </button>
           {canRectify && (
             <button
               type="button"
               onClick={() => setIsRetificarOpen(true)}
-              className="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-amber-600 text-white rounded-xl font-bold text-xs hover:bg-amber-700 transition-all flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
+              className="flex-1 sm:flex-none justify-center px-3.5 sm:px-4 py-2 min-h-[38px] bg-amber-600 text-white rounded-xl font-bold text-xs hover:bg-amber-700 transition-all flex items-center gap-1.5 shadow-sm whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RotateCcw size={14} /> Retificar
             </button>
@@ -870,7 +874,7 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
             <button
               type="button"
               onClick={() => setIsSolicitarVistoriaOpen(true)}
-              className="flex-1 sm:flex-none justify-center px-3 sm:px-4 py-2 bg-slate-900 text-white rounded-xl font-bold text-xs hover:bg-slate-800 transition-all flex items-center gap-1.5 shadow-lg shadow-slate-900/15 whitespace-nowrap shrink-0 cursor-pointer"
+              className="flex-1 sm:flex-none justify-center px-3.5 sm:px-4 py-2 min-h-[38px] bg-slate-900 text-white rounded-xl font-bold text-xs hover:bg-slate-800 transition-all flex items-center gap-1.5 shadow-lg shadow-slate-900/15 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <ClipboardList size={14} /> Solicitar vistoria
             </button>
@@ -879,9 +883,9 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
       </div>
 
       {(readOnly || formData.retificadoDeId) && (
-        <div className="max-w-5xl mx-auto mt-4 px-3 sm:px-6 space-y-2 text-xs">
+        <div className="max-w-5xl mx-auto mt-4 px-3 sm:px-6 space-y-2.5 text-sm">
           {isConcludedStatus(formData.status) && (
-            <div className="p-3 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 flex flex-wrap items-center justify-between gap-2">
+            <div className="p-3.5 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 flex flex-wrap items-center justify-between gap-2.5 leading-relaxed">
               <span>
                 Ofício concluído em modo somente leitura. Alterações exigem retificação auditável preservando o documento original.
               </span>
@@ -889,7 +893,7 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                 <button
                   type="button"
                   onClick={() => setIsRetificarOpen(true)}
-                  className="px-3 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-[11px] cursor-pointer"
+                  className="px-3.5 py-2 min-h-[36px] rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs cursor-pointer"
                 >
                   Abrir retificação auditável
                 </button>
@@ -897,12 +901,12 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
             </div>
           )}
           {!isConcludedStatus(formData.status) && readOnly && (
-            <div className="p-3 rounded-xl border border-slate-200 bg-slate-100 text-slate-700">
+            <div className="p-3.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-700 leading-relaxed">
               Visualização somente leitura: documento pertence a outro autor ou seu perfil não possui permissão de edição.
             </div>
           )}
           {formData.retificadoDeId && (
-            <div className="p-3 rounded-xl border border-sky-200 bg-sky-50 text-sky-900">
+            <div className="p-3.5 rounded-xl border border-sky-200 bg-sky-50 text-sky-900 leading-relaxed">
               Retificação v{formData.versaoRetificacao || 2} originada de <strong>{formData.retificadoDeId}</strong>
               {formData.retificacaoJustificativa ? ` — Justificativa: ${formData.retificacaoJustificativa}` : ''}
             </div>
@@ -1033,9 +1037,9 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2 md:col-span-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Tipo de Documento</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Tipo de Documento</label>
                 <select 
-                  className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm"
+                  className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm"
                   value={formData.tipo_documento}
                   onChange={(e) => handleInputChange('tipo_documento', e.target.value)}
                   disabled={readOnly}
@@ -1047,42 +1051,42 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Nº do Ofício / Protocolo *</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Nº do Ofício / Protocolo *</label>
                 <input 
                   type="text" 
                   placeholder="Ex: 042/CSB/SURH/2026"
-                  className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                  className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                   value={formData.protocolo} 
                   onChange={(e) => handleInputChange('protocolo', e.target.value)} 
                   disabled={readOnly} 
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Nº do Processo SEMA/MT</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Nº do Processo SEMA/MT</label>
                 <input 
                   type="text" 
                   placeholder="Ex: 123456/2026"
-                  className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                  className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                   value={formData.processo || ''} 
                   onChange={(e) => handleInputChange('processo', e.target.value)} 
                   disabled={readOnly} 
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Data de Emissão</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Data de Emissão</label>
                 <input 
                   type="date" 
-                  className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                  className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                   value={formData.dataEmissao} 
                   onChange={(e) => handleInputChange('dataEmissao', e.target.value)} 
                   disabled={readOnly} 
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Assunto</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Assunto</label>
                 <input 
                   type="text" 
-                  className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                  className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                   value={formData.assunto} 
                   onChange={(e) => handleInputChange('assunto', e.target.value)} 
                   disabled={readOnly} 
@@ -1090,20 +1094,20 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Identificação do Empreendedor (Administra) *</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Identificação do Empreendedor (Administra) *</label>
                 <input 
                   type="text" 
-                  className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                  className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                   value={formData.interessado} 
                   onChange={(e) => handleInputChange('interessado', e.target.value)} 
                   disabled={readOnly} 
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">CPF / CNPJ do Empreendedor</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">CPF / CNPJ do Empreendedor</label>
                 <input 
                   type="text" 
-                  className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                  className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                   value={formData.cpfCnpj || ''} 
                   onChange={(e) => handleInputChange('cpfCnpj', e.target.value)} 
                   disabled={readOnly}
@@ -1111,19 +1115,19 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Empreendimento / Barragem (Administra)</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Empreendimento / Barragem (Administra)</label>
                 <input 
                   type="text" 
-                  className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                  className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                   value={formData.empreendimento} 
                   onChange={(e) => handleInputChange('empreendimento', e.target.value)} 
                   disabled={readOnly} 
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Município do Empreendimento *</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Município do Empreendimento *</label>
                 <select 
-                  className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                  className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                   value={formData.municipio || OPS_MUNICIPIOS[0]} 
                   onChange={(e) => handleInputChange('municipio', e.target.value)} 
                   disabled={readOnly}
@@ -1139,7 +1143,7 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                       type="button"
                       disabled={registeringEntity !== null}
                       onClick={() => void handleRegisterEmpreendedor()}
-                      className="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+                      className="flex-1 min-w-[220px] px-4 py-2.5 min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
                     >
                       {registeringEntity === 'empreendedor' ? (
                         <Loader2 size={14} className="animate-spin" />
@@ -1154,7 +1158,7 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                       type="button"
                       disabled={registeringEntity !== null}
                       onClick={() => void handleRegisterBarragem()}
-                      className="flex-1 min-w-[220px] px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+                      className="flex-1 min-w-[220px] px-4 py-2.5 min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
                     >
                       {registeringEntity === 'barragem' ? (
                         <Loader2 size={14} className="animate-spin" />
@@ -1170,60 +1174,60 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
               {/* Endereço */}
               <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 p-4 sm:p-6 bg-slate-100/50 rounded-2xl sm:rounded-[2rem] border border-slate-200 shadow-inner">
                 <div className="md:col-span-2 space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Logradouro</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Logradouro</label>
                   <input 
                     type="text" 
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                    className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                     value={formData.logradouro} 
                     onChange={(e) => handleInputChange('logradouro', e.target.value)} 
                     disabled={readOnly} 
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-600">Número</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Número</label>
                   <input 
                     type="text" 
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                    className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                     value={formData.numero} 
                     onChange={(e) => handleInputChange('numero', e.target.value)} 
                     disabled={readOnly} 
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Complemento</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Complemento</label>
                   <input 
                     type="text" 
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                    className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                     value={formData.complemento} 
                     onChange={(e) => handleInputChange('complemento', e.target.value)} 
                     disabled={readOnly} 
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Bairro</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Bairro</label>
                   <input 
                     type="text" 
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                    className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                     value={formData.bairro} 
                     onChange={(e) => handleInputChange('bairro', e.target.value)} 
                     disabled={readOnly} 
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Cidade/UF</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Cidade/UF</label>
                   <input 
                     type="text" 
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                    className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                     value={formData.cidadeUf} 
                     onChange={(e) => handleInputChange('cidadeUf', e.target.value)} 
                     disabled={readOnly} 
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">CEP</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">CEP</label>
                   <input 
                     type="text" 
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                    className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                     value={formData.cep} 
                     onChange={(e) => handleInputChange('cep', e.target.value)} 
                     disabled={readOnly} 
@@ -1233,25 +1237,25 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
             </div>
 
             <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200 space-y-6">
-              <h3 className="text-xs font-black uppercase tracking-widest text-slate-500 flex items-center gap-2">
-                <MapPin size={14} /> Coordenadas (GMS)
+              <h3 className="text-xs font-black uppercase tracking-widest text-slate-700 flex items-center gap-2">
+                <MapPin size={15} /> Coordenadas (GMS)
               </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Latitude</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Latitude</label>
                   <input 
                     placeholder="Ex: 15121234" 
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                    className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                     value={getGMSDisplayValue('lat')} 
                     onChange={(e) => handleGMSInputChange('lat', e.target.value)} 
                     disabled={readOnly}
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Longitude</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Longitude</label>
                   <input 
                     placeholder="Ex: 56121234" 
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                    className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                     value={getGMSDisplayValue('long')} 
                     onChange={(e) => handleGMSInputChange('long', e.target.value)} 
                     disabled={readOnly}
@@ -1306,23 +1310,23 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Responsável Técnico</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Responsável Técnico</label>
                 <div className="relative" ref={rtDropdownRef}>
                   <button
                     type="button"
                     onClick={() => !readOnly && setShowRTDropdown(!showRTDropdown)}
-                    className={`w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl flex items-center justify-between transition-all shadow-sm ${readOnly ? 'cursor-default' : 'hover:border-emerald-300 focus:ring-4 focus:ring-emerald-500/10'}`}
+                    className={`w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl flex items-center justify-between transition-all shadow-sm text-sm ${readOnly ? 'cursor-default' : 'hover:border-emerald-300 focus:ring-4 focus:ring-emerald-500/10'}`}
                     disabled={readOnly}
                   >
-                    <div className="flex flex-wrap gap-1">
+                    <div className="flex flex-wrap gap-1.5">
                       {formData.responsaveisTecnicos && formData.responsaveisTecnicos.length > 0 ? (
                         formData.responsaveisTecnicos.map(name => (
-                          <span key={name} className="px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-md text-xs font-bold flex items-center gap-1">
+                          <span key={name} className="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 rounded-md text-xs font-bold flex items-center gap-1">
                             {name}
                             {!readOnly && (
                               <X 
-                                size={12} 
-                                className="cursor-pointer hover:text-emerald-900" 
+                                size={13} 
+                                className="cursor-pointer hover:text-emerald-950" 
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   handleRTToggle(name);
@@ -1332,21 +1336,21 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                           </span>
                         ))
                       ) : (
-                        <span className="text-slate-400 font-medium">Selecione os responsáveis...</span>
+                        <span className="text-slate-500 font-medium text-sm">Selecione os responsáveis...</span>
                       )}
                     </div>
-                    <ChevronDown size={18} className={`text-slate-400 transition-transform ${showRTDropdown ? 'rotate-180' : ''}`} />
+                    <ChevronDown size={18} className={`text-slate-500 transition-transform ${showRTDropdown ? 'rotate-180' : ''}`} />
                   </button>
 
                   {showRTDropdown && (
                     <div className="absolute z-50 w-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
                       <div className="p-3 border-b border-slate-100 bg-slate-50/50">
                         <div className="relative">
-                          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                          <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                           <input
                             type="text"
                             placeholder="Buscar responsável..."
-                            className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500/20"
+                            className="w-full pl-9 pr-4 py-2 min-h-[40px] bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500/20"
                             value={rtSearch}
                             onChange={(e) => setRtSearch(e.target.value)}
                             onClick={(e) => e.stopPropagation()}
@@ -1361,10 +1365,10 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                               key={name}
                               type="button"
                               onClick={() => handleRTToggle(name)}
-                              className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors ${isSelected ? 'bg-emerald-50 text-emerald-700' : 'hover:bg-slate-50 text-slate-600'}`}
+                              className={`w-full flex items-center justify-between px-3 py-2 min-h-[38px] rounded-lg text-sm font-medium transition-colors ${isSelected ? 'bg-emerald-50 text-emerald-800' : 'hover:bg-slate-50 text-slate-700'}`}
                             >
                               {name}
-                              {isSelected && <Check size={14} className="text-emerald-600" />}
+                              {isSelected && <Check size={15} className="text-emerald-600" />}
                             </button>
                           );
                         })}
@@ -1377,9 +1381,9 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                                 addRTOutro();
                               }
                             }}
-                            className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-bold transition-colors ${formData.temRTOutro ? 'bg-amber-50 text-amber-700' : 'hover:bg-slate-50 text-slate-500'}`}
+                            className={`w-full flex items-center gap-2 px-3 py-2 min-h-[38px] rounded-lg text-sm font-bold transition-colors ${formData.temRTOutro ? 'bg-amber-50 text-amber-800' : 'hover:bg-slate-50 text-slate-600'}`}
                           >
-                            <Plus size={14} /> Inserir Manualmente (Outro)
+                            <Plus size={15} /> Inserir Manualmente (Outro)
                           </button>
                         </div>
                       </div>
@@ -1388,11 +1392,15 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                 </div>
 
                 {formData.temRTOutro && (
-                  <div className="mt-4 p-4 bg-amber-50/50 rounded-2xl border border-amber-100 space-y-3">
+                  <div className="mt-4 p-4 bg-amber-50/50 rounded-2xl border border-amber-200 space-y-3">
                     <div className="flex items-center justify-between">
-                      <label className="text-[10px] font-black uppercase tracking-widest text-amber-600">Outros Responsáveis Técnicos</label>
+                      <label className="text-xs font-bold uppercase tracking-wider text-amber-800">Outros Responsáveis Técnicos</label>
                       {!readOnly && (
-                        <button onClick={addRTOutro} className="text-amber-600 hover:text-amber-700 p-1">
+                        <button
+                          onClick={addRTOutro}
+                          aria-label="Adicionar outro responsável técnico"
+                          className="min-w-[34px] min-h-[34px] flex items-center justify-center text-amber-700 hover:text-amber-900 rounded-lg hover:bg-amber-100/60"
+                        >
                           <Plus size={16} />
                         </button>
                       )}
@@ -1401,14 +1409,18 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                       <div key={idx} className="flex gap-2">
                         <input
                           type="text"
-                          className="flex-1 px-4 py-2 bg-white border border-amber-200 rounded-xl text-sm focus:ring-2 focus:ring-amber-500/20"
+                          className="flex-1 px-4 py-2 min-h-[42px] bg-white border-2 border-amber-200 rounded-xl text-sm font-bold text-slate-800 focus:ring-2 focus:ring-amber-500/20"
                           placeholder="Nome do Responsável Técnico"
                           value={name}
                           onChange={(e) => handleRTOutroChange(idx, e.target.value)}
                           disabled={readOnly}
                         />
                         {!readOnly && (
-                          <button onClick={() => removeRTOutro(idx)} className="p-2 text-amber-400 hover:text-red-500">
+                          <button
+                            onClick={() => removeRTOutro(idx)}
+                            aria-label="Remover responsável técnico"
+                            className="min-w-[38px] min-h-[38px] flex items-center justify-center text-amber-700 hover:text-red-600 rounded-lg hover:bg-red-50"
+                          >
                             <X size={16} />
                           </button>
                         )}
@@ -1418,10 +1430,10 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                 )}
               </div>
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">ART</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">ART</label>
                 <input 
                   type="text" 
-                  className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                  className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                   value={formData.art} 
                   onChange={(e) => {
                     handleInputChange('art', e.target.value);
@@ -1432,11 +1444,11 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">CPF do RT (Administra)</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">CPF do RT (Administra)</label>
                 <input 
                   type="text" 
                   placeholder="000.000.000-00"
-                  className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                  className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                   value={rtDetalhes.cpf} 
                   onChange={(e) => setRtDetalhes((prev) => ({ ...prev, cpf: e.target.value }))} 
                   disabled={readOnly} 
@@ -1444,11 +1456,11 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
               </div>
 
               <div className="space-y-2">
-                <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Formação / Registro Profissional (Administra)</label>
+                <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Formação / Registro Profissional (Administra)</label>
                 <input 
                   type="text" 
                   placeholder="Ex: Eng. Civil • CREA-MT 12345"
-                  className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm" 
+                  className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm" 
                   value={rtDetalhes.formacaoProfissional} 
                   onChange={(e) => setRtDetalhes((prev) => ({ ...prev, formacaoProfissional: e.target.value }))} 
                   disabled={readOnly} 
@@ -1459,7 +1471,7 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                 <div className="md:col-span-2 pt-3 border-t border-slate-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                   {unregisteredRtNames.length === 0 ? (
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700">
-                      <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
+                      <CheckCircle2 size={15} className="text-emerald-600 shrink-0" />
                       Responsável(is) Técnico(s) cadastrado(s) na base Administra.
                     </span>
                   ) : (
@@ -1471,7 +1483,7 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                         type="button"
                         disabled={registeringEntity !== null}
                         onClick={() => void handleRegisterRTs()}
-                        className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50 cursor-pointer shrink-0"
+                        className="px-4 py-2.5 min-h-[40px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5 transition-colors shadow-sm disabled:opacity-50 cursor-pointer shrink-0"
                       >
                         {registeringEntity === 'rt' ? (
                           <Loader2 size={14} className="animate-spin" />
@@ -1499,10 +1511,10 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
             </div>
 
             <div className="space-y-4">
-              <div className="flex flex-col sm:flex-row gap-2">
+              <div className="flex flex-col sm:flex-row gap-2.5">
                 <textarea 
                   placeholder="Descreva a pendência encontrada..."
-                  className="flex-1 px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm min-h-[100px]"
+                  className="flex-1 px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm min-h-[100px]"
                   value={newPendenciaText}
                   onChange={(e) => setNewPendenciaText(e.target.value)}
                   disabled={readOnly}
@@ -1510,7 +1522,7 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                 <button 
                   onClick={editingPendenciaId ? handleUpdatePendencia : handleAddPendencia}
                   disabled={readOnly || !newPendenciaText.trim()}
-                  className="px-6 py-3 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition-all flex items-center justify-center gap-2 shrink-0"
+                  className="px-6 py-3 min-h-[44px] bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition-all flex items-center justify-center gap-2 shrink-0"
                 >
                   {editingPendenciaId ? <Save size={20} /> : <Plus size={20} />}
                   <span className="sm:hidden text-xs">{editingPendenciaId ? 'Salvar Pendência' : 'Adicionar Pendência'}</span>
@@ -1520,16 +1532,24 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
               <div className="space-y-3">
                 {formData.pendencias.map((p, idx) => (
                   <div key={p.id} className="group flex items-start gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-200 hover:border-emerald-200 transition-all">
-                    <div className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-[10px] font-black shrink-0 mt-1">
+                    <div className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-black shrink-0 mt-0.5">
                       {idx + 1}
                     </div>
-                    <p className="flex-1 text-sm text-slate-700 leading-relaxed">{p.descricao}</p>
+                    <p className="flex-1 text-sm text-slate-800 leading-relaxed">{p.descricao}</p>
                     {!readOnly && (
-                      <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <button onClick={() => handleEditPendencia(p)} className="p-2 text-slate-400 hover:text-blue-600 transition-colors">
+                      <div className="flex gap-1 opacity-90 sm:opacity-75 group-hover:opacity-100 transition-opacity shrink-0">
+                        <button
+                          onClick={() => handleEditPendencia(p)}
+                          aria-label="Editar pendência"
+                          className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-slate-600 hover:text-blue-700 hover:bg-blue-50 transition-colors"
+                        >
                           <Edit2 size={16} />
                         </button>
-                        <button onClick={() => handleRemovePendencia(p.id)} className="p-2 text-slate-400 hover:text-red-500 transition-colors">
+                        <button
+                          onClick={() => handleRemovePendencia(p.id)}
+                          aria-label="Remover pendência"
+                          className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-slate-600 hover:text-red-700 hover:bg-red-50 transition-colors"
+                        >
                           <Trash2 size={16} />
                         </button>
                       </div>
@@ -1537,8 +1557,8 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                   </div>
                 ))}
                 {formData.pendencias.length === 0 && (
-                  <div className="text-center py-12 bg-slate-50 rounded-[2rem] border border-dashed border-slate-200">
-                    <p className="text-slate-400 text-sm italic">Nenhuma pendência adicionada ainda.</p>
+                  <div className="text-center py-12 bg-slate-50 rounded-[2rem] border border-dashed border-slate-300">
+                    <p className="text-slate-600 text-sm italic">Nenhuma pendência adicionada ainda.</p>
                   </div>
                 )}
               </div>
@@ -1546,12 +1566,12 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
           </section>
 
           {/* Internal Notes */}
-          <section className="bg-white p-8 rounded-[2rem] shadow-xl border border-slate-100 space-y-4">
-            <h2 className="text-xs font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-              <Shield size={14} /> Anotações Internas (Apenas para conhecimento interno)
+          <section className="bg-white p-6 sm:p-8 rounded-[2rem] shadow-xl border border-slate-100 space-y-4">
+            <h2 className="text-xs font-black uppercase tracking-widest text-slate-700 flex items-center gap-2">
+              <Shield size={15} /> Anotações Internas (Apenas para conhecimento interno)
             </h2>
             <textarea 
-              className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 font-bold text-slate-700 transition-all outline-none shadow-sm min-h-[120px]"
+              className="w-full px-4 py-3 bg-white border-2 border-slate-300 rounded-xl focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 text-sm font-bold text-slate-800 transition-all outline-none shadow-sm min-h-[120px]"
               value={formData.anotacoesInternas}
               onChange={(e) => handleInputChange('anotacoesInternas', e.target.value)}
               disabled={readOnly}
@@ -1560,17 +1580,17 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
           </section>
 
           {/* Dynamic Code-Hosted Document Preview */}
-          <section className="bg-white p-8 rounded-[2rem] shadow-xl border border-slate-100 space-y-4">
+          <section className="bg-white p-6 sm:p-8 rounded-[2rem] shadow-xl border border-slate-100 space-y-4">
             <div className="flex items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div className="flex items-center gap-3">
                 <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
                   <Eye size={18} />
                 </div>
                 <div>
-                  <h2 className="text-sm font-black uppercase tracking-widest text-slate-700">
+                  <h2 className="text-sm font-black uppercase tracking-widest text-slate-800">
                     Pré-visualização Dinâmica do Ofício
                   </h2>
-                  <p className="text-[11px] text-slate-400 font-medium">
+                  <p className="text-xs text-slate-600 font-medium">
                     Texto gerado automaticamente em código conforme seleção e pendências (não gravado como texto longo no banco).
                   </p>
                 </div>
@@ -1585,15 +1605,15 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
         {/* Sidebar */}
         <div className="space-y-6">
           {/* Status & Deadlines */}
-          <div className="bg-white p-8 rounded-[2rem] shadow-xl border border-slate-100 space-y-8">
+          <div className="bg-white p-6 sm:p-8 rounded-[2rem] shadow-xl border border-slate-100 space-y-8">
             <div className="space-y-4">
-              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 flex items-center gap-2">
-                <CheckCircle size={14} /> Situação do Cumprimento
+              <label className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-2">
+                <CheckCircle size={15} /> Situação do Cumprimento
               </label>
-              <div className="flex items-center gap-3 p-4 bg-white border-2 border-slate-200 rounded-2xl shadow-sm">
+              <div className="flex items-center gap-3 px-4 py-2.5 min-h-[44px] bg-white border-2 border-slate-300 rounded-2xl shadow-sm">
                 <div className={`w-4 h-4 rounded-full shrink-0 ${getStatusColor(formData.situacaoCumprimento)}`}></div>
                 <select 
-                  className="flex-1 bg-transparent font-bold text-slate-800 focus:outline-none"
+                  className="flex-1 bg-transparent text-sm font-bold text-slate-800 focus:outline-none"
                   value={formData.situacaoCumprimento}
                   onChange={(e) => handleInputChange('situacaoCumprimento', e.target.value)}
                   disabled={readOnly}
@@ -1609,20 +1629,20 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
             <div className="space-y-6 pt-6 border-t border-slate-100">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Prazo (dias)</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Prazo (dias)</label>
                   <input 
                     type="number" 
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl font-bold text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition-all outline-none shadow-sm"
+                    className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition-all outline-none shadow-sm"
                     value={formData.prazoCumprimento}
                     onChange={(e) => handleInputChange('prazoCumprimento', e.target.value)}
                     disabled={readOnly}
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Prorrogação (dias)</label>
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Prorrogação (dias)</label>
                   <input 
                     type="number" 
-                    className="w-full px-4 py-3 bg-white border-2 border-slate-200 rounded-xl font-bold text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition-all outline-none shadow-sm"
+                    className="w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl text-sm font-bold text-slate-800 focus:border-emerald-600 focus:ring-4 focus:ring-emerald-500/10 transition-all outline-none shadow-sm"
                     value={formData.prorrogacaoPrazo}
                     onChange={(e) => handleInputChange('prorrogacaoPrazo', e.target.value)}
                     disabled={readOnly}
@@ -1630,38 +1650,38 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                 </div>
               </div>
 
-              <div className="p-6 bg-emerald-50 rounded-2xl border border-emerald-100 space-y-4">
+              <div className="p-5 bg-emerald-50 rounded-2xl border border-emerald-200/80 space-y-4">
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600">Total de Dias</span>
+                  <span className="text-xs font-black uppercase tracking-wider text-emerald-700">Total de Dias</span>
                   <span className="text-xl font-black text-emerald-900">{totalDias}</span>
                 </div>
                 <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-black uppercase tracking-widest text-emerald-600">Prazo Final</span>
+                  <span className="text-xs font-black uppercase tracking-wider text-emerald-700">Prazo Final</span>
                   <span className="text-xl font-black text-emerald-900">{dataFinal || '---'}</span>
                 </div>
               </div>
             </div>
 
             <div className="space-y-4 pt-6 border-t border-slate-100">
-              <label className="text-[10px] font-black uppercase tracking-widest text-slate-400">Analistas Responsáveis</label>
+              <label className="text-xs font-bold uppercase tracking-wider text-slate-700">Analistas Responsáveis</label>
               <div className="relative" ref={analistaDropdownRef}>
                 <button
                   type="button"
                   onClick={() => !readOnly && setShowAnalistaDropdown(!showAnalistaDropdown)}
-                  className={`w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl flex items-center justify-between transition-all ${readOnly ? 'cursor-default' : 'hover:border-emerald-300 focus:ring-2 focus:ring-emerald-500/20'}`}
+                  className={`w-full px-4 py-2.5 min-h-[42px] bg-white border-2 border-slate-300 rounded-xl flex items-center justify-between transition-all text-sm ${readOnly ? 'cursor-default' : 'hover:border-emerald-300 focus:ring-2 focus:ring-emerald-500/20'}`}
                   disabled={readOnly}
                 >
-                  <div className="flex flex-wrap gap-1">
+                  <div className="flex flex-wrap gap-1.5">
                     {formData.analistas && formData.analistas.length > 0 ? (
                       formData.analistas.map(fullName => {
                         const nameOnly = fullName.split('/')[0];
                         return (
-                          <span key={fullName} className="px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-md text-xs font-bold flex items-center gap-1">
+                          <span key={fullName} className="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 rounded-md text-xs font-bold flex items-center gap-1">
                             {nameOnly}
                             {!readOnly && (
                               <X 
-                                size={12} 
-                                className="cursor-pointer hover:text-emerald-900" 
+                                size={13} 
+                                className="cursor-pointer hover:text-emerald-950" 
                                 onClick={(e) => {
                                   e.stopPropagation();
                                   handleAnalistaToggle(nameOnly);
@@ -1672,21 +1692,21 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                         );
                       })
                     ) : (
-                      <span className="text-slate-400 font-medium">Selecione os analistas...</span>
+                      <span className="text-slate-500 font-medium text-sm">Selecione os analistas...</span>
                     )}
                   </div>
-                  <ChevronDown size={18} className={`text-slate-400 transition-transform ${showAnalistaDropdown ? 'rotate-180' : ''}`} />
+                  <ChevronDown size={18} className={`text-slate-500 transition-transform ${showAnalistaDropdown ? 'rotate-180' : ''}`} />
                 </button>
 
                 {showAnalistaDropdown && (
                   <div className="absolute z-50 w-full mt-2 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
                     <div className="p-3 border-b border-slate-100 bg-slate-50/50">
                       <div className="relative">
-                        <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                        <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                         <input
                           type="text"
                           placeholder="Buscar analista..."
-                          className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500/20"
+                          className="w-full pl-9 pr-4 py-2 min-h-[40px] bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-emerald-500/20"
                           value={analistaSearch}
                           onChange={(e) => setAnalistaSearch(e.target.value)}
                           onClick={(e) => e.stopPropagation()}
@@ -1704,10 +1724,10 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                             key={name}
                             type="button"
                             onClick={() => handleAnalistaToggle(name)}
-                            className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors ${isSelected ? 'bg-emerald-50 text-emerald-700' : 'hover:bg-slate-50 text-slate-600'}`}
+                            className={`w-full flex items-center justify-between px-3 py-2 min-h-[38px] rounded-lg text-sm font-medium transition-colors ${isSelected ? 'bg-emerald-50 text-emerald-800' : 'hover:bg-slate-50 text-slate-700'}`}
                           >
                             {name}
-                            {isSelected && <Check size={14} className="text-emerald-600" />}
+                            {isSelected && <Check size={15} className="text-emerald-600" />}
                           </button>
                         );
                       })}
@@ -1720,9 +1740,9 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                               addAnalistaOutro();
                             }
                           }}
-                          className={`w-full flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-bold transition-colors ${formData.temAnalistaOutro ? 'bg-amber-50 text-amber-700' : 'hover:bg-slate-50 text-slate-500'}`}
+                          className={`w-full flex items-center gap-2 px-3 py-2 min-h-[38px] rounded-lg text-sm font-bold transition-colors ${formData.temAnalistaOutro ? 'bg-amber-50 text-amber-800' : 'hover:bg-slate-50 text-slate-600'}`}
                         >
-                          <Plus size={14} /> Inserir Manualmente (Outro)
+                          <Plus size={15} /> Inserir Manualmente (Outro)
                         </button>
                       </div>
                     </div>
@@ -1731,11 +1751,15 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
               </div>
 
               {formData.temAnalistaOutro && (
-                <div className="mt-4 p-4 bg-amber-50/50 rounded-2xl border border-amber-100 space-y-3">
+                <div className="mt-4 p-4 bg-amber-50/50 rounded-2xl border border-amber-200 space-y-3">
                   <div className="flex items-center justify-between">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-amber-600">Outros Analistas</label>
+                    <label className="text-xs font-bold uppercase tracking-wider text-amber-800">Outros Analistas</label>
                     {!readOnly && (
-                      <button onClick={addAnalistaOutro} className="text-amber-600 hover:text-amber-700 p-1">
+                      <button
+                        onClick={addAnalistaOutro}
+                        aria-label="Adicionar outro analista"
+                        className="min-w-[34px] min-h-[34px] flex items-center justify-center text-amber-700 hover:text-amber-900 rounded-lg hover:bg-amber-100/60"
+                      >
                         <Plus size={16} />
                       </button>
                     )}
@@ -1744,14 +1768,18 @@ const OficioForm: React.FC<OficioFormProps> = ({ onBack, initialData, readOnly: 
                     <div key={idx} className="flex gap-2">
                       <input
                         type="text"
-                        className="flex-1 px-4 py-2 bg-white border-2 border-amber-200 rounded-xl text-sm focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 font-bold text-slate-700 shadow-sm"
+                        className="flex-1 px-4 py-2 min-h-[42px] bg-white border-2 border-amber-200 rounded-xl text-sm focus:border-amber-500 focus:ring-4 focus:ring-amber-500/10 font-bold text-slate-800 shadow-sm"
                         placeholder="Nome do Analista / Cargo"
                         value={name}
                         onChange={(e) => handleAnalistaOutroChange(idx, e.target.value)}
                         disabled={readOnly}
                       />
                       {!readOnly && (
-                        <button onClick={() => removeAnalistaOutro(idx)} className="p-2 text-amber-400 hover:text-red-500">
+                        <button
+                          onClick={() => removeAnalistaOutro(idx)}
+                          aria-label="Remover analista"
+                          className="min-w-[38px] min-h-[38px] flex items-center justify-center text-amber-700 hover:text-red-600 rounded-lg hover:bg-red-50"
+                        >
                           <X size={16} />
                         </button>
                       )}

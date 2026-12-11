@@ -41,22 +41,22 @@ class ErrorBoundary extends React.Component<Props, State> {
               <AlertTriangle className="text-red-600" size={32} />
             </div>
             <h1 className="text-2xl font-black text-slate-900 mb-2">Ops! Algo deu errado</h1>
-            <p className="text-slate-500 mb-8 font-medium">
+            <p className="text-slate-600 text-sm sm:text-base mb-6 font-medium leading-relaxed">
               Ocorreu um erro inesperado no sistema. Nossa equipe técnica já foi notificada.
             </p>
             
-            <div className="bg-slate-50 rounded-xl p-4 mb-8 text-left overflow-hidden">
-              <p className="text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-2">Detalhes do Erro</p>
-              <p className="text-xs font-mono text-red-500 break-all">
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-6 text-left overflow-hidden">
+              <p className="text-xs font-mono font-bold text-slate-600 uppercase tracking-wider mb-1.5">Detalhes do Erro</p>
+              <p className="text-xs sm:text-sm font-mono text-red-700 break-all">
                 {(this as any).state.error?.message || 'Erro desconhecido'}
               </p>
             </div>
 
             <button
               onClick={this.handleReset}
-              className="w-full bg-slate-900 hover:bg-emerald-600 text-white font-bold py-4 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2"
+              className="w-full min-h-[44px] bg-slate-900 hover:bg-emerald-600 text-white font-bold text-sm py-3 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
             >
-              <RefreshCw size={20} /> Recarregar Sistema
+              <RefreshCw size={18} /> Recarregar Sistema
             </button>
           </div>
         </div>
