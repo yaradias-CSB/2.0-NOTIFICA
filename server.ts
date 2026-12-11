@@ -9,6 +9,10 @@ import {
   isAdministraConfigured,
 } from "./server/administraClient";
 import {
+  createAdministraEscritaRouter,
+  createRegistryEmpreendedorHandler,
+} from "./server/administraEscritaRouter";
+import {
   normalizeLookupText,
   paginateItems,
   searchBarragens,
@@ -1880,24 +1884,22 @@ function formatGmsString(part: { g?: string; m?: string; s?: string } | undefine
 const ADMINISTRA_WRITE_BLOCKED_MESSAGE =
   "Escritas na base do Administra estão temporariamente indisponíveis até a liberação da API oficial com validação híbrida. O cadastro/alteração no Administra não foi realizado.";
 
-app.post("/api/registry/empreendedores", requireRole(["Administrador", "Analista"]), async (req, res) => {
-  const authUser = getSessionIdentity(req);
-  if (!authUser) {
-    return res.status(401).json({
-      remoteEnabled: false,
-      synced: false,
-      error: "Usuário não autenticado.",
-    });
-  }
+app.post(
+  "/api/registry/empreendedores",
+  requireRole(["Administrador", "Analista"]),
+  createRegistryEmpreendedorHandler({
+    getSessionIdentity,
+    getAuthorDisplayName,
+  })
+);
 
-  return res.status(409).json({
-    remoteEnabled: false,
-    synced: false,
-    blocked: true,
-    code: "ADMINISTRA_WRITE_BLOCKED",
-    error: ADMINISTRA_WRITE_BLOCKED_MESSAGE,
-  });
-});
+app.use(
+  "/api/administra-escrita",
+  createAdministraEscritaRouter({
+    getSessionIdentity,
+    getAuthorDisplayName,
+  })
+);
 
 app.post("/api/registry/barragens", requireRole(["Administrador", "Analista"]), async (req, res) => {
   const authUser = getSessionIdentity(req);

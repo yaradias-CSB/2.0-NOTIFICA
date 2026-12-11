@@ -5,16 +5,30 @@ import http from "node:http";
 import { LocalAdministraRepository } from "../src/data/localAdministraRepository.ts";
 
 const { publicKey: TEST_PUBLIC_KEY, privateKey: TEST_PRIVATE_KEY } = crypto.generateKeyPairSync("ed25519");
+const { publicKey: TEST_WRITE_PUBLIC_KEY, privateKey: TEST_WRITE_PRIVATE_KEY } =
+  crypto.generateKeyPairSync("ed25519");
 const TEST_KEY_ID = "registry-test-s2s-key";
+const TEST_WRITE_KEY_ID = "notifica-ed25519-2026-write-01";
 const EXPECTED_EMPTY_BODY_SHA256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+
+function createMockServiceRoleJwt(): string {
+  const header = Buffer.from(JSON.stringify({ alg: "HS256", typ: "JWT" })).toString("base64url");
+  const payload = Buffer.from(JSON.stringify({ role: "service_role", iss: "supabase" })).toString("base64url");
+  return `${header}.${payload}.test-signature`;
+}
 
 process.env.NODE_ENV = "test";
 process.env.NOTIFICA_SUPABASE_URL = "https://notifica-test.supabase.co";
 process.env.NOTIFICA_SUPABASE_ANON_KEY = "test-anon-key-notifica-123456";
-process.env.NOTIFICA_SUPABASE_SERVICE_ROLE_KEY = "test-service-role-key-notifica-123456";
+process.env.NOTIFICA_SUPABASE_SERVICE_ROLE_KEY = createMockServiceRoleJwt();
 process.env.ADMINISTRA_API_URL = "https://administra-api.internal.test";
 process.env.ADMINISTRA_S2S_KEY_ID = TEST_KEY_ID;
 process.env.ADMINISTRA_S2S_PRIVATE_KEY_PEM = TEST_PRIVATE_KEY.export({
+  type: "pkcs8",
+  format: "pem",
+}).toString();
+process.env.NOTIFICA_S2S_KID = TEST_WRITE_KEY_ID;
+process.env.NOTIFICA_S2S_PRIVATE_KEY = TEST_WRITE_PRIVATE_KEY.export({
   type: "pkcs8",
   format: "pem",
 }).toString();
@@ -33,11 +47,25 @@ const originalFetch = globalThis.fetch;
 let registraWriteExternalCalls = 0;
 let registraReadExternalCalls = 0;
 let notificaDocWriteCalls = 0;
+let administraOperacoesCalls: Array<{
+  bodyText: string;
+  body: Record<string, any>;
+  consumerUserId: string;
+  keyId: string;
+  hasScope: boolean;
+  hasAuth: boolean;
+  hasConsumerRole: boolean;
+}> = [];
+let outboxRows = new Map<string, Record<string, any>>();
+let mockAdministraOperacoesMode: "201" | "403_policy" = "201";
 
 function resetCounters() {
   registraWriteExternalCalls = 0;
   registraReadExternalCalls = 0;
   notificaDocWriteCalls = 0;
+  administraOperacoesCalls = [];
+  outboxRows = new Map();
+  mockAdministraOperacoesMode = "201";
 }
 
 function installMockFetch(baseServerUrl: string) {
@@ -89,6 +117,80 @@ function installMockFetch(baseServerUrl: string) {
         const body = typeof init?.body === "string" ? JSON.parse(init.body) : {};
         return new Response(JSON.stringify([{ id: body.id || "parecer-1", ...body }]), { status: 201 });
       }
+
+      if (url.pathname === "/rest/v1/administra_operacoes_outbox") {
+        if (method === "GET") {
+          const keyFilter = url.searchParams.get("idempotency_key");
+          const idFilter = url.searchParams.get("id");
+          let found: Record<string, any> | null = null;
+          if (keyFilter?.startsWith("eq.")) {
+            const targetKey = keyFilter.slice(3);
+            for (const row of outboxRows.values()) {
+              if (row.idempotency_key === targetKey) {
+                found = row;
+                break;
+              }
+            }
+          } else if (idFilter?.startsWith("eq.")) {
+            found = outboxRows.get(idFilter.slice(3)) ?? null;
+          }
+          const accept = headers.get("Accept") || "";
+          if (accept.includes("application/vnd.pgrst.object+json")) {
+            return new Response(JSON.stringify(found), {
+              status: 200,
+              headers: { "Content-Type": "application/json" },
+            });
+          }
+          return new Response(JSON.stringify(found ? [found] : []), {
+            status: 200,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+
+        if (method === "POST") {
+          const raw = typeof init?.body === "string" ? JSON.parse(init.body) : {};
+          const nowIso = new Date().toISOString();
+          const row = {
+            ...raw,
+            id: raw.id || crypto.randomUUID(),
+            created_at: nowIso,
+            updated_at: nowIso,
+          };
+          outboxRows.set(row.id, row);
+          const accept = headers.get("Accept") || "";
+          return new Response(
+            JSON.stringify(accept.includes("application/vnd.pgrst.object+json") ? row : [row]),
+            { status: 201, headers: { "Content-Type": "application/json" } }
+          );
+        }
+
+        if (method === "PATCH") {
+          const idFilter = url.searchParams.get("id");
+          const targetId = idFilter?.startsWith("eq.") ? idFilter.slice(3) : "";
+          const current = outboxRows.get(targetId);
+          if (!current) {
+            return new Response(JSON.stringify([]), {
+              status: 200,
+              headers: { "Content-Type": "application/json" },
+            });
+          }
+          const expectedEstado = url.searchParams.get("estado");
+          if (expectedEstado?.startsWith("eq.") && current.estado !== expectedEstado.slice(3)) {
+            return new Response(JSON.stringify([]), {
+              status: 200,
+              headers: { "Content-Type": "application/json" },
+            });
+          }
+          const patch = typeof init?.body === "string" ? JSON.parse(init.body) : {};
+          const updated = { ...current, ...patch, updated_at: new Date().toISOString() };
+          outboxRows.set(targetId, updated);
+          const accept = headers.get("Accept") || "";
+          return new Response(
+            JSON.stringify(accept.includes("application/vnd.pgrst.object+json") ? updated : [updated]),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          );
+        }
+      }
     }
 
     if (url.hostname.includes("supabase.co") && url.origin !== "https://notifica-test.supabase.co") {
@@ -97,6 +199,82 @@ function installMockFetch(baseServerUrl: string) {
     }
 
     if (url.origin === "https://administra-api.internal.test") {
+      if (method === "POST" && url.pathname === "/api/v2/operacoes") {
+        const bodyText = typeof init?.body === "string" ? init.body : "";
+        const bodySha = crypto.createHash("sha256").update(bodyText, "utf8").digest("hex");
+        const contentTypeNormalized = (headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+        const keyId = headers.get("x-s2s-key-id") || "";
+        const timestamp = headers.get("x-s2s-timestamp") || "";
+        const jti = headers.get("x-s2s-jti") || "";
+        const consumerUserId = headers.get("x-consumer-user-id") || "";
+        const sig = headers.get("x-s2s-signature") || "";
+
+        const canonicalMsg =
+          `S2S-V2\n` +
+          `POST\n` +
+          `/api/v2/operacoes\n` +
+          `\n` +
+          `${contentTypeNormalized}\n` +
+          `${bodySha}\n` +
+          `${TEST_WRITE_KEY_ID}\n` +
+          `${timestamp}\n` +
+          `${jti}\n` +
+          `${consumerUserId}|`;
+
+        const verified =
+          !headers.has("Authorization") &&
+          !headers.has("x-consumer-role") &&
+          !headers.has("x-s2s-scope") &&
+          keyId === TEST_WRITE_KEY_ID &&
+          (headers.get("x-s2s-body-sha256") || "") === bodySha &&
+          Boolean(consumerUserId) &&
+          Boolean(sig) &&
+          crypto.verify(
+            null,
+            Buffer.from(canonicalMsg, "utf8"),
+            TEST_WRITE_PUBLIC_KEY,
+            Buffer.from(sig, "base64url")
+          );
+
+        if (!verified) {
+          return new Response(JSON.stringify({ ok: false, code: "INVALID_SIGNATURE" }), {
+            status: 401,
+            headers: { "Content-Type": "application/json" },
+          });
+        }
+
+        const parsedBody = JSON.parse(bodyText) as Record<string, any>;
+        administraOperacoesCalls.push({
+          bodyText,
+          body: parsedBody,
+          consumerUserId,
+          keyId,
+          hasScope: headers.has("x-s2s-scope"),
+          hasAuth: headers.has("Authorization"),
+          hasConsumerRole: headers.has("x-consumer-role"),
+        });
+
+        if (mockAdministraOperacoesMode === "403_policy") {
+          return new Response(
+            JSON.stringify({
+              ok: false,
+              code: "POLICY_NOT_FOUND",
+              message: "Política S2S de escrita não encontrada.",
+            }),
+            { status: 403, headers: { "Content-Type": "application/json" } }
+          );
+        }
+
+        return new Response(
+          JSON.stringify({
+            ok: true,
+            codigo: "EMPREENDEDOR_CRIADO",
+            entidade_id: "emp-adm-created-1",
+          }),
+          { status: 201, headers: { "Content-Type": "application/json" } }
+        );
+      }
+
       if (method !== "GET") {
         registraWriteExternalCalls += 1;
         return new Response(JSON.stringify({ error: "External write should not be called" }), { status: 500 });
@@ -209,15 +387,77 @@ test.beforeEach(() => {
   resetCounters();
 });
 
-test("Rotas de escrita e exclusão no Administra retornam 409 sem fazer requisição externa (e respeitam 401/403)", async () => {
-  const postRoutes = [
-    { path: "/api/registry/empreendedores", body: { nome: "Empresa X", cpfCnpj: "12345678000199" } },
+test("POST /api/registry/empreendedores usa S2S-V2 + outbox (derivando sessão no servidor) e demais operações não liberadas seguem 409", async () => {
+  // 1. Auth & RBAC na rota de empreendedores
+  const unauthEmp = await originalFetch(`${baseUrl}/api/registry/empreendedores`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id: "emp-local-1", nome: "Empresa X Ltda", cpfCnpj: "11.222.333/0001-81" }),
+  });
+  assert.equal(unauthEmp.status, 401);
+
+  const viewerEmp = await originalFetch(`${baseUrl}/api/registry/empreendedores`, {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer token-viewer",
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ id: "emp-local-1", nome: "Empresa X Ltda", cpfCnpj: "11.222.333/0001-81" }),
+  });
+  assert.equal(viewerEmp.status, 403);
+
+  // 2. Analista envia cadastro com campos de autoria forjados -> servidor ignora autoria do cliente e assina com NOTIFICA_S2S_KID
+  const empRes = await originalFetch(`${baseUrl}/api/registry/empreendedores`, {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer token-analyst",
+      "Content-Type": "application/json",
+      "x-consumer-user-id": "99999999-9999-4999-8999-999999999999",
+    },
+    body: JSON.stringify({
+      id: "emp-notifica-ref-01",
+      nome: "Empresa X Ltda",
+      tipoPessoa: "CNPJ",
+      cpfCnpj: "11.222.333/0001-81",
+      cpfCnpjNormalizado: "11222333000181",
+      uf: "mt",
+      municipio: "Cuiabá",
+      createdByAnalyst: "Falsificado",
+      solicitanteUserId: "99999999-9999-4999-8999-999999999999",
+      autorOrigem: { usuario: "forged", matricula: "FORGED-123" },
+      sourceSystem: "NOTIFICA",
+    }),
+  });
+  assert.equal(empRes.status, 201);
+  const empPayload = (await empRes.json()) as Record<string, any>;
+  assert.equal(empPayload.ok, true);
+  assert.equal(empPayload.synced, true);
+  assert.equal(empPayload.estado, "concluida");
+  assert.equal(empPayload.entidadeIdRetorno, "emp-adm-created-1");
+  assert.equal(empPayload.outbox.solicitante_user_id, ANALYST_ID);
+  assert.equal(empPayload.outbox.solicitante_matricula, null);
+  assert.equal(empPayload.item.id, "emp-adm-created-1");
+  assert.equal(empPayload.item.createdByAnalyst, "Analista Silva");
+  assert.equal(administraOperacoesCalls.length, 1);
+  assert.equal(administraOperacoesCalls[0].consumerUserId, ANALYST_ID);
+  assert.equal(administraOperacoesCalls[0].keyId, TEST_WRITE_KEY_ID);
+  assert.equal(administraOperacoesCalls[0].hasAuth, false);
+  assert.equal(administraOperacoesCalls[0].hasScope, false);
+  assert.equal(administraOperacoesCalls[0].hasConsumerRole, false);
+  assert.deepEqual(administraOperacoesCalls[0].body.autorOrigem, { usuario: ANALYST_ID });
+  assert.equal("matricula" in administraOperacoesCalls[0].body.autorOrigem, false);
+  assert.equal("tipo_pessoa" in administraOperacoesCalls[0].body.dados, false);
+  assert.equal(administraOperacoesCalls[0].body.dados.cpf_cnpj, "11222333000181");
+  assert.equal(administraOperacoesCalls[0].body.dados.uf, "MT");
+
+  // 3. Barragem, RT, link-art e DELETE permanecem bloqueados com 409 sem requisição externa
+  const blockedPostRoutes = [
     { path: "/api/registry/barragens", body: { nomeBarragem: "Barragem Y", municipio: "Cuiabá" } },
     { path: "/api/registry/rts", body: { nome: "RT Z", registroProfissional: "CREA 999" } },
     { path: "/api/registry/rts/link-art", body: { rtNome: "RT Z", art: "ART-2026-001" } },
   ];
 
-  for (const route of postRoutes) {
+  for (const route of blockedPostRoutes) {
     const unauth = await originalFetch(`${baseUrl}${route.path}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -365,7 +605,7 @@ test("Gravação de documentos próprios do Notifica permanece funcionando sem b
   assert.equal(notificaDocWriteCalls, 1);
 });
 
-test("LocalAdministraRepository falha explicitamente no 409 e não simula persistência em localStorage", async () => {
+test("LocalAdministraRepository sincroniza empreendedor no Administra e falha explicitamente para operações bloqueadas ou política pendente sem corromper localStorage", async () => {
   const storageMap = new Map<string, string>();
   const mockLocalStorage = {
     getItem: (k: string) => storageMap.get(k) ?? null,
@@ -416,20 +656,36 @@ test("LocalAdministraRepository falha explicitamente no 409 e não simula persis
   const repo = new LocalAdministraRepository(clientFetch);
 
   try {
+    // 1. Quando política ainda não está ativa no Administra, falha explicitamente e mantém localStorage intacto
+    mockAdministraOperacoesMode = "403_policy";
     await assert.rejects(
       () =>
         repo.saveEmpreendedor({
-          nome: "Novo Empreendedor",
-          tipoPessoa: "CPF",
-          cpfCnpj: "98765432100",
+          nome: "Empreendedor Pendente Política",
+          tipoPessoa: "CNPJ",
+          cpfCnpj: "11.222.333/0001-81",
           sourceSystem: "NOTIFICA",
         }),
-      /temporariamente indisponíveis|não foi realizado/i
+      /Política/i
     );
-    const savedEmps = JSON.parse(storageMap.get("administra_barragens_empreendedores") || "[]");
-    assert.equal(savedEmps.length, 1);
-    assert.equal(savedEmps[0].id, "emp-notifica-1");
+    const afterPendingEmps = JSON.parse(storageMap.get("administra_barragens_empreendedores") || "[]");
+    assert.equal(afterPendingEmps.length, 1);
+    assert.equal(afterPendingEmps[0].id, "emp-notifica-1");
 
+    // 2. Quando Administra aceita (201), sincroniza empreendedor retornando ID remoto
+    mockAdministraOperacoesMode = "201";
+    const savedEmp = await repo.saveEmpreendedor({
+      nome: "Novo Empreendedor Válido Ltda",
+      tipoPessoa: "CNPJ",
+      cpfCnpj: "11.222.333/0001-81",
+      sourceSystem: "NOTIFICA",
+    });
+    assert.equal(savedEmp.id, "emp-adm-created-1");
+    assert.equal(savedEmp.cpfCnpjNormalizado, "11222333000181");
+    const savedEmps = JSON.parse(storageMap.get("administra_barragens_empreendedores") || "[]");
+    assert.equal(savedEmps.length, 2);
+
+    // 3. Demais operações continuam bloqueadas explicitamente com 409 sem persistência falsa
     await assert.rejects(
       () =>
         repo.saveBarragem({
@@ -469,7 +725,7 @@ test("LocalAdministraRepository falha explicitamente no 409 e não simula persis
     );
     assert.equal(
       JSON.parse(storageMap.get("administra_barragens_empreendedores") || "[]").length,
-      1
+      2
     );
   } finally {
     if (prevWindow === undefined) {
