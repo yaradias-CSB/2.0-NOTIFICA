@@ -6,6 +6,7 @@ import {
   ChevronRight,
   Clock,
   Edit3,
+  FileCheck2,
   FileText,
   HardHat,
   Info,
@@ -18,7 +19,6 @@ import {
   Send,
   ShieldAlert,
   Trash2,
-  UserCheck,
 } from 'lucide-react';
 import {
   fetchCadastroSolicitacoes,
@@ -106,19 +106,41 @@ function getEntityKindLabel(kind: CadastroEntityKind): string {
   }
 }
 
-function getSourceLabel(fonte: AnyCadastroView['fonteOficial']): string {
-  switch (fonte) {
-    case 'ADMINISTRA':
-      return 'Administra (Oficial)';
-    case 'DERIVADO_ADMINISTRA':
-      return 'Derivado do Administra';
-    case 'DERIVADO_NOTIFICA':
-      return 'Derivado de documentos/integrações';
-    case 'CLASSIFICA':
-      return 'Classifica CSB';
-    case 'FISCALIZA':
-      return 'Fiscaliza CSB';
+function getSourceCategoryInfo(fonte: AnyCadastroView['fonteOficial']): {
+  isOfficial: boolean;
+  badgeLabel: string;
+  originLabel: string;
+  badgeClass: string;
+  description: string;
+} {
+  if (fonte === 'ADMINISTRA') {
+    return {
+      isOfficial: true,
+      badgeLabel: 'Cadastro oficial (Administra)',
+      originLabel: 'Base oficial do Administra',
+      badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+      description: 'Registro consultado diretamente na base oficial do Administra.',
+    };
   }
+
+  const originBySource: Record<
+    Exclude<AnyCadastroView['fonteOficial'], 'ADMINISTRA'>,
+    string
+  > = {
+    DERIVADO_ADMINISTRA: 'Derivada de dados vinculados ao Administra',
+    DERIVADO_NOTIFICA: 'Derivada de documentos do Notifica',
+    CLASSIFICA: 'Derivada de registros do Classifica',
+    FISCALIZA: 'Derivada de registros do Fiscaliza',
+  };
+
+  return {
+    isOfficial: false,
+    badgeLabel: 'Referência derivada',
+    originLabel: originBySource[fonte],
+    badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+    description:
+      'Referência consolidada a partir de documentos ou registros relacionados, não constituindo consulta direta ao cadastro oficial do Administra.',
+  };
 }
 
 function getSolicitacaoStatusLabel(status: SolicitacaoLifecycleStatus): string {
@@ -144,6 +166,54 @@ function getSolicitacaoStatusTextClass(status: SolicitacaoLifecycleStatus): stri
       return 'text-amber-700';
     default:
       return 'text-slate-700';
+  }
+}
+
+function getSubmissionReceiptStatusInfo(estado: string): {
+  label: string;
+  badgeClass: string;
+  helper?: string;
+} {
+  switch (estado) {
+    case 'concluida':
+      return {
+        label: 'Envio concluído',
+        badgeClass: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+      };
+    case 'aguardando_aprovacao':
+      return {
+        label: 'Aguardando aprovação',
+        badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+      };
+    case 'pendente':
+    case 'processando':
+      return {
+        label: 'Em processamento',
+        badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+      };
+    case 'erro_temporario':
+      return {
+        label: 'Aguardando reenvio',
+        badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+        helper: 'O envio não foi concluído no momento e aguarda nova tentativa.',
+      };
+    case 'conflito':
+      return {
+        label: 'Conflito de cadastro',
+        badgeClass: 'bg-rose-50 text-rose-800 border-rose-200',
+        helper: 'Já existe registro correspondente ou divergente no destino.',
+      };
+    case 'rejeitada':
+      return {
+        label: 'Não aceito',
+        badgeClass: 'bg-rose-50 text-rose-800 border-rose-200',
+        helper: 'Os dados informados não foram aceitos no envio.',
+      };
+    default:
+      return {
+        label: 'Registrado',
+        badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+      };
   }
 }
 
@@ -190,7 +260,7 @@ export const MesaCadastrosSection: React.FC = () => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [actionMode, setActionMode] = useState<'detalhes' | 'alteracao' | 'exclusao'>('detalhes');
 
-  // Form states for alteration/deletion requests
+  // Form states (rendered only when backend capacidades enable official alteration/deletion)
   const [draftFields, setDraftFields] = useState<Record<string, string>>({});
   const [alteracaoJustificativa, setAlteracaoJustificativa] = useState('');
   const [exclusaoJustificativa, setExclusaoJustificativa] = useState('');
@@ -214,12 +284,8 @@ export const MesaCadastrosSection: React.FC = () => {
         q: debouncedQuery,
       });
       setDataset(res);
-    } catch (err) {
-      setErrorMsg(
-        err instanceof Error
-          ? err.message
-          : 'Erro ao consultar cadastros do ecossistema.'
-      );
+    } catch {
+      setErrorMsg('Não foi possível carregar os cadastros no momento. Tente novamente.');
     } finally {
       setLoading(false);
     }
@@ -231,12 +297,8 @@ export const MesaCadastrosSection: React.FC = () => {
     try {
       const res = await fetchCadastroSolicitacoes();
       setSolicitacoes(res);
-    } catch (err) {
-      setSolicitacoesError(
-        err instanceof Error
-          ? err.message
-          : 'Erro ao consultar acompanhamento de solicitações.'
-      );
+    } catch {
+      setSolicitacoesError('Não foi possível consultar as informações de envio no momento.');
     } finally {
       setSolicitacoesLoading(false);
     }
@@ -288,7 +350,10 @@ export const MesaCadastrosSection: React.FC = () => {
     [currentList, selectedId]
   );
 
-  // Sync draft form fields whenever selected record changes
+  const alteracaoHabilitada = Boolean(dataset?.capacidades.solicitacaoAlteracaoHabilitada);
+  const exclusaoHabilitada = Boolean(dataset?.capacidades.solicitacaoExclusaoHabilitada);
+
+  // Sync draft form fields whenever selected record or enabled capabilities change
   useEffect(() => {
     if (selectedRecord) {
       setDraftFields({ ...selectedRecord.camposEditable });
@@ -299,7 +364,7 @@ export const MesaCadastrosSection: React.FC = () => {
     setExclusaoJustificativa('');
     setSubmitResult(null);
     setActionMode('detalhes');
-  }, [selectedRecord?.id, selectedRecord?.tipoCadastro]);
+  }, [selectedRecord?.id, selectedRecord?.tipoCadastro, alteracaoHabilitada, exclusaoHabilitada]);
 
   const proposedDiff = useMemo(() => {
     if (!selectedRecord) return [];
@@ -321,7 +386,7 @@ export const MesaCadastrosSection: React.FC = () => {
 
   const handleSubmitAlteracao = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedRecord) return;
+    if (!selectedRecord || !alteracaoHabilitada) return;
     setSubmitting(true);
     setSubmitResult(null);
     try {
@@ -343,7 +408,7 @@ export const MesaCadastrosSection: React.FC = () => {
 
   const handleSubmitExclusao = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedRecord || selectedRecord.vinculos.vinculado) return;
+    if (!selectedRecord || !exclusaoHabilitada || selectedRecord.vinculos.vinculado) return;
     setSubmitting(true);
     setSubmitResult(null);
     try {
@@ -359,20 +424,27 @@ export const MesaCadastrosSection: React.FC = () => {
   };
 
   const canRequest = Boolean(dataset?.usuario.podeSolicitarAlteracaoOuExclusao);
+  const selectedSourceInfo = selectedRecord
+    ? getSourceCategoryInfo(selectedRecord.fonteOficial)
+    : null;
 
   return (
     <div className="space-y-4">
       {/* Governance & Source Notice */}
       <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="space-y-1">
+        <div className="space-y-1.5">
           <div className="flex items-center gap-2 text-slate-900">
             <Info size={16} className="text-slate-600 shrink-0" />
             <h3 className="text-sm font-black tracking-tight">
-              Cadastros do ecossistema — Fonte oficial: Administra
+              Cadastros do ecossistema
             </h3>
           </div>
           <p className="text-xs text-slate-600 leading-relaxed">
-            Consulta vinculada aos processos e documentos acessíveis na sua sessão. Barragens são lidas diretamente do Administra; empreendedores, empreendimentos e responsáveis técnicos agregam referências do ecossistema enquanto os endpoints dedicados de leitura e revisão no Administra estão pendentes de habilitação. Alteração direta e exclusão física são bloqueadas.
+            O Administra é a fonte oficial dos cadastros. Barragens exibidas como{' '}
+            <span className="font-semibold text-emerald-800">Cadastro oficial (Administra)</span>{' '}
+            vêm diretamente da base oficial; os demais registros são exibidos como{' '}
+            <span className="font-semibold text-slate-800">Referência derivada</span>{' '}
+            de documentos e sistemas integrados. Alterações e exclusões diretas não são feitas por este painel.
           </p>
         </div>
 
@@ -492,7 +564,7 @@ export const MesaCadastrosSection: React.FC = () => {
           <div className="flex items-center gap-2 text-[11px] text-slate-600 pt-1">
             <Lock size={13} className="text-slate-500 shrink-0" />
             <span>
-              Perfil Visualizador: CPF/CNPJ mascarado no servidor e envio de solicitações de alteração ou exclusão restrito a Analista/Administrador.
+              Perfil Visualizador: dados sensíveis de CPF/CNPJ permanecem mascarados nesta visualização.
             </span>
           </div>
         )}
@@ -525,7 +597,7 @@ export const MesaCadastrosSection: React.FC = () => {
           {loading ? (
             <div className="p-8 text-center text-xs text-slate-500 flex items-center justify-center gap-2">
               <Loader2 size={15} className="animate-spin text-slate-500" />
-              <span>Consultando cadastros no servidor...</span>
+              <span>Consultando cadastros...</span>
             </div>
           ) : paged.items.length === 0 ? (
             <div className="p-8 text-center space-y-1.5">
@@ -540,6 +612,7 @@ export const MesaCadastrosSection: React.FC = () => {
             <div className="divide-y divide-slate-200">
               {paged.items.map((item) => {
                 const isSelected = selectedRecord?.id === item.id;
+                const sourceInfo = getSourceCategoryInfo(item.fonteOficial);
                 return (
                   <button
                     key={item.id}
@@ -550,7 +623,7 @@ export const MesaCadastrosSection: React.FC = () => {
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0 space-y-1">
+                      <div className="min-w-0 space-y-1.5">
                         <div className="flex items-center gap-2">
                           {renderEntityIcon(item.tipoCadastro)}
                           <span
@@ -566,13 +639,19 @@ export const MesaCadastrosSection: React.FC = () => {
                             {item.subtitulo}
                           </p>
                         )}
-                        <p className="text-[11px] text-slate-500 tabular-nums">
-                          Fonte: {getSourceLabel(item.fonteOficial)} ·{' '}
-                          {item.processosRelacionados.length > 0
-                            ? `${item.processosRelacionados.length} processo(s)`
-                            : 'Sem processo associado'}{' '}
-                          · {item.documentosRelacionadosCount} doc(s)
-                        </p>
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] text-slate-500 tabular-nums">
+                          <span
+                            className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold ${sourceInfo.badgeClass}`}
+                          >
+                            {sourceInfo.badgeLabel}
+                          </span>
+                          <span>
+                            {item.processosRelacionados.length > 0
+                              ? `${item.processosRelacionados.length} processo(s)`
+                              : 'Sem processo associado'}{' '}
+                            · {item.documentosRelacionadosCount} doc(s)
+                          </span>
+                        </div>
                       </div>
 
                       <div className="shrink-0 text-right space-y-0.5">
@@ -585,7 +664,7 @@ export const MesaCadastrosSection: React.FC = () => {
                         >
                           {item.vinculos.vinculado
                             ? `Vinculado (${item.vinculos.motivos.length})`
-                            : 'Sem vínculo local'}
+                            : 'Sem vínculo identificado'}
                         </p>
                         {item.vinculoComUsuario && (
                           <p className="text-[10px] font-medium text-slate-500">
@@ -630,86 +709,101 @@ export const MesaCadastrosSection: React.FC = () => {
 
         {/* Right Detail & Requests Panel */}
         <div className="xl:col-span-6 space-y-4">
-          {!selectedRecord ? (
+          {!selectedRecord || !selectedSourceInfo ? (
             <div className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-500">
-              Selecione um cadastro na lista para visualizar dados detalhados, vínculos e opções de solicitação.
+              Selecione um cadastro na lista para visualizar dados detalhados e vínculos identificados.
             </div>
           ) : (
             <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
               {/* Record Header */}
-              <div className="p-4 sm:p-5 border-b border-slate-200 space-y-2">
+              <div className="p-4 sm:p-5 border-b border-slate-200 space-y-2.5">
                 <div className="flex flex-wrap items-start justify-between gap-2">
-                  <div className="space-y-1 min-w-0">
-                    <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                      {getEntityKindLabel(selectedRecord.tipoCadastro)} ·{' '}
-                      {getSourceLabel(selectedRecord.fonteOficial)}
-                    </p>
+                  <div className="space-y-1.5 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        {getEntityKindLabel(selectedRecord.tipoCadastro)}
+                      </span>
+                      <span
+                        className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[10px] font-bold ${selectedSourceInfo.badgeClass}`}
+                      >
+                        {selectedSourceInfo.badgeLabel}
+                      </span>
+                    </div>
                     <h4 className="text-base font-black text-slate-900 break-words">
                       {selectedRecord.titulo}
                     </h4>
+                    <p className="text-[11px] text-slate-600">
+                      Origem: {selectedSourceInfo.originLabel}. {selectedSourceInfo.description}
+                    </p>
                   </div>
                   <span className="text-[11px] font-mono text-slate-500 tabular-nums">
                     ID: {selectedRecord.id}
                   </span>
                 </div>
 
-                {/* Action Mode Segmented Tabs */}
-                <div
-                  className="inline-flex flex-wrap rounded-lg border border-slate-200 bg-slate-100 p-1 gap-1 pt-1"
-                  role="tablist"
-                  aria-label="Ações do registro"
-                >
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={actionMode === 'detalhes'}
-                    onClick={() => {
-                      setActionMode('detalhes');
-                      setSubmitResult(null);
-                    }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 ${
-                      actionMode === 'detalhes'
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
+                {/* Action tabs only appear when official alteration/deletion support exists */}
+                {(alteracaoHabilitada || exclusaoHabilitada) && (
+                  <div
+                    className="inline-flex flex-wrap rounded-lg border border-slate-200 bg-slate-100 p-1 gap-1 pt-1"
+                    role="tablist"
+                    aria-label="Ações do registro"
                   >
-                    Dados e vínculos
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={actionMode === 'alteracao'}
-                    onClick={() => {
-                      setActionMode('alteracao');
-                      setSubmitResult(null);
-                    }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
-                      actionMode === 'alteracao'
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    <Edit3 size={13} />
-                    <span>Solicitar alteração</span>
-                  </button>
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={actionMode === 'exclusao'}
-                    onClick={() => {
-                      setActionMode('exclusao');
-                      setSubmitResult(null);
-                    }}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
-                      actionMode === 'exclusao'
-                        ? 'bg-white text-slate-900 shadow-xs'
-                        : 'text-slate-600 hover:text-slate-900'
-                    }`}
-                  >
-                    <Trash2 size={13} />
-                    <span>Solicitar exclusão</span>
-                  </button>
-                </div>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={actionMode === 'detalhes'}
+                      onClick={() => {
+                        setActionMode('detalhes');
+                        setSubmitResult(null);
+                      }}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 ${
+                        actionMode === 'detalhes'
+                          ? 'bg-white text-slate-900 shadow-xs'
+                          : 'text-slate-600 hover:text-slate-900'
+                      }`}
+                    >
+                      Dados e vínculos
+                    </button>
+                    {alteracaoHabilitada && (
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={actionMode === 'alteracao'}
+                        onClick={() => {
+                          setActionMode('alteracao');
+                          setSubmitResult(null);
+                        }}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
+                          actionMode === 'alteracao'
+                            ? 'bg-white text-slate-900 shadow-xs'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        <Edit3 size={13} />
+                        <span>Solicitar alteração</span>
+                      </button>
+                    )}
+                    {exclusaoHabilitada && (
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={actionMode === 'exclusao'}
+                        onClick={() => {
+                          setActionMode('exclusao');
+                          setSubmitResult(null);
+                        }}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${
+                          actionMode === 'exclusao'
+                            ? 'bg-white text-slate-900 shadow-xs'
+                            : 'text-slate-600 hover:text-slate-900'
+                        }`}
+                      >
+                        <Trash2 size={13} />
+                        <span>Solicitar exclusão</span>
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Tab 1: Details & Links */}
@@ -758,12 +852,12 @@ export const MesaCadastrosSection: React.FC = () => {
                     )}
                   </div>
 
-                  {/* Server-side Links Assessment */}
+                  {/* Links Assessment */}
                   <div className="p-4 sm:p-5 space-y-2.5 bg-slate-50/70">
                     <div className="flex items-center justify-between gap-2">
                       <h5 className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
                         <Link2 size={14} className="text-slate-600" />
-                        <span>Verificação de vínculos no servidor</span>
+                        <span>Vínculos identificados</span>
                       </h5>
                       <span
                         className={`text-xs font-bold ${
@@ -774,7 +868,7 @@ export const MesaCadastrosSection: React.FC = () => {
                       >
                         {selectedRecord.vinculos.vinculado
                           ? 'Registro vinculado'
-                          : 'Sem vínculo detectado'}
+                          : 'Sem vínculo identificado'}
                       </span>
                     </div>
 
@@ -799,19 +893,31 @@ export const MesaCadastrosSection: React.FC = () => {
                       </ul>
                     ) : (
                       <p className="text-xs text-slate-600">
-                        Nenhum vínculo ativo localizado entre barragens, RTs/ARTs, processos ou documentos consultados.
+                        Nenhum vínculo ativo foi localizado entre barragens, responsáveis técnicos, processos ou documentos consultados.
                       </p>
                     )}
 
                     <p className="text-[11px] text-slate-500 leading-relaxed">
-                      {selectedRecord.vinculos.observacaoVerificacao}
+                      Registros com vínculos ativos não podem ser excluídos diretamente.
                     </p>
                   </div>
+
+                  {/* Honest, non-technical unavailability message when alteration/deletion is not yet supported */}
+                  {(!alteracaoHabilitada || !exclusaoHabilitada) && (
+                    <div className="p-4 sm:p-5 bg-slate-50/40">
+                      <div className="bg-white border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 flex items-start gap-2.5">
+                        <Info size={15} className="text-slate-500 shrink-0 mt-0.5" />
+                        <p className="leading-relaxed">
+                          As solicitações de alteração e exclusão cadastral ainda não estão disponíveis neste painel porque dependem de habilitação no fluxo oficial do Administra.
+                        </p>
+                      </div>
+                    </div>
+                  )}
                 </div>
               )}
 
-              {/* Tab 2: Request Alteration */}
-              {actionMode === 'alteracao' && (
+              {/* Tab 2: Request Alteration (only rendered if official support is enabled) */}
+              {actionMode === 'alteracao' && alteracaoHabilitada && (
                 <div className="p-4 sm:p-5 space-y-4">
                   {!canRequest ? (
                     <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 flex items-start gap-2">
@@ -822,15 +928,6 @@ export const MesaCadastrosSection: React.FC = () => {
                     </div>
                   ) : (
                     <form onSubmit={handleSubmitAlteracao} className="space-y-4">
-                      <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 space-y-1">
-                        <p className="font-bold">
-                          Fluxo oficial de alteração cadastral no Administra
-                        </p>
-                        <p className="text-[11px] leading-relaxed">
-                          O envio abaixo valida campos e autoria no servidor do Notifica. Atualmente o contrato S2S-V2 do Administra habilita somente <span className="font-mono">cadastrar_empreendedor</span>; operações de alteração ainda exigem habilitação oficial no Administra e tabela de solicitações.
-                        </p>
-                      </div>
-
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {Object.keys(selectedRecord.camposEditable).map((field) => (
                           <div key={field} className="space-y-1">
@@ -892,7 +989,7 @@ export const MesaCadastrosSection: React.FC = () => {
                           rows={3}
                           value={alteracaoJustificativa}
                           onChange={(e) => setAlteracaoJustificativa(e.target.value)}
-                          placeholder="Descreva a motivação técnica ou documental para corrigir este cadastro no Administra..."
+                          placeholder="Descreva a motivação técnica ou documental para corrigir este cadastro..."
                           className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs text-slate-900 outline-none focus:border-slate-500"
                         />
                       </div>
@@ -922,15 +1019,15 @@ export const MesaCadastrosSection: React.FC = () => {
                 </div>
               )}
 
-              {/* Tab 3: Request Deletion */}
-              {actionMode === 'exclusao' && (
+              {/* Tab 3: Request Deletion (only rendered if official support is enabled) */}
+              {actionMode === 'exclusao' && exclusaoHabilitada && (
                 <div className="p-4 sm:p-5 space-y-4">
                   <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 space-y-1">
                     <p className="font-bold text-slate-900">
-                      Exclusão controlada (sem exclusão física no Administra)
+                      Exclusão controlada para análise
                     </p>
                     <p className="text-[11px] leading-relaxed">
-                      Solicitar exclusão não apaga o registro diretamente. Quando elegível, o registro permanece ativo no Administra até análise e aprovação pelo fluxo oficial. Registros vinculados são bloqueados pelo servidor.
+                      Solicitar exclusão não apaga o registro diretamente. O cadastro permanece ativo no Administra até a análise e aprovação pelo fluxo oficial.
                     </p>
                   </div>
 
@@ -940,7 +1037,7 @@ export const MesaCadastrosSection: React.FC = () => {
                         <ShieldAlert size={16} className="text-rose-600 shrink-0 mt-0.5" />
                         <div className="space-y-1">
                           <p className="font-bold">
-                            Solicitação de exclusão bloqueada por vínculo existente
+                            Solicitação de exclusão indisponível por vínculo existente
                           </p>
                           <p>{selectedRecord.exclusaoMotivoBloqueio}</p>
                         </div>
@@ -970,10 +1067,6 @@ export const MesaCadastrosSection: React.FC = () => {
                     </div>
                   ) : (
                     <form onSubmit={handleSubmitExclusao} className="space-y-3">
-                      <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-3 text-[11px] text-amber-900">
-                        Nenhum vínculo foi identificado nos dados consultados pelo Notifica. Ainda assim, o pedido oficial de exclusão aguarda habilitação da operação no Administra e verificação integral de vínculos na base oficial.
-                      </div>
-
                       <div className="space-y-1">
                         <label
                           htmlFor="exclusao-justificativa"
@@ -986,7 +1079,7 @@ export const MesaCadastrosSection: React.FC = () => {
                           rows={3}
                           value={exclusaoJustificativa}
                           onChange={(e) => setExclusaoJustificativa(e.target.value)}
-                          placeholder="Explique por que o registro deve passar pela análise oficial de inativação/exclusão..."
+                          placeholder="Explique por que o registro deve passar pela análise oficial de exclusão..."
                           className="w-full px-3 py-2 rounded-lg border border-slate-200 text-xs text-slate-900 outline-none focus:border-slate-500"
                         />
                       </div>
@@ -1016,16 +1109,16 @@ export const MesaCadastrosSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Request Tracking Section */}
+      {/* Official Request Tracking Section (Alteration & Deletion Requests Only) */}
       <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
         <div className="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div className="space-y-0.5">
             <h4 className="text-sm font-black text-slate-900 flex items-center gap-2">
               <Clock size={16} className="text-slate-600" />
-              <span>Acompanhamento de solicitações cadastrais</span>
+              <span>Acompanhamento de solicitações de alteração e exclusão</span>
             </h4>
             <p className="text-xs text-slate-500">
-              Estados oficiais previstos: Enviada · Em análise · Aprovada · Recusada (com justificativa da decisão).
+              Acompanhe pedidos enviados para análise oficial no Administra.
             </p>
           </div>
           {solicitacoesLoading && (
@@ -1043,35 +1136,22 @@ export const MesaCadastrosSection: React.FC = () => {
             </div>
           )}
 
-          {/* Official Contract Blocker State */}
           {solicitacoes && !solicitacoes.supported && (
-            <div className="p-4 sm:p-5 bg-amber-50/50 space-y-3">
-              <div className="flex items-start gap-2.5 text-xs text-amber-950">
-                <AlertTriangle size={16} className="text-amber-600 shrink-0 mt-0.5" />
-                <div className="space-y-1">
-                  <p className="font-bold">
-                    Acompanhamento oficial de alterações e exclusões indisponível ({solicitacoes.code})
-                  </p>
-                  <p className="text-amber-900">{solicitacoes.message}</p>
-                </div>
-              </div>
-
-              <div className="divide-y divide-amber-200/80 border border-amber-200 rounded-xl bg-white">
-                {solicitacoes.bloqueios.map((blk) => (
-                  <div key={blk.codigo} className="p-3 text-xs space-y-1">
-                    <p className="font-bold text-slate-900">{blk.titulo}</p>
-                    <p className="text-slate-600">{blk.detalhe}</p>
-                    <p className="text-[11px] text-slate-700 font-medium">
-                      Pré-requisito: {blk.acaoNecessaria}
-                    </p>
-                  </div>
-                ))}
-              </div>
+            <div className="p-4 sm:p-5 text-xs text-slate-600 flex items-start gap-2.5 bg-slate-50/50">
+              <Info size={16} className="text-slate-500 shrink-0 mt-0.5" />
+              <p className="leading-relaxed">
+                O envio e o acompanhamento de solicitações de alteração e exclusão ainda não estão disponíveis neste painel. Quando o fluxo oficial for liberado no Administra, seus pedidos aparecerão aqui com a respectiva decisão.
+              </p>
             </div>
           )}
 
-          {/* Official Alteration / Deletion Tracking List (when supported in future) */}
-          {solicitacoes && solicitacoes.items.length > 0 && (
+          {solicitacoes && solicitacoes.supported && solicitacoes.items.length === 0 && (
+            <div className="p-4 sm:p-5 text-xs text-slate-500">
+              Nenhuma solicitação de alteração ou exclusão enviada até o momento.
+            </div>
+          )}
+
+          {solicitacoes && solicitacoes.supported && solicitacoes.items.length > 0 && (
             <div className="divide-y divide-slate-200">
               {solicitacoes.items.map((reqItem) => (
                 <div key={reqItem.id} className="p-4 space-y-2 text-xs">
@@ -1108,44 +1188,51 @@ export const MesaCadastrosSection: React.FC = () => {
               ))}
             </div>
           )}
+        </div>
+      </div>
 
-          {/* Real S2S-V2 Empreendedor Outbox Rows (only cadastrar_empreendedor) */}
-          {solicitacoes && solicitacoes.outboxEmpreendedorDisponivel && (
-            <div className="p-4 sm:p-5 space-y-2.5">
-              <div className="flex items-center justify-between gap-2">
-                <h5 className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                  <UserCheck size={14} className="text-slate-600" />
-                  <span>
-                    Operações S2S-V2 de cadastro de empreendedor (Administra Outbox)
-                  </span>
-                </h5>
-                <span className="text-xs font-bold text-slate-500 tabular-nums">
-                  {solicitacoes.outboxEmpreendedor.length}
-                </span>
-              </div>
+      {/* Separate Section: Receipts of New Empreendedor Registrations Sent from Notifica */}
+      {solicitacoes && solicitacoes.outboxEmpreendedorDisponivel && (
+        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <div className="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div className="space-y-0.5">
+              <h4 className="text-sm font-black text-slate-900 flex items-center gap-2">
+                <FileCheck2 size={16} className="text-slate-600" />
+                <span>Comprovantes de novos empreendedores enviados pelo Notifica</span>
+              </h4>
+              <p className="text-xs text-slate-500">
+                Histórico dos envios de cadastro de empreendedor originados no Notifica. Não representa cadastro oficial completo nem pedido de alteração ou exclusão.
+              </p>
+            </div>
+            <span className="text-xs font-bold text-slate-500 tabular-nums shrink-0">
+              {solicitacoes.outboxEmpreendedor.length} registro(s)
+            </span>
+          </div>
 
-              {solicitacoes.outboxEmpreendedor.length === 0 ? (
-                <p className="text-xs text-slate-500">
-                  Nenhuma operação S2S-V2 de cadastro de empreendedor registrada para seu escopo.
-                </p>
-              ) : (
-                <div className="overflow-x-auto border border-slate-200 rounded-xl">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                      <tr>
-                        <th className="px-3 py-2">Empreendedor</th>
-                        <th className="px-3 py-2">Solicitante</th>
-                        <th className="px-3 py-2">Estado Outbox</th>
-                        <th className="px-3 py-2">Retorno Administra</th>
-                        <th className="px-3 py-2">Data</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-slate-200">
-                      {solicitacoes.outboxEmpreendedor.map((op) => (
+          <div className="p-4 sm:p-5">
+            {solicitacoes.outboxEmpreendedor.length === 0 ? (
+              <p className="text-xs text-slate-500">
+                Nenhum envio de novo empreendedor registrado pelo Notifica até o momento.
+              </p>
+            ) : (
+              <div className="overflow-x-auto border border-slate-200 rounded-xl">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-slate-50 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <tr>
+                      <th className="px-3 py-2">Empreendedor informado</th>
+                      <th className="px-3 py-2">Responsável pelo envio</th>
+                      <th className="px-3 py-2">Situação do envio</th>
+                      <th className="px-3 py-2">Data do envio</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    {solicitacoes.outboxEmpreendedor.map((op) => {
+                      const statusInfo = getSubmissionReceiptStatusInfo(op.estado);
+                      return (
                         <tr key={op.id} className="bg-white">
-                          <td className="px-3 py-2">
+                          <td className="px-3 py-2.5">
                             <p className="font-bold text-slate-900">
-                              {op.entidadeNome || op.referenciaExterna}
+                              {op.entidadeNome || 'Empreendedor enviado pelo Notifica'}
                             </p>
                             {op.cpfCnpj && (
                               <p className="text-[11px] text-slate-500 tabular-nums">
@@ -1153,33 +1240,34 @@ export const MesaCadastrosSection: React.FC = () => {
                               </p>
                             )}
                           </td>
-                          <td className="px-3 py-2 text-slate-700">
+                          <td className="px-3 py-2.5 text-slate-700">
                             {op.solicitanteNome} ({op.solicitanteRole})
                           </td>
-                          <td className="px-3 py-2 font-semibold text-slate-800">
-                            {op.estado}
-                            {op.ultimoErro && (
-                              <p className="text-[11px] font-normal text-rose-700">
-                                {op.ultimoErro}
+                          <td className="px-3 py-2.5">
+                            <span
+                              className={`inline-flex items-center px-2 py-0.5 rounded-md border text-[11px] font-bold ${statusInfo.badgeClass}`}
+                            >
+                              {statusInfo.label}
+                            </span>
+                            {statusInfo.helper && (
+                              <p className="text-[11px] text-slate-500 mt-1">
+                                {statusInfo.helper}
                               </p>
                             )}
                           </td>
-                          <td className="px-3 py-2 text-[11px] text-slate-600 font-mono tabular-nums">
-                            {op.entidadeIdRetorno || op.solicitacaoIdRetorno || op.respostaCodigo || '—'}
-                          </td>
-                          <td className="px-3 py-2 text-slate-600 tabular-nums">
+                          <td className="px-3 py-2.5 text-slate-600 tabular-nums">
                             {formatIsoDate(op.createdAt)}
                           </td>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </div>
-          )}
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };
@@ -1247,8 +1335,16 @@ function renderDetailPairs(record: AnyCadastroView): Array<[string, string | und
     ['Uso preponderante', bar.usoPreponderante],
     ['Situação', bar.situacaoEmpreendimento],
     ['Tipo de barragem', bar.tipoBarragem],
-    ['Altura / Volume', [bar.altura ? `${bar.altura} m` : '', bar.volume ? `${bar.volume} m³` : ''].filter(Boolean).join(' · ') || undefined],
-    ['Classificação DPA / CRI', [bar.classificacaoDPA, bar.classificacaoCRI].filter(Boolean).join(' · ') || undefined],
+    [
+      'Altura / Volume',
+      [bar.altura ? `${bar.altura} m` : '', bar.volume ? `${bar.volume} m³` : '']
+        .filter(Boolean)
+        .join(' · ') || undefined,
+    ],
+    [
+      'Classificação DPA / CRI',
+      [bar.classificacaoDPA, bar.classificacaoCRI].filter(Boolean).join(' · ') || undefined,
+    ],
   ];
 }
 
@@ -1263,27 +1359,17 @@ function renderSubmitFeedback(res: SubmitSolicitacaoResponse) {
     >
       <div className="flex items-start gap-2">
         <AlertTriangle size={15} className="shrink-0 mt-0.5 text-amber-600" />
-        <div className="space-y-1">
-          <p className="font-bold">
-            {res.code || `HTTP ${res.httpStatus}`}
-          </p>
-          <p>{res.error || 'Solicitação não pôde ser concluída.'}</p>
-        </div>
-      </div>
-
-      {res.solicitanteVerificado && (
-        <p className="text-[11px] text-slate-700">
-          Solicitante verificado no servidor:{' '}
-          <span className="font-bold">
-            {res.solicitanteVerificado.nome} ({res.solicitanteVerificado.perfil})
-          </span>
+        <p>
+          {res.ok
+            ? 'Solicitação registrada para análise.'
+            : res.error || 'Não foi possível concluir a solicitação no momento.'}
         </p>
-      )}
+      </div>
 
       {res.alteracoesPropostas && Object.keys(res.alteracoesPropostas).length > 0 && (
         <div className="bg-white border border-amber-200 rounded-lg p-2.5 space-y-1">
           <p className="text-[11px] font-bold text-slate-700">
-            Diferenças validadas no servidor:
+            Campos informados:
           </p>
           {Object.entries(res.alteracoesPropostas).map(([field, diff]) => (
             <p key={field} className="text-[11px] text-slate-700">
