@@ -47,6 +47,7 @@ import {
   type NormalizedMesaState,
 } from '../lib/documentPermissions';
 import { RelatedDocumentsPanel } from '../components/ecosystem/RelatedDocumentsPanel';
+import { MesaCadastrosSection } from '../components/ecosystem/MesaCadastrosSection';
 import { SolicitarVistoriaModal } from '../components/SolicitarVistoriaModal';
 import { RetificarDocumentoModal } from '../components/ui/RetificarDocumentoModal';
 import ConfirmModal from '../components/ui/ConfirmModal';
@@ -56,7 +57,7 @@ interface MesaVirtualViewProps {
   onCreateDocument: (target: 'form' | 'oficio' | 'notificacao') => void;
 }
 
-type MesaTab = 'meus' | 'todos';
+type MesaTab = 'meus' | 'todos' | 'cadastros';
 type DocTypeFilter = 'ALL' | 'parecer' | 'oficio' | 'notificacao';
 type StateFilter = 'ALL' | NormalizedMesaState;
 
@@ -437,7 +438,7 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
 
         <div className="flex flex-wrap items-center gap-2">
           <div
-            className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1"
+            className="inline-flex flex-wrap rounded-xl border border-slate-200 bg-slate-100 p-1 gap-1"
             role="tablist"
             aria-label="Visão da Mesa Virtual"
           >
@@ -446,7 +447,7 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
               role="tab"
               aria-selected={activeTab === 'meus'}
               onClick={() => setActiveTab('meus')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 activeTab === 'meus'
                   ? 'bg-slate-900 text-white'
                   : 'text-slate-600 hover:text-slate-900'
@@ -459,7 +460,7 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
               role="tab"
               aria-selected={activeTab === 'todos'}
               onClick={() => setActiveTab('todos')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 activeTab === 'todos'
                   ? 'bg-slate-900 text-white'
                   : 'text-slate-600 hover:text-slate-900'
@@ -467,19 +468,34 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
             >
               Todos documentos CSB
             </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'cadastros'}
+              onClick={() => setActiveTab('cadastros')}
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                activeTab === 'cadastros'
+                  ? 'bg-slate-900 text-white'
+                  : 'text-slate-600 hover:text-slate-900'
+              }`}
+            >
+              Cadastros do ecossistema
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              void refreshData();
-              void loadSolicitacoes();
-            }}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer"
-          >
-            <RefreshCw size={14} className={docsLoading || solicitacoesLoading ? 'animate-spin' : ''} />
-            <span>Atualizar</span>
-          </button>
+          {activeTab !== 'cadastros' && (
+            <button
+              type="button"
+              onClick={() => {
+                void refreshData();
+                void loadSolicitacoes();
+              }}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <RefreshCw size={14} className={docsLoading || solicitacoesLoading ? 'animate-spin' : ''} />
+              <span>Atualizar</span>
+            </button>
+          )}
 
           {canEdit && (
             <div className="flex items-center gap-1.5">
@@ -512,8 +528,12 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
         </div>
       </div>
 
-      {/* KPI Summary Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+      {activeTab === 'cadastros' ? (
+        <MesaCadastrosSection />
+      ) : (
+        <>
+          {/* KPI Summary Cards */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
         <div className="bg-white border border-slate-200 rounded-xl p-3">
           <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total na aba</p>
           <p className="text-xl font-black text-slate-900 tabular-nums mt-0.5">{summary.total}</p>
@@ -1047,6 +1067,8 @@ export const MesaVirtualView: React.FC<MesaVirtualViewProps> = ({
           </div>
         </div>
       </div>
+        </>
+      )}
 
       {vistoriaPayload && (
         <SolicitarVistoriaModal

@@ -12,6 +12,7 @@ import {
   createAdministraEscritaRouter,
   createRegistryEmpreendedorHandler,
 } from "./server/administraEscritaRouter.js";
+import { createEcosystemCadastrosRouter } from "./server/ecosystemCadastros.js";
 import {
   normalizeLookupText,
   paginateItems,
@@ -1650,6 +1651,26 @@ app.get("/api/ecosystem/integrated-data", async (req, res) => {
 
   return res.json(responsePayload);
 });
+
+app.use(
+  "/api/ecosystem/cadastros",
+  createEcosystemCadastrosRouter({
+    getSessionIdentity,
+    getAuthorDisplayName,
+    canViewFullDocument,
+    getServiceConfig,
+    remoteRestRequest,
+    isAdministraConfigured,
+    fetchAdministraBarragens,
+    mapAdministraBarragemV2,
+    mapRemoteEmpreendedor,
+    mapRemoteBarragem,
+    mapRemoteRT,
+    extractDerivedEntitiesFromProductRow,
+    maskCpfCnpjValue,
+    systemTableCandidates: SYSTEM_TABLE_CANDIDATES,
+  })
+);
 
 // Public GIS CAR/MT lookup by decimal coordinates (SICAR / SEMA-MT WFS)
 app.get("/api/gis/car-by-coords", async (req, res) => {
