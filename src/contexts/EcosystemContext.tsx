@@ -10,6 +10,8 @@ import {
   EcosystemSystemId,
   EmpreendedorCanonico,
   IntegratedSystemsDataPayload,
+  RegistrySnapshot,
+  RemoteSourceFetchStatus,
   ResponsavelTecnicoCanonico,
 } from '../types/ecosystem';
 import {
@@ -30,6 +32,12 @@ interface EcosystemContextType {
   empreendedores: EmpreendedorCanonico[];
   barragens: BarragemCanonica[];
   responsaveisTecnicos: ResponsavelTecnicoCanonico[];
+  officialEmpreendedores: EmpreendedorCanonico[];
+  localEmpreendedores: EmpreendedorCanonico[];
+  officialBarragens: BarragemCanonica[];
+  localBarragens: BarragemCanonica[];
+  officialResponsaveisTecnicos: ResponsavelTecnicoCanonico[];
+  localResponsaveisTecnicos: ResponsavelTecnicoCanonico[];
   externalEmpreendedores: EmpreendedorCanonico[];
   externalBarragens: BarragemCanonica[];
   externalResponsaveisTecnicos: ResponsavelTecnicoCanonico[];
@@ -38,11 +46,30 @@ interface EcosystemContextType {
   allEcosystemProducts: EcosystemProductSummary[];
   connections: EcosystemSystemConnectionStatus[];
   remoteDiagnostics: Record<EcosystemSystemId, EcosystemRemoteSystemDiagnostic>;
+  registryBootstrapStatus: RemoteSourceFetchStatus;
+  registryBootstrapError: string | null;
+  registryOfficialSources: {
+    empreendedores: boolean;
+    barragens: boolean;
+    responsaveisTecnicos: boolean;
+  };
+  invalidatedLegacyCounts: {
+    empreendedores: number;
+    barragens: number;
+    responsaveisTecnicos: number;
+  };
+  integratedFetchStatus: RemoteSourceFetchStatus;
+  usingCachedIntegratedFallback: boolean;
+  integratedFetchError: string | null;
   pendingIncomingCount: number;
   loading: boolean;
   isPullingExternal: boolean;
   lastExternalSyncAt: string | null;
   refreshEcosystem: () => Promise<void>;
+  removeLocalRegistryEntry: (
+    kind: 'empreendedores' | 'barragens' | 'rts',
+    id: string
+  ) => Promise<{ success: boolean; message?: string }>;
   pullFromIntegratedSystems: (system?: EcosystemSystemId) => Promise<IntegratedSystemsDataPayload>;
   importEmpreendedorToAdministra: (
     emp: EmpreendedorCanonico
@@ -108,6 +135,12 @@ export const EcosystemContext = createContext<EcosystemContextType>({
   empreendedores: [],
   barragens: [],
   responsaveisTecnicos: [],
+  officialEmpreendedores: [],
+  localEmpreendedores: [],
+  officialBarragens: [],
+  localBarragens: [],
+  officialResponsaveisTecnicos: [],
+  localResponsaveisTecnicos: [],
   externalEmpreendedores: [],
   externalBarragens: [],
   externalResponsaveisTecnicos: [],
@@ -116,11 +149,27 @@ export const EcosystemContext = createContext<EcosystemContextType>({
   allEcosystemProducts: [],
   connections: [],
   remoteDiagnostics: createEmptyDiagnostics(),
+  registryBootstrapStatus: 'unconfigured',
+  registryBootstrapError: null,
+  registryOfficialSources: {
+    empreendedores: false,
+    barragens: false,
+    responsaveisTecnicos: false,
+  },
+  invalidatedLegacyCounts: {
+    empreendedores: 0,
+    barragens: 0,
+    responsaveisTecnicos: 0,
+  },
+  integratedFetchStatus: 'unconfigured',
+  usingCachedIntegratedFallback: false,
+  integratedFetchError: null,
   pendingIncomingCount: 0,
   loading: true,
   isPullingExternal: false,
   lastExternalSyncAt: null,
   refreshEcosystem: async () => {},
+  removeLocalRegistryEntry: async () => ({ success: false }),
   pullFromIntegratedSystems: async () => ({
     empreendedores: [],
     barragens: [],
@@ -170,9 +219,26 @@ export const EcosystemProvider: React.FC<{ children: ReactNode }> = ({ children 
   const { pareceres, oficios, notificacoes, loading: docsLoading } = useContext(DataContext);
   const { canEdit, profile, user } = useAuth();
 
-  const [empreendedores, setEmpreendedores] = useState<EmpreendedorCanonico[]>([]);
-  const [barragens, setBarragens] = useState<BarragemCanonica[]>([]);
-  const [responsaveisTecnicos, setResponsaveisTecnicos] = useState<ResponsavelTecnicoCanonico[]>([]);
+  const [officialEmpreendedores, setOfficialEmpreendedores] = useState<EmpreendedorCanonico[]>([]);
+  const [localEmpreendedores, setLocalEmpreendedores] = useState<EmpreendedorCanonico[]>([]);
+  const [officialBarragens, setOfficialBarragens] = useState<BarragemCanonica[]>([]);
+  const [localBarragens, setLocalBarragens] = useState<BarragemCanonica[]>([]);
+  const [officialResponsaveisTecnicos, setOfficialResponsaveisTecnicos] = useState<ResponsavelTecnicoCanonico[]>([]);
+  const [localResponsaveisTecnicos, setLocalResponsaveisTecnicos] = useState<ResponsavelTecnicoCanonico[]>([]);
+
+  const empreendedores = useMemo(
+    () => [...officialEmpreendedores, ...localEmpreendedores],
+    [officialEmpreendedores, localEmpreendedores]
+  );
+  const barragens = useMemo(
+    () => [...officialBarragens, ...localBarragens],
+    [officialBarragens, localBarragens]
+  );
+  const responsaveisTecnicos = useMemo(
+    () => [...officialResponsaveisTecnicos, ...localResponsaveisTecnicos],
+    [officialResponsaveisTecnicos, localResponsaveisTecnicos]
+  );
+
   const [externalEmpreendedores, setExternalEmpreendedores] = useState<EmpreendedorCanonico[]>([]);
   const [externalBarragens, setExternalBarragens] = useState<BarragemCanonica[]>([]);
   const [externalResponsaveisTecnicos, setExternalResponsaveisTecnicos] = useState<ResponsavelTecnicoCanonico[]>([]);
@@ -181,6 +247,23 @@ export const EcosystemProvider: React.FC<{ children: ReactNode }> = ({ children 
   const [remoteDiagnostics, setRemoteDiagnostics] = useState<Record<EcosystemSystemId, EcosystemRemoteSystemDiagnostic>>(
     () => createEmptyDiagnostics()
   );
+  const [registryBootstrapStatus, setRegistryBootstrapStatus] =
+    useState<RemoteSourceFetchStatus>('unconfigured');
+  const [registryBootstrapError, setRegistryBootstrapError] = useState<string | null>(null);
+  const [registryOfficialSources, setRegistryOfficialSources] = useState({
+    empreendedores: false,
+    barragens: false,
+    responsaveisTecnicos: false,
+  });
+  const [invalidatedLegacyCounts, setInvalidatedLegacyCounts] = useState({
+    empreendedores: 0,
+    barragens: 0,
+    responsaveisTecnicos: 0,
+  });
+  const [integratedFetchStatus, setIntegratedFetchStatus] =
+    useState<RemoteSourceFetchStatus>('unconfigured');
+  const [usingCachedIntegratedFallback, setUsingCachedIntegratedFallback] = useState(false);
+  const [integratedFetchError, setIntegratedFetchError] = useState<string | null>(null);
   const [connections, setConnections] = useState<EcosystemSystemConnectionStatus[]>(() =>
     getEcosystemConnections()
   );
@@ -204,7 +287,12 @@ export const EcosystemProvider: React.FC<{ children: ReactNode }> = ({ children 
     if (payload.diagnostics) {
       setRemoteDiagnostics(payload.diagnostics);
     }
-    if (payload.fetchedAt) {
+    const status = payload.fetchStatus || 'ok';
+    const isCachedFallback = Boolean(payload.usingCachedFallback);
+    setIntegratedFetchStatus(status);
+    setUsingCachedIntegratedFallback(isCachedFallback);
+    setIntegratedFetchError(payload.errorMessage || null);
+    if (!isCachedFallback && status === 'ok' && payload.fetchedAt) {
       setLastExternalSyncAt(payload.fetchedAt);
     }
   }, []);
@@ -213,26 +301,83 @@ export const EcosystemProvider: React.FC<{ children: ReactNode }> = ({ children 
     setLoading(true);
     try {
       administraRepository.invalidateCache?.();
-      const [emps, bars, rts, reqs, integrated, serverConnections] = await Promise.all([
-        administraRepository.getEmpreendedores(),
-        administraRepository.getBarragens(),
-        administraRepository.getResponsaveisTecnicos(),
+      const snapshotPromise: Promise<RegistrySnapshot> = administraRepository.getRegistrySnapshot
+        ? administraRepository.getRegistrySnapshot()
+        : Promise.all([
+            administraRepository.getEmpreendedores(),
+            administraRepository.getBarragens(),
+            administraRepository.getResponsaveisTecnicos(),
+          ]).then(
+            ([emps, bars, rts]): RegistrySnapshot => ({
+              officialEmpreendedores: emps,
+              localEmpreendedores: [],
+              officialBarragens: bars,
+              localBarragens: [],
+              officialResponsaveisTecnicos: rts,
+              localResponsaveisTecnicos: [],
+              bootstrapStatus: 'ok',
+              isOfficialSource: {
+                empreendedores: true,
+                barragens: true,
+                responsaveisTecnicos: true,
+              },
+              invalidatedLegacyCounts: {
+                empreendedores: 0,
+                barragens: 0,
+                responsaveisTecnicos: 0,
+              },
+              fetchedAt: new Date().toISOString(),
+            })
+          );
+
+      const [snapshot, reqs, integrated, serverConnections] = await Promise.all([
+        snapshotPromise,
         ecosystemRepository.getChangeRequests(),
         ecosystemRepository.getIntegratedSystemsData(),
         fetchEcosystemConnections(),
       ]);
-      setEmpreendedores(emps);
-      setBarragens(bars);
-      setResponsaveisTecnicos(rts);
+      setOfficialEmpreendedores(snapshot.officialEmpreendedores);
+      setLocalEmpreendedores(snapshot.localEmpreendedores);
+      setOfficialBarragens(snapshot.officialBarragens);
+      setLocalBarragens(snapshot.localBarragens);
+      setOfficialResponsaveisTecnicos(snapshot.officialResponsaveisTecnicos);
+      setLocalResponsaveisTecnicos(snapshot.localResponsaveisTecnicos);
+      setRegistryBootstrapStatus(snapshot.bootstrapStatus);
+      setRegistryBootstrapError(snapshot.errorMessage || null);
+      setRegistryOfficialSources(snapshot.isOfficialSource);
+      setInvalidatedLegacyCounts(snapshot.invalidatedLegacyCounts);
       setChangeRequests(reqs);
       applyIntegratedPayload(integrated);
       setConnections(serverConnections);
     } catch (err) {
       console.warn('Erro ao carregar dados do ecossistema:', err);
+      setRegistryBootstrapStatus('network_error');
+      setRegistryBootstrapError('Não foi possível carregar os dados do ecossistema.');
     } finally {
       setLoading(false);
     }
   }, [applyIntegratedPayload]);
+
+  const removeLocalRegistryEntry = useCallback(
+    async (kind: 'empreendedores' | 'barragens' | 'rts', id: string) => {
+      try {
+        if (administraRepository.removeLocalEntry) {
+          await administraRepository.removeLocalEntry(kind, id);
+        }
+        if (kind === 'empreendedores') {
+          setLocalEmpreendedores((prev) => prev.filter((e) => e.id !== id));
+        } else if (kind === 'barragens') {
+          setLocalBarragens((prev) => prev.filter((b) => b.id !== id));
+        } else {
+          setLocalResponsaveisTecnicos((prev) => prev.filter((rt) => rt.id !== id));
+        }
+        return { success: true };
+      } catch (err: any) {
+        return { success: false, message: err?.message || 'Erro ao remover registro local.' };
+      }
+    },
+    []
+  );
 
   const pullFromIntegratedSystems = useCallback(
     async (system?: EcosystemSystemId): Promise<IntegratedSystemsDataPayload> => {
@@ -350,7 +495,11 @@ export const EcosystemProvider: React.FC<{ children: ReactNode }> = ({ children 
   ) => {
     try {
       const saved = await administraRepository.saveEmpreendedor(data, options);
-      setEmpreendedores((prev) => [saved, ...prev.filter((e) => e.id !== saved.id)]);
+      if (registryOfficialSources.empreendedores) {
+        setOfficialEmpreendedores((prev) => [saved, ...prev.filter((e) => e.id !== saved.id)]);
+      } else {
+        setLocalEmpreendedores((prev) => [saved, ...prev.filter((e) => e.id !== saved.id)]);
+      }
       logActivity({
         action: data.id ? 'UPDATE_EMPREENDEDOR_ADMINISTRA' : 'CREATE_EMPREENDEDOR_ADMINISTRA',
         details: `Empreendedor "${saved.nome}" (${saved.cpfCnpj || 'S/Doc'}) sincronizado na base do Administra (origem: ${saved.sourceSystem}).`,
@@ -364,7 +513,8 @@ export const EcosystemProvider: React.FC<{ children: ReactNode }> = ({ children 
   const deleteEmpreendedor = async (id: string) => {
     try {
       await administraRepository.deleteEmpreendedor(id);
-      setEmpreendedores((prev) => prev.filter((e) => e.id !== id));
+      setOfficialEmpreendedores((prev) => prev.filter((e) => e.id !== id));
+      setLocalEmpreendedores((prev) => prev.filter((e) => e.id !== id));
       logActivity({
         action: 'DELETE_EMPREENDEDOR_ADMINISTRA',
         details: `Empreendedor ID ${id} excluído da base do Administra.`,
@@ -381,7 +531,11 @@ export const EcosystemProvider: React.FC<{ children: ReactNode }> = ({ children 
   ) => {
     try {
       const saved = await administraRepository.saveBarragem(data, options);
-      setBarragens((prev) => [saved, ...prev.filter((b) => b.id !== saved.id)]);
+      if (registryOfficialSources.barragens) {
+        setOfficialBarragens((prev) => [saved, ...prev.filter((b) => b.id !== saved.id)]);
+      } else {
+        setLocalBarragens((prev) => [saved, ...prev.filter((b) => b.id !== saved.id)]);
+      }
       logActivity({
         action: data.id ? 'UPDATE_BARRAGEM_ADMINISTRA' : 'CREATE_BARRAGEM_ADMINISTRA',
         details: `Barragem "${saved.nomeBarragem}" (${saved.municipio || 'S/Município'}) sincronizada na base do Administra (origem: ${saved.sourceSystem}).`,
@@ -395,7 +549,8 @@ export const EcosystemProvider: React.FC<{ children: ReactNode }> = ({ children 
   const deleteBarragem = async (id: string) => {
     try {
       await administraRepository.deleteBarragem(id);
-      setBarragens((prev) => prev.filter((b) => b.id !== id));
+      setOfficialBarragens((prev) => prev.filter((b) => b.id !== id));
+      setLocalBarragens((prev) => prev.filter((b) => b.id !== id));
       logActivity({
         action: 'DELETE_BARRAGEM_ADMINISTRA',
         details: `Barragem ID ${id} excluída da base do Administra.`,
@@ -415,7 +570,11 @@ export const EcosystemProvider: React.FC<{ children: ReactNode }> = ({ children 
   ) => {
     try {
       const saved = await administraRepository.saveResponsavelTecnico(data, options);
-      setResponsaveisTecnicos((prev) => [saved, ...prev.filter((rt) => rt.id !== saved.id)]);
+      if (registryOfficialSources.responsaveisTecnicos) {
+        setOfficialResponsaveisTecnicos((prev) => [saved, ...prev.filter((rt) => rt.id !== saved.id)]);
+      } else {
+        setLocalResponsaveisTecnicos((prev) => [saved, ...prev.filter((rt) => rt.id !== saved.id)]);
+      }
       logActivity({
         action: data.id ? 'UPDATE_RT_ADMINISTRA' : 'CREATE_RT_ADMINISTRA',
         details: `Responsável Técnico "${saved.nome}" sincronizado na base do Administra (origem: ${saved.sourceSystem}).`,
@@ -429,7 +588,11 @@ export const EcosystemProvider: React.FC<{ children: ReactNode }> = ({ children 
   const linkArtToRT = async (input: LinkArtRTInput) => {
     try {
       const saved = await administraRepository.linkArtToRT(input);
-      setResponsaveisTecnicos((prev) => [saved, ...prev.filter((rt) => rt.id !== saved.id)]);
+      if (registryOfficialSources.responsaveisTecnicos) {
+        setOfficialResponsaveisTecnicos((prev) => [saved, ...prev.filter((rt) => rt.id !== saved.id)]);
+      } else {
+        setLocalResponsaveisTecnicos((prev) => [saved, ...prev.filter((rt) => rt.id !== saved.id)]);
+      }
       logActivity({
         action: 'LINK_ART_RT_ADMINISTRA',
         details: `Nova ART "${input.art}" vinculada ao RT "${saved.nome}"${input.barragemNome || input.empreendedorNome ? ` (${input.barragemNome || input.empreendedorNome})` : ''} no Administra.`,
@@ -443,7 +606,8 @@ export const EcosystemProvider: React.FC<{ children: ReactNode }> = ({ children 
   const deleteResponsavelTecnico = async (id: string) => {
     try {
       await administraRepository.deleteResponsavelTecnico(id);
-      setResponsaveisTecnicos((prev) => prev.filter((rt) => rt.id !== id));
+      setOfficialResponsaveisTecnicos((prev) => prev.filter((rt) => rt.id !== id));
+      setLocalResponsaveisTecnicos((prev) => prev.filter((rt) => rt.id !== id));
       logActivity({
         action: 'DELETE_RT_ADMINISTRA',
         details: `Responsável Técnico ID ${id} excluído da base do Administra.`,
@@ -654,6 +818,12 @@ export const EcosystemProvider: React.FC<{ children: ReactNode }> = ({ children 
         empreendedores,
         barragens,
         responsaveisTecnicos,
+        officialEmpreendedores,
+        localEmpreendedores,
+        officialBarragens,
+        localBarragens,
+        officialResponsaveisTecnicos,
+        localResponsaveisTecnicos,
         externalEmpreendedores,
         externalBarragens,
         externalResponsaveisTecnicos,
@@ -662,11 +832,19 @@ export const EcosystemProvider: React.FC<{ children: ReactNode }> = ({ children 
         allEcosystemProducts,
         connections,
         remoteDiagnostics,
+        registryBootstrapStatus,
+        registryBootstrapError,
+        registryOfficialSources,
+        invalidatedLegacyCounts,
+        integratedFetchStatus,
+        usingCachedIntegratedFallback,
+        integratedFetchError,
         pendingIncomingCount,
         loading,
         isPullingExternal,
         lastExternalSyncAt,
         refreshEcosystem,
+        removeLocalRegistryEntry,
         pullFromIntegratedSystems,
         importEmpreendedorToAdministra,
         importBarragemToAdministra,

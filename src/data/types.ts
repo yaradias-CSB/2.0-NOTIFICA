@@ -8,6 +8,7 @@ import {
   EcosystemProductSummary,
   EcosystemSystemId,
   IntegratedSystemsDataPayload,
+  RegistrySnapshot,
 } from '../types/ecosystem';
 
 export interface AuditLogRecord {
@@ -141,6 +142,8 @@ export interface FormEntitySyncResult {
 
 export interface AdministraRegistryRepository {
   invalidateCache?(): void;
+  getRegistrySnapshot?(): Promise<RegistrySnapshot>;
+  removeLocalEntry?(kind: 'empreendedores' | 'barragens' | 'rts', id: string): Promise<void>;
   getEmpreendedores(): Promise<EmpreendedorCanonico[]>;
   saveEmpreendedor(
     data: Omit<EmpreendedorCanonico, 'id' | 'createdAt' | 'updatedAt' | 'registryOwnerSystem' | 'cpfCnpjNormalizado'> & { id?: string },

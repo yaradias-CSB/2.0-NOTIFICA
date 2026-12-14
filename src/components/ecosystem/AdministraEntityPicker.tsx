@@ -95,6 +95,11 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
     empreendedores,
     barragens,
     responsaveisTecnicos,
+    officialEmpreendedores,
+    localEmpreendedores,
+    officialBarragens,
+    localBarragens,
+    localResponsaveisTecnicos,
     loading,
     refreshEcosystem,
     canEditDirectly,
@@ -205,6 +210,30 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
   const selectedBarragem = useMemo(
     () => allBarragens.find((b) => b.id === selectedBarragemId) || null,
     [allBarragens, selectedBarragemId]
+  );
+
+  const localEmpIdSet = useMemo(() => new Set(localEmpreendedores.map((e) => e.id)), [localEmpreendedores]);
+  const officialEmpIdSet = useMemo(() => new Set(officialEmpreendedores.map((e) => e.id)), [officialEmpreendedores]);
+  const remoteEmpHitIdSet = useMemo(() => new Set(remoteEmpHits.map((e) => e.id)), [remoteEmpHits]);
+  const localBarIdSet = useMemo(() => new Set(localBarragens.map((b) => b.id)), [localBarragens]);
+  const officialBarIdSet = useMemo(() => new Set(officialBarragens.map((b) => b.id)), [officialBarragens]);
+  const remoteBarHitIdSet = useMemo(() => new Set(remoteBarHits.map((b) => b.id)), [remoteBarHits]);
+  const localRtIdSet = useMemo(
+    () => new Set(localResponsaveisTecnicos.map((r) => r.id)),
+    [localResponsaveisTecnicos]
+  );
+
+  const isLocalSelectedEmp = Boolean(
+    selectedEmpreendedor &&
+      localEmpIdSet.has(selectedEmpreendedor.id) &&
+      !officialEmpIdSet.has(selectedEmpreendedor.id) &&
+      !remoteEmpHitIdSet.has(selectedEmpreendedor.id)
+  );
+  const isLocalSelectedBar = Boolean(
+    selectedBarragem &&
+      localBarIdSet.has(selectedBarragem.id) &&
+      !officialBarIdSet.has(selectedBarragem.id) &&
+      !remoteBarHitIdSet.has(selectedBarragem.id)
   );
 
   const filteredEmpreendedoresAll = useMemo(() => {
@@ -543,7 +572,10 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
               {pagedEmpreendedores.items.map((emp) => (
                 <option key={emp.id} value={emp.id}>
                   {emp.nome} {emp.cpfCnpj ? `(${emp.cpfCnpj})` : ''}{' '}
-                  {emp.carMt ? `[CAR: ${emp.carMt}]` : ''} [{ECOSYSTEM_SYSTEM_LABELS[emp.sourceSystem].shortName}]
+                  {emp.carMt ? `[CAR: ${emp.carMt}]` : ''}{' '}
+                  [{localEmpIdSet.has(emp.id) && !officialEmpIdSet.has(emp.id) && !remoteEmpHitIdSet.has(emp.id)
+                    ? 'Local no navegador'
+                    : ECOSYSTEM_SYSTEM_LABELS[emp.sourceSystem].shortName}]
                 </option>
               ))}
             </select>
@@ -667,11 +699,13 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                 )}
               {pagedBarragens.items.map((bar) => {
                 const rel = describeBarragemRelationship(bar, { selectedEmpreendedorId });
+                const isLocalBar =
+                  localBarIdSet.has(bar.id) && !officialBarIdSet.has(bar.id) && !remoteBarHitIdSet.has(bar.id);
                 return (
                   <option key={bar.id} value={bar.id}>
                     {bar.nomeBarragem || bar.empreendimento || bar.id}{' '}
                     {bar.codigoSnisb ? `[SNISB: ${bar.codigoSnisb}]` : ''} — {bar.municipio || 'Sem município'} [
-                    {rel.label}
+                    {isLocalBar ? 'Local no navegador' : rel.label}
                     {!rel.hasCoordinates ? ' · coord. indisponíveis' : ''}]
                   </option>
                 );
@@ -787,7 +821,9 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
                   <option key={rt.id} value={rt.id}>
                     {rt.nome} {rt.registroProfissional ? `(${rt.registroProfissional})` : ''}
                     {rt.art ? ` • ART: ${rt.art}` : ''} [
-                    {ECOSYSTEM_SYSTEM_LABELS[rt.sourceSystem].shortName}]
+                    {localRtIdSet.has(rt.id)
+                      ? 'Local no navegador'
+                      : ECOSYSTEM_SYSTEM_LABELS[rt.sourceSystem].shortName}]
                   </option>
                 ))}
               </select>
@@ -927,11 +963,26 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
       <div className="flex flex-col gap-2.5">
         <div className="flex flex-wrap items-center gap-2.5">
           {selectedEmpreendedor ? (
-            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-emerald-50 border-emerald-200 text-emerald-900">
-              <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+            <div
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border ${
+                isLocalSelectedEmp
+                  ? 'bg-amber-50 border-amber-200 text-amber-950'
+                  : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+              }`}
+            >
+              <CheckCircle2
+                size={16}
+                className={`${isLocalSelectedEmp ? 'text-amber-700' : 'text-emerald-600'} shrink-0`}
+              />
               <span>
-                Empreendedor vinculado no Administra ({selectedEmpreendedor.nome}) • Origem:{' '}
-                <strong>{ECOSYSTEM_SYSTEM_LABELS[selectedEmpreendedor.sourceSystem].shortName}</strong>
+                {isLocalSelectedEmp
+                  ? `Empreendedor local no navegador (${selectedEmpreendedor.nome}) • Sem confirmação oficial ao vivo do Administra`
+                  : (
+                    <>
+                      Empreendedor vinculado no Administra ({selectedEmpreendedor.nome}) • Origem:{' '}
+                      <strong>{ECOSYSTEM_SYSTEM_LABELS[selectedEmpreendedor.sourceSystem].shortName}</strong>
+                    </>
+                  )}
               </span>
             </div>
           ) : (
@@ -963,10 +1014,21 @@ export const AdministraEntityPicker: React.FC<AdministraEntityPickerProps> = ({
           )}
 
           {selectedBarragem && !hasPendingBarragem ? (
-            <div className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border bg-emerald-50 border-emerald-200 text-emerald-900">
-              <CheckCircle2 size={16} className="text-emerald-600 shrink-0" />
+            <div
+              className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border ${
+                isLocalSelectedBar
+                  ? 'bg-amber-50 border-amber-200 text-amber-950'
+                  : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+              }`}
+            >
+              <CheckCircle2
+                size={16}
+                className={`${isLocalSelectedBar ? 'text-amber-700' : 'text-emerald-600'} shrink-0`}
+              />
               <span>
-                {selectedBarragemRelationship?.label || 'Administra — vínculo oficial'} ({selectedBarragem.nomeBarragem || selectedBarragem.id})
+                {isLocalSelectedBar
+                  ? `Barragem local no navegador (${selectedBarragem.nomeBarragem || selectedBarragem.id}) • Sem confirmação oficial do Administra`
+                  : `${selectedBarragemRelationship?.label || 'Administra — vínculo oficial'} (${selectedBarragem.nomeBarragem || selectedBarragem.id})`}
                 {typeof barragemCount === 'number' && barragemCount > 1 ? ` (${barragemCount} no documento)` : ''}
                 {selectedBarragemRelationship && !selectedBarragemRelationship.hasCoordinates
                   ? ' • coordenadas indisponíveis'

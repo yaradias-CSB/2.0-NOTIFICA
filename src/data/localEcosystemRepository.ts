@@ -8,6 +8,7 @@ import {
   EcosystemSystemId,
   EmpreendedorCanonico,
   IntegratedSystemsDataPayload,
+  RemoteSourceFetchStatus,
   ResponsavelTecnicoCanonico,
 } from '../types/ecosystem';
 import { AdministraRegistryRepository, EcosystemFederationRepository } from './types';
@@ -101,6 +102,34 @@ function readCachedIntegrated(): IntegratedSystemsDataPayload {
       fetchedAt: '',
     };
   }
+}
+
+function hasCachedIntegratedItems(payload: IntegratedSystemsDataPayload): boolean {
+  return (
+    payload.empreendedores.length > 0 ||
+    payload.barragens.length > 0 ||
+    payload.responsaveisTecnicos.length > 0 ||
+    payload.products.length > 0
+  );
+}
+
+function emptyIntegratedPayload(
+  fetchStatus: RemoteSourceFetchStatus,
+  diagnostics = createEmptyDiagnostics(),
+  extra?: { errorCode?: string; errorMessage?: string }
+): IntegratedSystemsDataPayload {
+  return {
+    empreendedores: [],
+    barragens: [],
+    responsaveisTecnicos: [],
+    products: [],
+    diagnostics,
+    fetchedAt: '',
+    fetchStatus,
+    usingCachedFallback: false,
+    errorCode: extra?.errorCode,
+    errorMessage: extra?.errorMessage,
+  };
 }
 
 export class LocalEcosystemRepository implements EcosystemFederationRepository {
@@ -256,9 +285,19 @@ export class LocalEcosystemRepository implements EcosystemFederationRepository {
   }
 
   async getIntegratedSystemsData(system?: EcosystemSystemId): Promise<IntegratedSystemsDataPayload> {
+    if (typeof window === 'undefined') {
+      return emptyIntegratedPayload('unconfigured');
+    }
+
     const cached = readCachedIntegrated();
-    if (typeof window === 'undefined' || (typeof navigator !== 'undefined' && navigator.onLine === false)) {
-      return cached;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      return {
+        ...cached,
+        fetchStatus: 'offline',
+        usingCachedFallback: hasCachedIntegratedItems(cached),
+        errorCode: 'NETWORK_OFFLINE',
+        errorMessage: 'Dispositivo offline. Não foi possível consultar os sistemas integrados.',
+      };
     }
 
     try {
@@ -266,29 +305,80 @@ export class LocalEcosystemRepository implements EcosystemFederationRepository {
       const response = await this.fetchImpl(`/api/ecosystem/integrated-data${query}`);
       const data = (await response
         .json()
-        .catch(() => null)) as (Partial<IntegratedSystemsDataPayload> & { errorCode?: string }) | null;
+        .catch(() => null)) as (Partial<IntegratedSystemsDataPayload> & {
+        error?: string;
+        errorCode?: string;
+      }) | null;
 
-      if (!response.ok || !data) {
-        if (data?.diagnostics) {
-          return {
-            ...cached,
-            diagnostics: {
-              ...cached.diagnostics,
-              ...data.diagnostics,
-            },
-          };
-        }
-        return cached;
+      if (response.status === 401 || response.status === 403) {
+        return emptyIntegratedPayload(
+          'auth_error',
+          {
+            ...createEmptyDiagnostics(),
+            ...(data?.diagnostics || {}),
+          },
+          {
+            errorCode: data?.errorCode || `HTTP_${response.status}`,
+            errorMessage:
+              data?.error || 'Sessão expirada ou sem permissão para consultar os sistemas integrados.',
+          }
+        );
       }
 
-      const administraError = Boolean(data.diagnostics?.ADMINISTRA?.errorCode);
+      if (!response.ok || !data) {
+        if (data?.diagnostics?.ADMINISTRA?.authDenied) {
+          return emptyIntegratedPayload(
+            'auth_error',
+            {
+              ...createEmptyDiagnostics(),
+              ...data.diagnostics,
+            },
+            {
+              errorCode: data.errorCode || data.diagnostics.ADMINISTRA.errorCode || `HTTP_${response.status}`,
+              errorMessage: data.error || 'Permissão negada ao consultar o Administra.',
+            }
+          );
+        }
+        return {
+          ...cached,
+          diagnostics: {
+            ...cached.diagnostics,
+            ...(data?.diagnostics || {}),
+          },
+          fetchStatus: 'upstream_error',
+          usingCachedFallback: hasCachedIntegratedItems(cached),
+          errorCode: data?.errorCode || `HTTP_${response.status}`,
+          errorMessage:
+            data?.error || 'Não foi possível consultar os sistemas integrados no servidor.',
+        };
+      }
+
+      const administraDiag = data.diagnostics?.ADMINISTRA;
+      const administraError = Boolean(administraDiag?.errorCode);
       if ((system === 'ADMINISTRA' || !system) && administraError) {
+        if (administraDiag?.authDenied) {
+          return emptyIntegratedPayload(
+            'auth_error',
+            {
+              ...createEmptyDiagnostics(),
+              ...(data.diagnostics || {}),
+            },
+            {
+              errorCode: administraDiag.errorCode,
+              errorMessage: data.error || 'Permissão negada ao consultar o Administra.',
+            }
+          );
+        }
         return {
           ...cached,
           diagnostics: {
             ...cached.diagnostics,
             ...(data.diagnostics || {}),
           },
+          fetchStatus: 'upstream_error',
+          usingCachedFallback: hasCachedIntegratedItems(cached),
+          errorCode: administraDiag?.errorCode || data.errorCode,
+          errorMessage: data.error || 'Falha ao consultar a base do Administra.',
         };
       }
 
@@ -298,6 +388,30 @@ export class LocalEcosystemRepository implements EcosystemFederationRepository {
         ? (data.responsaveisTecnicos as ResponsavelTecnicoCanonico[])
         : [];
       const incomingProds = Array.isArray(data.products) ? (data.products as EcosystemProductSummary[]) : [];
+
+      const mergedDiagnostics = system
+        ? {
+            ...cached.diagnostics,
+            ...(data.diagnostics || {}),
+          }
+        : {
+            ...createEmptyDiagnostics(),
+            ...(data.diagnostics || {}),
+          };
+
+      const targetDiagList = system
+        ? [mergedDiagnostics[system]]
+        : Object.values(mergedDiagnostics);
+      const anyConfigured = targetDiagList.some((d) => d?.remoteConfigured);
+      const allAuthDenied =
+        targetDiagList.some((d) => d?.authDenied) &&
+        !targetDiagList.some((d) => d?.reachable);
+
+      const resolvedStatus: RemoteSourceFetchStatus = !anyConfigured
+        ? 'unconfigured'
+        : allAuthDenied
+          ? 'auth_error'
+          : 'ok';
 
       const payload: IntegratedSystemsDataPayload = system
         ? {
@@ -317,22 +431,20 @@ export class LocalEcosystemRepository implements EcosystemFederationRepository {
               ...cached.products.filter((p) => p.systemId !== system),
               ...incomingProds,
             ],
-            diagnostics: {
-              ...cached.diagnostics,
-              ...(data.diagnostics || {}),
-            },
+            diagnostics: mergedDiagnostics,
             fetchedAt: data.fetchedAt || new Date().toISOString(),
+            fetchStatus: resolvedStatus,
+            usingCachedFallback: false,
           }
         : {
             empreendedores: incomingEmps,
             barragens: incomingBars,
             responsaveisTecnicos: incomingRts,
             products: incomingProds,
-            diagnostics: {
-              ...createEmptyDiagnostics(),
-              ...(data.diagnostics || {}),
-            },
+            diagnostics: mergedDiagnostics,
             fetchedAt: data.fetchedAt || new Date().toISOString(),
+            fetchStatus: resolvedStatus,
+            usingCachedFallback: false,
           };
 
       try {
@@ -346,7 +458,13 @@ export class LocalEcosystemRepository implements EcosystemFederationRepository {
 
       return payload;
     } catch {
-      return cached;
+      return {
+        ...cached,
+        fetchStatus: 'network_error',
+        usingCachedFallback: hasCachedIntegratedItems(cached),
+        errorCode: 'NETWORK_ERROR',
+        errorMessage: 'Falha de rede ao consultar os sistemas integrados.',
+      };
     }
   }
 

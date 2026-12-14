@@ -67,6 +67,12 @@ export const EcossistemaAdministra: React.FC = () => {
     empreendedores,
     barragens,
     responsaveisTecnicos,
+    officialEmpreendedores,
+    localEmpreendedores,
+    officialBarragens,
+    localBarragens,
+    officialResponsaveisTecnicos,
+    localResponsaveisTecnicos,
     externalEmpreendedores,
     externalBarragens,
     externalResponsaveisTecnicos,
@@ -75,11 +81,18 @@ export const EcossistemaAdministra: React.FC = () => {
     allEcosystemProducts,
     connections,
     remoteDiagnostics,
+    registryBootstrapStatus,
+    registryBootstrapError,
+    registryOfficialSources,
+    integratedFetchStatus,
+    usingCachedIntegratedFallback,
+    integratedFetchError,
     pendingIncomingCount,
     loading,
     isPullingExternal,
     lastExternalSyncAt,
     refreshEcosystem,
+    removeLocalRegistryEntry,
     pullFromIntegratedSystems,
     importEmpreendedorToAdministra,
     importBarragemToAdministra,
@@ -239,70 +252,103 @@ export const EcossistemaAdministra: React.FC = () => {
   const existingEmpKeys = useMemo(() => {
     const docs = new Set<string>();
     const names = new Set<string>();
-    empreendedores.forEach((e) => {
+    officialEmpreendedores.forEach((e) => {
       if (e.cpfCnpjNormalizado) docs.add(e.cpfCnpjNormalizado);
       if (e.nome) names.add(normalizeLookupText(e.nome));
     });
     return { docs, names };
-  }, [empreendedores]);
+  }, [officialEmpreendedores]);
 
   const existingBarKeys = useMemo(() => {
     const snisbs = new Set<string>();
     const names = new Set<string>();
-    barragens.forEach((b) => {
+    officialBarragens.forEach((b) => {
       if (b.codigoSnisb) snisbs.add(normalizeLookupText(b.codigoSnisb));
       if (b.nomeBarragem) names.add(normalizeLookupText(b.nomeBarragem));
     });
     return { snisbs, names };
-  }, [barragens]);
+  }, [officialBarragens]);
 
   const existingRtKeys = useMemo(() => {
     const cpfs = new Set<string>();
     const regs = new Set<string>();
     const names = new Set<string>();
-    responsaveisTecnicos.forEach((rt) => {
+    officialResponsaveisTecnicos.forEach((rt) => {
       const cpf = normalizeDocumentNumber(rt.cpf || '');
       if (cpf) cpfs.add(cpf);
       if (rt.registroProfissional) regs.add(normalizeLookupText(rt.registroProfissional));
       if (rt.nome) names.add(normalizeLookupText(rt.nome));
     });
     return { cpfs, regs, names };
-  }, [responsaveisTecnicos]);
+  }, [officialResponsaveisTecnicos]);
 
   const combinedEmpreendedores = useMemo(() => {
-    const base = empreendedores.map((item) => ({ item, isExternalPreview: false, alreadyInAdministra: true }));
+    const official = officialEmpreendedores.map((item) => ({
+      item,
+      isExternalPreview: false,
+      isLocalBrowser: false,
+      alreadyInAdministra: true,
+    }));
+    const local = localEmpreendedores.map((item) => ({
+      item,
+      isExternalPreview: false,
+      isLocalBrowser: true,
+      alreadyInAdministra: false,
+    }));
     const ext = externalEmpreendedores.map((item) => {
       const alreadyInAdministra =
         Boolean(item.cpfCnpjNormalizado && existingEmpKeys.docs.has(item.cpfCnpjNormalizado)) ||
         Boolean(item.nome && existingEmpKeys.names.has(normalizeLookupText(item.nome)));
-      return { item, isExternalPreview: true, alreadyInAdministra };
+      return { item, isExternalPreview: true, isLocalBrowser: false, alreadyInAdministra };
     });
-    return [...base, ...ext];
-  }, [empreendedores, externalEmpreendedores, existingEmpKeys]);
+    return [...official, ...local, ...ext];
+  }, [officialEmpreendedores, localEmpreendedores, externalEmpreendedores, existingEmpKeys]);
 
   const combinedBarragens = useMemo(() => {
-    const base = barragens.map((item) => ({ item, isExternalPreview: false, alreadyInAdministra: true }));
+    const official = officialBarragens.map((item) => ({
+      item,
+      isExternalPreview: false,
+      isLocalBrowser: false,
+      alreadyInAdministra: true,
+    }));
+    const local = localBarragens.map((item) => ({
+      item,
+      isExternalPreview: false,
+      isLocalBrowser: true,
+      alreadyInAdministra: false,
+    }));
     const ext = externalBarragens.map((item) => {
       const alreadyInAdministra =
         Boolean(item.codigoSnisb && existingBarKeys.snisbs.has(normalizeLookupText(item.codigoSnisb))) ||
         Boolean(item.nomeBarragem && existingBarKeys.names.has(normalizeLookupText(item.nomeBarragem)));
-      return { item, isExternalPreview: true, alreadyInAdministra };
+      return { item, isExternalPreview: true, isLocalBrowser: false, alreadyInAdministra };
     });
-    return [...base, ...ext];
-  }, [barragens, externalBarragens, existingBarKeys]);
+    return [...official, ...local, ...ext];
+  }, [officialBarragens, localBarragens, externalBarragens, existingBarKeys]);
 
   const combinedRTs = useMemo(() => {
-    const base = responsaveisTecnicos.map((item) => ({ item, isExternalPreview: false, alreadyInAdministra: true }));
+    const official = officialResponsaveisTecnicos.map((item) => ({
+      item,
+      isExternalPreview: false,
+      isLocalBrowser: false,
+      alreadyInAdministra: true,
+    }));
+    const local = localResponsaveisTecnicos.map((item) => ({
+      item,
+      isExternalPreview: false,
+      isLocalBrowser: true,
+      alreadyInAdministra: false,
+    }));
     const ext = externalResponsaveisTecnicos.map((item) => {
       const cpf = normalizeDocumentNumber(item.cpf || '');
       const alreadyInAdministra =
         Boolean(cpf && existingRtKeys.cpfs.has(cpf)) ||
         Boolean(item.registroProfissional && existingRtKeys.regs.has(normalizeLookupText(item.registroProfissional))) ||
         Boolean(item.nome && existingRtKeys.names.has(normalizeLookupText(item.nome)));
-      return { item, isExternalPreview: true, alreadyInAdministra };
+      return { item, isExternalPreview: true, isLocalBrowser: false, alreadyInAdministra };
     });
-    return [...base, ...ext];
-  }, [responsaveisTecnicos, externalResponsaveisTecnicos, existingRtKeys]);
+    return [...official, ...local, ...ext];
+  }, [officialResponsaveisTecnicos, localResponsaveisTecnicos, externalResponsaveisTecnicos, existingRtKeys]);
 
   const { barragensByEmpKey, empreendedorByBarKey } = useMemo(() => {
     const empById = new Map<string, EmpreendedorCanonico>();
@@ -988,8 +1034,16 @@ export const EcossistemaAdministra: React.FC = () => {
             }`}
           >
             <p className="text-xs font-bold uppercase tracking-wider text-slate-300">Empreendedor</p>
-            <div className="flex items-baseline gap-2 mt-1">
-              <p className="text-2xl font-black text-white">{empreendedores.length}</p>
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mt-1">
+              <p className="text-2xl font-black text-white">{officialEmpreendedores.length}</p>
+              <span className="text-xs font-semibold text-slate-400">
+                {registryOfficialSources.empreendedores ? 'oficiais' : 'sem listagem ao vivo'}
+              </span>
+              {localEmpreendedores.length > 0 && (
+                <span className="text-xs font-bold text-amber-300">
+                  +{localEmpreendedores.length} locais
+                </span>
+              )}
               {externalEmpreendedores.length > 0 && (
                 <span className="text-xs font-bold text-sky-300">
                   +{externalEmpreendedores.length} externos
@@ -1010,8 +1064,16 @@ export const EcossistemaAdministra: React.FC = () => {
             }`}
           >
             <p className="text-xs font-bold uppercase tracking-wider text-slate-300">Barragem Cadastrada</p>
-            <div className="flex items-baseline gap-2 mt-1">
-              <p className="text-2xl font-black text-white">{barragens.length}</p>
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mt-1">
+              <p className="text-2xl font-black text-white">{officialBarragens.length}</p>
+              <span className="text-xs font-semibold text-slate-400">
+                {registryOfficialSources.barragens ? 'oficiais' : 'não verificadas'}
+              </span>
+              {localBarragens.length > 0 && (
+                <span className="text-xs font-bold text-amber-300">
+                  +{localBarragens.length} locais
+                </span>
+              )}
               {externalBarragens.length > 0 && (
                 <span className="text-xs font-bold text-sky-300">
                   +{externalBarragens.length} externas
@@ -1032,8 +1094,16 @@ export const EcossistemaAdministra: React.FC = () => {
             }`}
           >
             <p className="text-xs font-bold uppercase tracking-wider text-slate-300">Responsável Técnico</p>
-            <div className="flex items-baseline gap-2 mt-1">
-              <p className="text-2xl font-black text-white">{responsaveisTecnicos.length}</p>
+            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 mt-1">
+              <p className="text-2xl font-black text-white">{officialResponsaveisTecnicos.length}</p>
+              <span className="text-xs font-semibold text-slate-400">
+                {registryOfficialSources.responsaveisTecnicos ? 'oficiais' : 'sem listagem ao vivo'}
+              </span>
+              {localResponsaveisTecnicos.length > 0 && (
+                <span className="text-xs font-bold text-amber-300">
+                  +{localResponsaveisTecnicos.length} locais
+                </span>
+              )}
               {externalResponsaveisTecnicos.length > 0 && (
                 <span className="text-xs font-bold text-sky-300">
                   +{externalResponsaveisTecnicos.length} externos
@@ -1070,9 +1140,44 @@ export const EcossistemaAdministra: React.FC = () => {
         <div className="relative z-10 mt-5 rounded-2xl border border-amber-400/40 bg-amber-500/15 px-4 py-3 text-sm text-amber-100 flex items-start gap-2.5 leading-relaxed">
           <AlertCircle size={18} className="shrink-0 mt-0.5 text-amber-300" />
           <span>
-            <strong>Modo somente leitura para cadastros no Administra:</strong> criações, edições, vínculos de ART e exclusões na base central do Administra estão temporariamente bloqueados até a liberação da API oficial de escrita com validação híbrida. A consulta de empreendedores, barragens e RTs permanece funcionando normalmente.
+            <strong>Modo somente leitura para cadastros no Administra:</strong> criações, edições, vínculos de ART e exclusões na base central do Administra estão temporariamente bloqueados até a liberação da API oficial de escrita com validação híbrida. A consulta ao vivo de barragens permanece ativa quando o Administra está configurado.
           </span>
         </div>
+
+        {/* Explicit source status / error differentiation banner */}
+        {!loading && registryBootstrapStatus !== 'ok' && (
+          <div className="relative z-10 mt-3 rounded-2xl border border-rose-400/40 bg-rose-500/15 px-4 py-3 text-sm text-rose-100 flex items-start gap-2.5 leading-relaxed">
+            <AlertCircle size={18} className="shrink-0 mt-0.5 text-rose-300" />
+            <span>
+              <strong>
+                {registryBootstrapStatus === 'offline'
+                  ? 'Dispositivo offline:'
+                  : registryBootstrapStatus === 'auth_error'
+                    ? 'Falha de autenticação/autorização:'
+                    : registryBootstrapStatus === 'unconfigured'
+                      ? 'Fonte oficial do Administra não configurada:'
+                      : registryBootstrapStatus === 'network_error'
+                        ? 'Falha de rede ao consultar o Administra:'
+                        : 'Falha na consulta ao Administra:'}
+              </strong>{' '}
+              {registryBootstrapError ||
+                'Não foi possível verificar os cadastros oficiais do Administra nesta tentativa.'}{' '}
+              Registros em cache antigo do Administra não são exibidos como cadastros atuais.
+            </span>
+          </div>
+        )}
+
+        {!loading && usingCachedIntegratedFallback && (
+          <div className="relative z-10 mt-3 rounded-2xl border border-amber-400/40 bg-amber-500/15 px-4 py-3 text-sm text-amber-100 flex items-start gap-2.5 leading-relaxed">
+            <AlertCircle size={18} className="shrink-0 mt-0.5 text-amber-300" />
+            <span>
+              <strong>Falha ao atualizar leitura integrada ({integratedFetchStatus}):</strong>{' '}
+              {integratedFetchError ||
+                'Não foi possível consultar os sistemas integrados agora.'}{' '}
+              Os itens externos mantidos em tela pertencem a uma leitura anterior e não refletem uma consulta ao vivo bem-sucedida.
+            </span>
+          </div>
+        )}
 
         {/* Live System Connection Strip */}
         <div className="relative z-10 grid grid-cols-2 lg:grid-cols-4 gap-2.5 mt-4">
@@ -1117,21 +1222,27 @@ export const EcossistemaAdministra: React.FC = () => {
                   <p className="font-black text-white text-sm truncate">{ECOSYSTEM_SYSTEM_LABELS[conn.systemId].shortName}</p>
                   <p className="text-xs text-slate-300 truncate mt-0.5">
                     {diag?.authDenied
-                      ? 'Permissão RLS negada'
-                      : conn.mode === 'remote-configured'
-                        ? diag?.reachable
-                          ? `${diag.empreendedoresCount} emp • ${diag.barragensCount} bar • ${diag.productsCount} doc`
-                          : 'Chave configurada (pronto)'
-                        : 'Aguardando chave no servidor'}
+                      ? 'Permissão negada (401/403)'
+                      : diag?.errorCode
+                        ? 'Falha na consulta'
+                        : conn.mode !== 'remote-configured'
+                          ? 'Fonte não configurada'
+                          : diag?.reachable
+                            ? `${diag.empreendedoresCount} emp • ${diag.barragensCount} bar • ${diag.productsCount} doc`
+                            : 'Configurado (aguardando leitura)'}
                   </p>
                 </div>
                 <span
                   className={`w-2.5 h-2.5 rounded-full shrink-0 ${
                     diag?.authDenied
                       ? 'bg-amber-400'
-                      : conn.mode === 'remote-configured'
-                        ? 'bg-emerald-400'
-                        : 'bg-slate-400'
+                      : diag?.errorCode
+                        ? 'bg-rose-400'
+                        : conn.mode === 'remote-configured'
+                          ? diag?.reachable
+                            ? 'bg-emerald-400'
+                            : 'bg-slate-400'
+                          : 'bg-slate-400'
                   }`}
                 />
               </button>
@@ -1271,9 +1382,9 @@ export const EcossistemaAdministra: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 text-xs text-slate-600">
-            {lastExternalSyncAt && (
+            {lastExternalSyncAt && !usingCachedIntegratedFallback && (
               <span>
-                Última leitura integrada: <strong>{new Date(lastExternalSyncAt).toLocaleTimeString('pt-BR')}</strong>
+                Última leitura integrada ao vivo: <strong>{new Date(lastExternalSyncAt).toLocaleTimeString('pt-BR')}</strong>
               </span>
             )}
             <button
@@ -1292,594 +1403,808 @@ export const EcossistemaAdministra: React.FC = () => {
       </div>
 
       {/* TAB: EMPREENDEDOR */}
-      {activeTab === 'empreendedores' && (
-        <div className="space-y-4">
-          {filteredEmpreendedores.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-12 text-center space-y-2.5">
-              <Building2 size={32} className="mx-auto text-slate-400" />
-              <p className="text-base font-bold text-slate-700">
-                Nenhum empreendedor localizado para o filtro atual.
-              </p>
-              <p className="text-sm text-slate-600">
-                Clique em <strong>Puxar dos Demais Sistemas</strong> para buscar no Classifica e Fiscaliza ou
-                cadastre um novo empreendedor aqui.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {filteredEmpreendedores.map(({ item: emp, isExternalPreview, alreadyInAdministra }) => {
-                const editable = !isExternalPreview && canEditDirectly(emp.sourceSystem);
-                const linkedBarragens = barragensByEmpKey.get(`${emp.sourceSystem}-${emp.id}`) || [];
-                const linkedProducts = getEmpreendedorEcosystemProducts(emp, linkedBarragens);
+      {activeTab === 'empreendedores' && (() => {
+        const primaryEmps = filteredEmpreendedores.filter((x) => !x.isLocalBrowser);
+        const localBrowserEmps = filteredEmpreendedores.filter((x) => x.isLocalBrowser);
 
-                return (
-                  <div
-                    key={`${isExternalPreview ? 'ext' : 'adm'}-${emp.sourceSystem}-${emp.id}`}
-                    className={`bg-white rounded-2xl sm:rounded-3xl border p-4 sm:p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4 min-w-0 ${
-                      isExternalPreview && !alreadyInAdministra ? 'border-sky-300 ring-1 ring-sky-100' : 'border-slate-200'
-                    }`}
-                  >
-                    <div className="space-y-3 min-w-0">
-                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3">
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span
-                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[emp.sourceSystem]}`}
-                            >
-                              {editable ? <ShieldCheck size={12} /> : <Lock size={12} />}
-                              Origem: {ECOSYSTEM_SYSTEM_LABELS[emp.sourceSystem].shortName}
-                            </span>
-                            <span
-                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-black uppercase border ${
-                                linkedBarragens.length > 0
-                                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                                  : 'bg-slate-100 text-slate-700 border-slate-300'
-                              }`}
-                            >
-                              <Waves size={12} />
-                              {linkedBarragens.length > 0
-                                ? `Barragem vinculada: Sim (${linkedBarragens.length})`
-                                : 'Barragem vinculada: Não (0)'}
-                            </span>
-                            {isExternalPreview && (
-                              <span
-                                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold ${
-                                  alreadyInAdministra
-                                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                                    : 'bg-sky-50 text-sky-800 border border-sky-200'
-                                }`}
-                              >
-                                {alreadyInAdministra ? 'Já vinculado ao Administra' : 'Lido de sistema integrado'}
-                              </span>
-                            )}
-                          </div>
-                          <h3 className="text-base font-black text-slate-900 mt-2">{emp.nome}</h3>
-                        </div>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          <span className="px-2.5 py-1 bg-slate-100 rounded-lg text-xs font-bold text-slate-700">
-                            {emp.cpfCnpj || 'S/Doc'}
-                          </span>
-                          <button
-                            type="button"
-                            title="Ver detalhes, barragens vinculadas e documentos no ecossistema"
-                            onClick={() =>
-                              setEmpDetailModal({
-                                isOpen: true,
-                                emp,
-                                linkedBarragens,
-                                linkedProducts,
-                              })
-                            }
-                            className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-colors"
-                          >
-                            <Eye size={16} />
-                          </button>
-                        </div>
-                      </div>
+        const renderEmpCard = ({
+          item: emp,
+          isExternalPreview,
+          isLocalBrowser,
+          alreadyInAdministra,
+        }: (typeof filteredEmpreendedores)[number]) => {
+          const editable = !isExternalPreview && !isLocalBrowser && canEditDirectly(emp.sourceSystem);
+          const linkedBarragens = barragensByEmpKey.get(`${emp.sourceSystem}-${emp.id}`) || [];
+          const linkedProducts = getEmpreendedorEcosystemProducts(emp, linkedBarragens);
 
-                      <div className="grid grid-cols-2 gap-2.5 text-sm text-slate-700 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
-                        <div>
-                          <span className="block text-xs font-bold uppercase text-slate-600">
-                            Município/UF
-                          </span>
-                          <span className="font-bold text-slate-800">
-                            {emp.municipio || '---'} / {emp.uf || 'MT'}
-                          </span>
-                        </div>
-                        <div>
-                          <span className="block text-xs font-bold uppercase text-slate-600">CAR/MT</span>
-                          <span className="font-bold text-slate-800">{emp.carMt || '---'}</span>
-                        </div>
-                        <div>
-                          <span className="block text-xs font-bold uppercase text-slate-600">
-                            Barragens Vinculadas
-                          </span>
-                          <span className="font-bold text-slate-800">
-                            {linkedBarragens.length > 0
-                              ? `${linkedBarragens.length} ${linkedBarragens.length === 1 ? 'barragem' : 'barragens'}`
-                              : 'Nenhuma'}
-                          </span>
-                        </div>
-                        <div>
-                          <span className="block text-xs font-bold uppercase text-slate-600">
-                            Docs no Ecossistema
-                          </span>
-                          <span className="font-bold text-slate-800">
-                            {linkedProducts.length > 0 ? `Sim (${linkedProducts.length})` : 'Nenhum (0)'}
-                          </span>
-                        </div>
-                        <div className="col-span-2">
-                          <span className="block text-xs font-bold uppercase text-slate-600">
-                            Endereço
-                          </span>
-                          <span className="font-semibold text-slate-800">
-                            {[emp.logradouro, emp.numero, emp.bairro].filter(Boolean).join(', ') || '---'}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setEmpDetailModal({
-                              isOpen: true,
-                              emp,
-                              linkedBarragens,
-                              linkedProducts,
-                            })
-                          }
-                          className="px-3 py-2 min-h-[36px] rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold flex items-center gap-1.5 transition-colors"
-                        >
-                          <Eye size={14} /> Detalhes ({linkedBarragens.length} bar • {linkedProducts.length} doc)
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setProductsModal({
-                              isOpen: true,
-                              title: `Documentos e produtos vinculados a ${emp.nome}`,
-                              products: linkedProducts,
-                            })
-                          }
-                          className="px-3 py-2 min-h-[36px] rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold flex items-center gap-1.5 transition-colors"
-                        >
-                          <FileCheck2 size={14} /> Produtos ({linkedProducts.length})
-                        </button>
-                      </div>
-
-                      {canEdit && (
-                        <div className="flex flex-wrap items-center gap-2">
-                          {isExternalPreview ? (
-                            <button
-                              type="button"
-                              onClick={async () => {
-                                const res = await importEmpreendedorToAdministra(emp);
-                                if (!res.success) toast.error(res.message || 'Erro ao puxar empreendedor.');
-                                else toast.success(`"${emp.nome}" puxado e salvo na base central do Administra!`);
-                              }}
-                              className="px-3.5 py-2 min-h-[36px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
-                            >
-                              <Download size={14} /> {alreadyInAdministra ? 'Atualizar no Administra' : 'Puxar para Administra'}
-                            </button>
-                          ) : editable ? (
-                            <>
-                              <button
-                                type="button"
-                                onClick={() => openEditEmpreendedor(emp)}
-                                className="px-3 py-2 min-h-[36px] rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5"
-                              >
-                                <Edit3 size={14} /> Editar
-                              </button>
-                              {canDelete && (
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setConfirmDelete({
-                                      isOpen: true,
-                                      title: 'Excluir Empreendedor',
-                                      message: `Deseja excluir "${emp.nome}" da base local do Administra?`,
-                                      onConfirm: async () => {
-                                        const res = await deleteEmpreendedor(emp.id);
-                                        if (!res.success) toast.error(res.message);
-                                        else toast.success('Empreendedor excluído.');
-                                      },
-                                    })
-                                  }
-                                  className="px-3 py-2 min-h-[36px] rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-700 text-xs font-bold flex items-center gap-1.5"
-                                >
-                                  <Trash2 size={14} /> Excluir
-                                </button>
-                              )}
-                            </>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setChangeRequestTarget({
-                                  isOpen: true,
-                                  targetType: 'EMPREENDEDOR',
-                                  record: emp,
-                                })
-                              }
-                              className="px-3.5 py-2 min-h-[36px] rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
-                            >
-                              <GitPullRequest size={14} /> Solicitar Alteração
-                            </button>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* TAB: BARRAGEM CADASTRADA */}
-      {activeTab === 'barragens' && (
-        <div className="space-y-4">
-          {filteredBarragens.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-12 text-center space-y-2.5">
-              <Waves size={32} className="mx-auto text-slate-400" />
-              <p className="text-base font-bold text-slate-700">
-                Nenhuma barragem cadastrada localizada para o filtro atual.
-              </p>
-              <p className="text-sm text-slate-600">
-                Clique em <strong>Puxar dos Demais Sistemas</strong> para buscar barragens no Classifica e Fiscaliza
-                ou conclua um documento no Notifica CSB.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {filteredBarragens.map(({ item: bar, isExternalPreview, alreadyInAdministra }) => {
-                const editable = !isExternalPreview && canEditDirectly(bar.sourceSystem);
-                const linkedEmpreendedor = empreendedorByBarKey.get(`${bar.sourceSystem}-${bar.id}`) || null;
-                const linkedEmpName = linkedEmpreendedor?.nome || bar.empreendedorNome || '';
-                const linkedEmpDoc = linkedEmpreendedor?.cpfCnpj || bar.empreendedorCpfCnpj || '';
-                const linkedProducts = getProductsForEntity({
-                  barragemId: bar.id,
-                  codigoSnisb: bar.codigoSnisb,
-                  nomeBarragem: bar.nomeBarragem,
-                });
-
-                return (
-                  <div
-                    key={`${isExternalPreview ? 'ext' : 'adm'}-${bar.sourceSystem}-${bar.id}`}
-                    className={`bg-white rounded-2xl sm:rounded-3xl border p-4 sm:p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4 min-w-0 ${
-                      isExternalPreview && !alreadyInAdministra ? 'border-sky-300 ring-1 ring-sky-100' : 'border-slate-200'
-                    }`}
-                  >
-                    <div className="space-y-3 min-w-0">
-                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3">
-                        <div className="min-w-0">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            <span
-                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[bar.sourceSystem]}`}
-                            >
-                              {editable ? <ShieldCheck size={12} /> : <Lock size={12} />}
-                              Origem: {ECOSYSTEM_SYSTEM_LABELS[bar.sourceSystem].shortName}
-                            </span>
-                            {isExternalPreview && (
-                              <span
-                                className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold ${
-                                  alreadyInAdministra
-                                    ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                                    : 'bg-sky-50 text-sky-800 border border-sky-200'
-                                }`}
-                              >
-                                {alreadyInAdministra ? 'Já vinculada ao Administra' : 'Lida de sistema integrado'}
-                              </span>
-                            )}
-                          </div>
-                          <h3 className="text-base font-black text-slate-900 mt-2">
-                            {bar.nomeBarragem}
-                          </h3>
-                          <p className="text-sm font-semibold text-slate-600 mt-1 flex items-center gap-1.5">
-                            <Building2 size={14} className="text-slate-500 shrink-0" />
-                            <span>
-                              Empreendedor vinculado:{' '}
-                              <strong className={linkedEmpName ? 'text-slate-800' : 'text-slate-600'}>
-                                {linkedEmpName || 'Não vinculado'}
-                              </strong>
-                              {linkedEmpDoc ? ` (${linkedEmpDoc})` : ''}
-                            </span>
-                          </p>
-                        </div>
-                        <div className="flex items-center gap-1.5 shrink-0">
-                          {bar.codigoSnisb && (
-                            <span className="px-2.5 py-1 bg-slate-100 rounded-lg text-xs font-bold text-slate-700">
-                              SNISB: {bar.codigoSnisb}
-                            </span>
-                          )}
-                          <button
-                            type="button"
-                            title="Ver detalhes da barragem, empreendedor vinculado e documentos no ecossistema"
-                            onClick={() =>
-                              setBarDetailModal({
-                                isOpen: true,
-                                bar,
-                                linkedEmpreendedor,
-                                linkedProducts,
-                              })
-                            }
-                            className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-colors"
-                          >
-                            <Eye size={16} />
-                          </button>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
-                        <div>
-                          <span className="block text-xs font-bold uppercase text-slate-600">Município</span>
-                          <span className="font-bold text-slate-800">{bar.municipio || '---'}</span>
-                        </div>
-                        <div>
-                          <span className="block text-xs font-bold uppercase text-slate-600">DPA / CRI</span>
-                          <span className="font-bold text-slate-800">
-                            {bar.classificacaoDPA || '--'} / {bar.classificacaoCRI || '--'}
-                          </span>
-                        </div>
-                        <div>
-                          <span className="block text-xs font-bold uppercase text-slate-600">
-                            Altura / Volume
-                          </span>
-                          <span className="font-bold text-slate-800">
-                            {bar.altura ? `${bar.altura}m` : '--'} / {bar.volume ? `${bar.volume}hm³` : '--'}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setBarDetailModal({
-                              isOpen: true,
-                              bar,
-                              linkedEmpreendedor,
-                              linkedProducts,
-                            })
-                          }
-                          className="px-3 py-2 min-h-[36px] rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold flex items-center gap-1.5 transition-colors"
-                        >
-                          <Eye size={14} /> Detalhes
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setProductsModal({
-                              isOpen: true,
-                              title: `Produtos vinculados à barragem ${bar.nomeBarragem}`,
-                              products: linkedProducts,
-                            })
-                          }
-                          className="px-3 py-2 min-h-[36px] rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold flex items-center gap-1.5 transition-colors"
-                        >
-                          <FileCheck2 size={14} /> Produtos ({linkedProducts.length})
-                        </button>
-                      </div>
-
-                      {canEdit && (
-                        <div className="flex flex-wrap items-center gap-2">
-                          {isExternalPreview ? (
-                            <button
-                              type="button"
-                              onClick={async () => {
-                                const res = await importBarragemToAdministra(bar);
-                                if (!res.success) toast.error(res.message || 'Erro ao puxar barragem.');
-                                else toast.success(`Barragem "${bar.nomeBarragem}" puxada e salva no Administra!`);
-                              }}
-                              className="px-3.5 py-2 min-h-[36px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
-                            >
-                              <Download size={14} /> {alreadyInAdministra ? 'Atualizar no Administra' : 'Puxar para Administra'}
-                            </button>
-                          ) : editable ? (
-                            <>
-                              <button
-                                type="button"
-                                onClick={() => openEditBarragem(bar)}
-                                className="px-3 py-2 min-h-[36px] rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5"
-                              >
-                                <Edit3 size={14} /> Editar
-                              </button>
-                              {canDelete && (
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setConfirmDelete({
-                                      isOpen: true,
-                                      title: 'Excluir Barragem',
-                                      message: `Deseja excluir "${bar.nomeBarragem}" da base local do Administra?`,
-                                      onConfirm: async () => {
-                                        const res = await deleteBarragem(bar.id);
-                                        if (!res.success) toast.error(res.message);
-                                        else toast.success('Barragem excluída.');
-                                      },
-                                    })
-                                  }
-                                  className="px-3 py-2 min-h-[36px] rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-700 text-xs font-bold flex items-center gap-1.5"
-                                >
-                                  <Trash2 size={14} /> Excluir
-                                </button>
-                              )}
-                            </>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setChangeRequestTarget({
-                                  isOpen: true,
-                                  targetType: 'BARRAGEM',
-                                  record: bar,
-                                })
-                              }
-                              className="px-3.5 py-2 min-h-[36px] rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
-                            >
-                              <GitPullRequest size={14} /> Solicitar Alteração
-                            </button>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* TAB: RESPONSÁVEL TÉCNICO */}
-      {activeTab === 'rts' && (
-        <div className="space-y-4">
-          {filteredRTs.length === 0 ? (
-            <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-12 text-center space-y-2.5">
-              <UserCheck size={32} className="mx-auto text-slate-400" />
-              <p className="text-base font-bold text-slate-700">
-                Nenhum Responsável Técnico localizado para o filtro atual.
-              </p>
-              <p className="text-sm text-slate-600">
-                Clique em <strong>Puxar dos Demais Sistemas</strong> ou vincule RTs ao salvar Pareceres e Ofícios.
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {filteredRTs.map(({ item: rt, isExternalPreview, alreadyInAdministra }) => {
-                const editable = !isExternalPreview && canEditDirectly(rt.sourceSystem);
-                return (
-                  <div
-                    key={`${isExternalPreview ? 'ext' : 'adm'}-${rt.sourceSystem}-${rt.id}`}
-                    className={`bg-white rounded-2xl sm:rounded-3xl border p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-4 min-w-0 ${
-                      isExternalPreview && !alreadyInAdministra ? 'border-sky-300 ring-1 ring-sky-100' : 'border-slate-200'
-                    }`}
-                  >
-                    <div className="space-y-2.5">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span
-                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[rt.sourceSystem]}`}
-                        >
-                          {editable ? <ShieldCheck size={12} /> : <Lock size={12} />}
-                          Origem: {ECOSYSTEM_SYSTEM_LABELS[rt.sourceSystem].shortName}
+          return (
+            <div
+              key={`${isLocalBrowser ? 'loc' : isExternalPreview ? 'ext' : 'adm'}-${emp.sourceSystem}-${emp.id}`}
+              className={`bg-white rounded-2xl sm:rounded-3xl border p-4 sm:p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4 min-w-0 ${
+                isLocalBrowser
+                  ? 'border-amber-300 bg-amber-50/20'
+                  : isExternalPreview && !alreadyInAdministra
+                    ? 'border-sky-300 ring-1 ring-sky-100'
+                    : 'border-slate-200'
+              }`}
+            >
+              <div className="space-y-3 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[emp.sourceSystem]}`}
+                      >
+                        {editable ? <ShieldCheck size={12} /> : <Lock size={12} />}
+                        Origem: {ECOSYSTEM_SYSTEM_LABELS[emp.sourceSystem].shortName}
+                      </span>
+                      {isLocalBrowser ? (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                          Local no navegador • Não confirmado no Administra
                         </span>
-                        {isExternalPreview && (
-                          <span
-                            className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold ${
-                              alreadyInAdministra
+                      ) : isExternalPreview ? (
+                        <span
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold ${
+                            usingCachedIntegratedFallback
+                              ? 'bg-amber-50 text-amber-900 border border-amber-300'
+                              : alreadyInAdministra
                                 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                                 : 'bg-sky-50 text-sky-800 border border-sky-200'
-                            }`}
-                          >
-                            {alreadyInAdministra ? 'Já no Administra' : 'Sistema integrado'}
-                          </span>
-                        )}
-                      </div>
-                      <h3 className="text-base font-black text-slate-900">{rt.nome}</h3>
-                      <p className="text-sm font-bold text-slate-700">
-                        {rt.formacaoProfissional || 'Formação não informada'}
-                      </p>
-                      <p className="text-sm text-slate-600">
-                        Registro: <strong className="text-slate-800">{rt.registroProfissional || '---'}</strong> • CPF:{' '}
-                        <strong className="text-slate-800">{rt.cpf || '---'}</strong>
-                      </p>
-                      {(rt.art || (rt.artsVinculadas && rt.artsVinculadas.length > 0)) && (
-                        <div className="pt-1 flex flex-wrap gap-1.5">
-                          {(rt.artsVinculadas && rt.artsVinculadas.length > 0
-                            ? rt.artsVinculadas
-                            : rt.art
-                              ? [{ art: rt.art }]
-                              : []
-                          )
-                            .slice(0, 4)
-                            .map((entry, idx) => (
-                              <span
-                                key={`${rt.id}-art-${idx}`}
-                                className="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold"
-                                title={entry.barragemNome || undefined}
-                              >
-                                ART: {entry.art}
-                                {entry.barragemNome ? ` • ${entry.barragemNome}` : ''}
-                              </span>
-                            ))}
-                        </div>
+                          }`}
+                        >
+                          {usingCachedIntegratedFallback
+                            ? 'Cache anterior (atualização falhou)'
+                            : alreadyInAdministra
+                              ? 'Já vinculado ao Administra'
+                              : 'Lido de sistema integrado'}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                          Cadastro Oficial • Administra
+                        </span>
                       )}
+                      <span
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-black uppercase border ${
+                          linkedBarragens.length > 0
+                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                            : 'bg-slate-100 text-slate-700 border-slate-300'
+                        }`}
+                      >
+                        <Waves size={12} />
+                        {linkedBarragens.length > 0
+                          ? `Barragem vinculada: Sim (${linkedBarragens.length})`
+                          : 'Barragem vinculada: Não (0)'}
+                      </span>
                     </div>
+                    <h3 className="text-base font-black text-slate-900 mt-2">{emp.nome}</h3>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <span className="px-2.5 py-1 bg-slate-100 rounded-lg text-xs font-bold text-slate-700">
+                      {emp.cpfCnpj || 'S/Doc'}
+                    </span>
+                    <button
+                      type="button"
+                      title="Ver detalhes, barragens vinculadas e documentos no ecossistema"
+                      onClick={() =>
+                        setEmpDetailModal({
+                          isOpen: true,
+                          emp,
+                          linkedBarragens,
+                          linkedProducts,
+                        })
+                      }
+                      className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-colors"
+                    >
+                      <Eye size={16} />
+                    </button>
+                  </div>
+                </div>
 
-                    {canEdit && (
-                      <div className="flex flex-wrap justify-end gap-2 pt-3 border-t border-slate-100">
-                        {isExternalPreview ? (
-                          <button
-                            type="button"
-                            onClick={async () => {
-                              const res = await importRTToAdministra(rt);
-                              if (!res.success) toast.error(res.message || 'Erro ao puxar RT.');
-                              else toast.success(`"${rt.nome}" puxado e salvo na base central do Administra!`);
-                            }}
-                            className="px-3.5 py-2 min-h-[36px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
-                          >
-                            <Download size={14} /> {alreadyInAdministra ? 'Atualizar no Administra' : 'Puxar para Administra'}
-                          </button>
-                        ) : editable ? (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() => openEditRT(rt)}
-                              className="px-3 py-2 min-h-[36px] rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5"
-                            >
-                              <Edit3 size={14} /> Editar
-                            </button>
-                            {canDelete && (
-                              <button
-                                type="button"
-                                onClick={() =>
-                                  setConfirmDelete({
-                                    isOpen: true,
-                                    title: 'Excluir Responsável Técnico',
-                                    message: `Deseja excluir "${rt.nome}" da base local do Administra?`,
-                                    onConfirm: async () => {
-                                      const res = await deleteResponsavelTecnico(rt.id);
-                                      if (!res.success) toast.error(res.message);
-                                      else toast.success('Responsável Técnico excluído.');
-                                    },
-                                  })
-                                }
-                                className="px-3 py-2 min-h-[36px] rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-700 text-xs font-bold flex items-center gap-1.5"
-                              >
-                                <Trash2 size={14} /> Excluir
-                              </button>
-                            )}
-                          </>
-                        ) : (
+                <div className="grid grid-cols-2 gap-2.5 text-sm text-slate-700 bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
+                  <div>
+                    <span className="block text-xs font-bold uppercase text-slate-600">
+                      Município/UF
+                    </span>
+                    <span className="font-bold text-slate-800">
+                      {emp.municipio || '---'} / {emp.uf || 'MT'}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-xs font-bold uppercase text-slate-600">CAR/MT</span>
+                    <span className="font-bold text-slate-800">{emp.carMt || '---'}</span>
+                  </div>
+                  <div>
+                    <span className="block text-xs font-bold uppercase text-slate-600">
+                      Barragens Vinculadas
+                    </span>
+                    <span className="font-bold text-slate-800">
+                      {linkedBarragens.length > 0
+                        ? `${linkedBarragens.length} ${linkedBarragens.length === 1 ? 'barragem' : 'barragens'}`
+                        : 'Nenhuma'}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-xs font-bold uppercase text-slate-600">
+                      Docs no Ecossistema
+                    </span>
+                    <span className="font-bold text-slate-800">
+                      {linkedProducts.length > 0 ? `Sim (${linkedProducts.length})` : 'Nenhum (0)'}
+                    </span>
+                  </div>
+                  <div className="col-span-2">
+                    <span className="block text-xs font-bold uppercase text-slate-600">
+                      Endereço
+                    </span>
+                    <span className="font-semibold text-slate-800">
+                      {[emp.logradouro, emp.numero, emp.bairro].filter(Boolean).join(', ') || '---'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setEmpDetailModal({
+                        isOpen: true,
+                        emp,
+                        linkedBarragens,
+                        linkedProducts,
+                      })
+                    }
+                    className="px-3 py-2 min-h-[36px] rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold flex items-center gap-1.5 transition-colors"
+                  >
+                    <Eye size={14} /> Detalhes ({linkedBarragens.length} bar • {linkedProducts.length} doc)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setProductsModal({
+                        isOpen: true,
+                        title: `Documentos e produtos vinculados a ${emp.nome}`,
+                        products: linkedProducts,
+                      })
+                    }
+                    className="px-3 py-2 min-h-[36px] rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold flex items-center gap-1.5 transition-colors"
+                  >
+                    <FileCheck2 size={14} /> Produtos ({linkedProducts.length})
+                  </button>
+                </div>
+
+                {canEdit && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {isLocalBrowser ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setConfirmDelete({
+                            isOpen: true,
+                            title: 'Remover registro do navegador',
+                            message: `Remover "${emp.nome}" apenas do armazenamento local deste navegador? Esta ação não altera o banco oficial do Administra.`,
+                            onConfirm: async () => {
+                              const res = await removeLocalRegistryEntry('empreendedores', emp.id);
+                              if (!res.success) toast.error(res.message);
+                              else toast.success('Registro local removido deste navegador.');
+                            },
+                          })
+                        }
+                        className="px-3 py-2 min-h-[36px] rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Trash2 size={14} /> Remover do navegador
+                      </button>
+                    ) : isExternalPreview ? (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const res = await importEmpreendedorToAdministra(emp);
+                          if (!res.success) toast.error(res.message || 'Erro ao puxar empreendedor.');
+                          else toast.success(`"${emp.nome}" puxado e salvo na base central do Administra!`);
+                        }}
+                        className="px-3.5 py-2 min-h-[36px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
+                      >
+                        <Download size={14} /> {alreadyInAdministra ? 'Atualizar no Administra' : 'Puxar para Administra'}
+                      </button>
+                    ) : editable ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => openEditEmpreendedor(emp)}
+                          className="px-3 py-2 min-h-[36px] rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5"
+                        >
+                          <Edit3 size={14} /> Editar
+                        </button>
+                        {canDelete && (
                           <button
                             type="button"
                             onClick={() =>
-                              setChangeRequestTarget({
+                              setConfirmDelete({
                                 isOpen: true,
-                                targetType: 'RESPONSAVEL_TECNICO',
-                                record: rt,
+                                title: 'Excluir Empreendedor',
+                                message: `Deseja excluir "${emp.nome}" da base local do Administra?`,
+                                onConfirm: async () => {
+                                  const res = await deleteEmpreendedor(emp.id);
+                                  if (!res.success) toast.error(res.message);
+                                  else toast.success('Empreendedor excluído.');
+                                },
                               })
                             }
-                            className="px-3.5 py-2 min-h-[36px] rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
+                            className="px-3 py-2 min-h-[36px] rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-700 text-xs font-bold flex items-center gap-1.5"
                           >
-                            <GitPullRequest size={14} /> Solicitar Alteração
+                            <Trash2 size={14} /> Excluir
                           </button>
                         )}
-                      </div>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setChangeRequestTarget({
+                            isOpen: true,
+                            targetType: 'EMPREENDEDOR',
+                            record: emp,
+                          })
+                        }
+                        className="px-3.5 py-2 min-h-[36px] rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
+                      >
+                        <GitPullRequest size={14} /> Solicitar Alteração
+                      </button>
                     )}
                   </div>
-                );
-              })}
+                )}
+              </div>
             </div>
-          )}
-        </div>
-      )}
+          );
+        };
+
+        return (
+          <div className="space-y-6">
+            {primaryEmps.length === 0 ? (
+              <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-10 text-center space-y-2.5">
+                <Building2 size={32} className="mx-auto text-slate-400" />
+                <p className="text-base font-bold text-slate-700">
+                  {registryBootstrapStatus !== 'ok'
+                    ? 'Cadastros oficiais indisponíveis nesta consulta.'
+                    : 'Nenhum empreendedor de origem oficial ou integrada encontrado para o filtro atual.'}
+                </p>
+                <p className="text-sm text-slate-600 max-w-2xl mx-auto">
+                  {!registryOfficialSources.empreendedores
+                    ? 'A API oficial atual do Administra não fornece listagem ao vivo de empreendedores. Utilize "Puxar dos Demais Sistemas" para consultar Classifica e Fiscaliza, ou cadastre um novo empreendedor aqui.'
+                    : 'Clique em "Puxar dos Demais Sistemas" para buscar no Classifica e Fiscaliza ou cadastre um novo empreendedor aqui.'}
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {primaryEmps.map(renderEmpCard)}
+              </div>
+            )}
+
+            {localBrowserEmps.length > 0 && (
+              <div className="rounded-3xl border border-amber-300 bg-amber-50/50 p-4 sm:p-5 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200 pb-3">
+                  <div>
+                    <h2 className="text-sm font-black uppercase tracking-wider text-amber-950 flex items-center gap-2">
+                      <Database size={16} className="text-amber-700" />
+                      Registros Locais no Navegador ({localBrowserEmps.length})
+                    </h2>
+                    <p className="text-xs sm:text-sm text-amber-900 mt-1 leading-relaxed">
+                      Salvos apenas neste navegador (cadastros locais ou pendentes de listagem oficial). Não representam confirmação de cadastro vigente no Administra.
+                    </p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {localBrowserEmps.map(renderEmpCard)}
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })()}
+
+      {/* TAB: BARRAGEM CADASTRADA */}
+      {activeTab === 'barragens' && (() => {
+        const primaryBars = filteredBarragens.filter((x) => !x.isLocalBrowser);
+        const localBrowserBars = filteredBarragens.filter((x) => x.isLocalBrowser);
+
+        const renderBarCard = ({
+          item: bar,
+          isExternalPreview,
+          isLocalBrowser,
+          alreadyInAdministra,
+        }: (typeof filteredBarragens)[number]) => {
+          const editable = !isExternalPreview && !isLocalBrowser && canEditDirectly(bar.sourceSystem);
+          const linkedEmpreendedor = empreendedorByBarKey.get(`${bar.sourceSystem}-${bar.id}`) || null;
+          const linkedEmpName = linkedEmpreendedor?.nome || bar.empreendedorNome || '';
+          const linkedEmpDoc = linkedEmpreendedor?.cpfCnpj || bar.empreendedorCpfCnpj || '';
+          const linkedProducts = getProductsForEntity({
+            barragemId: bar.id,
+            codigoSnisb: bar.codigoSnisb,
+            nomeBarragem: bar.nomeBarragem,
+          });
+
+          return (
+            <div
+              key={`${isLocalBrowser ? 'loc' : isExternalPreview ? 'ext' : 'adm'}-${bar.sourceSystem}-${bar.id}`}
+              className={`bg-white rounded-2xl sm:rounded-3xl border p-4 sm:p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4 min-w-0 ${
+                isLocalBrowser
+                  ? 'border-amber-300 bg-amber-50/20'
+                  : isExternalPreview && !alreadyInAdministra
+                    ? 'border-sky-300 ring-1 ring-sky-100'
+                    : 'border-slate-200'
+              }`}
+            >
+              <div className="space-y-3 min-w-0">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 sm:gap-3">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[bar.sourceSystem]}`}
+                      >
+                        {editable ? <ShieldCheck size={12} /> : <Lock size={12} />}
+                        Origem: {ECOSYSTEM_SYSTEM_LABELS[bar.sourceSystem].shortName}
+                      </span>
+                      {isLocalBrowser ? (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                          Local no navegador • Não confirmado no Administra
+                        </span>
+                      ) : isExternalPreview ? (
+                        <span
+                          className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold ${
+                            usingCachedIntegratedFallback
+                              ? 'bg-amber-50 text-amber-900 border border-amber-300'
+                              : alreadyInAdministra
+                                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                : 'bg-sky-50 text-sky-800 border border-sky-200'
+                          }`}
+                        >
+                          {usingCachedIntegratedFallback
+                            ? 'Cache anterior (atualização falhou)'
+                            : alreadyInAdministra
+                              ? 'Já vinculada ao Administra'
+                              : 'Lida de sistema integrado'}
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                          Cadastro Oficial • Administra
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-base font-black text-slate-900 mt-2">
+                      {bar.nomeBarragem}
+                    </h3>
+                    <p className="text-sm font-semibold text-slate-600 mt-1 flex items-center gap-1.5">
+                      <Building2 size={14} className="text-slate-500 shrink-0" />
+                      <span>
+                        Empreendedor vinculado:{' '}
+                        <strong className={linkedEmpName ? 'text-slate-800' : 'text-slate-600'}>
+                          {linkedEmpName || 'Não vinculado'}
+                        </strong>
+                        {linkedEmpDoc ? ` (${linkedEmpDoc})` : ''}
+                      </span>
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {bar.codigoSnisb && (
+                      <span className="px-2.5 py-1 bg-slate-100 rounded-lg text-xs font-bold text-slate-700">
+                        SNISB: {bar.codigoSnisb}
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      title="Ver detalhes da barragem, empreendedor vinculado e documentos no ecossistema"
+                      onClick={() =>
+                        setBarDetailModal({
+                          isOpen: true,
+                          bar,
+                          linkedEmpreendedor,
+                          linkedProducts,
+                        })
+                      }
+                      className="min-w-[38px] min-h-[38px] flex items-center justify-center rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition-colors"
+                    >
+                      <Eye size={16} />
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-sm bg-slate-50 p-3.5 rounded-2xl border border-slate-200/80">
+                  <div>
+                    <span className="block text-xs font-bold uppercase text-slate-600">Município</span>
+                    <span className="font-bold text-slate-800">{bar.municipio || '---'}</span>
+                  </div>
+                  <div>
+                    <span className="block text-xs font-bold uppercase text-slate-600">DPA / CRI</span>
+                    <span className="font-bold text-slate-800">
+                      {bar.classificacaoDPA || '--'} / {bar.classificacaoCRI || '--'}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-xs font-bold uppercase text-slate-600">
+                      Altura / Volume
+                    </span>
+                    <span className="font-bold text-slate-800">
+                      {bar.altura ? `${bar.altura}m` : '--'} / {bar.volume ? `${bar.volume}hm³` : '--'}
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setBarDetailModal({
+                        isOpen: true,
+                        bar,
+                        linkedEmpreendedor,
+                        linkedProducts,
+                      })
+                    }
+                    className="px-3 py-2 min-h-[36px] rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs font-bold flex items-center gap-1.5 transition-colors"
+                  >
+                    <Eye size={14} /> Detalhes
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setProductsModal({
+                        isOpen: true,
+                        title: `Produtos vinculados à barragem ${bar.nomeBarragem}`,
+                        products: linkedProducts,
+                      })
+                    }
+                    className="px-3 py-2 min-h-[36px] rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold flex items-center gap-1.5 transition-colors"
+                  >
+                    <FileCheck2 size={14} /> Produtos ({linkedProducts.length})
+                  </button>
+                </div>
+
+                {canEdit && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    {isLocalBrowser ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setConfirmDelete({
+                            isOpen: true,
+                            title: 'Remover registro do navegador',
+                            message: `Remover "${bar.nomeBarragem}" apenas do armazenamento local deste navegador? Esta ação não altera o banco oficial do Administra.`,
+                            onConfirm: async () => {
+                              const res = await removeLocalRegistryEntry('barragens', bar.id);
+                              if (!res.success) toast.error(res.message);
+                              else toast.success('Registro local removido deste navegador.');
+                            },
+                          })
+                        }
+                        className="px-3 py-2 min-h-[36px] rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                      >
+                        <Trash2 size={14} /> Remover do navegador
+                      </button>
+                    ) : isExternalPreview ? (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const res = await importBarragemToAdministra(bar);
+                          if (!res.success) toast.error(res.message || 'Erro ao puxar barragem.');
+                          else toast.success(`Barragem "${bar.nomeBarragem}" puxada e salva no Administra!`);
+                        }}
+                        className="px-3.5 py-2 min-h-[36px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
+                      >
+                        <Download size={14} /> {alreadyInAdministra ? 'Atualizar no Administra' : 'Puxar para Administra'}
+                      </button>
+                    ) : editable ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => openEditBarragem(bar)}
+                          className="px-3 py-2 min-h-[36px] rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5"
+                        >
+                          <Edit3 size={14} /> Editar
+                        </button>
+                        {canDelete && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setConfirmDelete({
+                                isOpen: true,
+                                title: 'Excluir Barragem',
+                                message: `Deseja excluir "${bar.nomeBarragem}" da base local do Administra?`,
+                                onConfirm: async () => {
+                                  const res = await deleteBarragem(bar.id);
+                                  if (!res.success) toast.error(res.message);
+                                  else toast.success('Barragem excluída.');
+                                },
+                              })
+                            }
+                            className="px-3 py-2 min-h-[36px] rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-700 text-xs font-bold flex items-center gap-1.5"
+                          >
+                            <Trash2 size={14} /> Excluir
+                          </button>
+                        )}
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setChangeRequestTarget({
+                            isOpen: true,
+                            targetType: 'BARRAGEM',
+                            record: bar,
+                          })
+                        }
+                        className="px-3.5 py-2 min-h-[36px] rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
+                      >
+                        <GitPullRequest size={14} /> Solicitar Alteração
+                      </button>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        };
+
+        return (
+          <div className="space-y-6">
+            {primaryBars.length === 0 ? (
+              <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-10 text-center space-y-2.5">
+                <Waves size={32} className="mx-auto text-slate-400" />
+                <p className="text-base font-bold text-slate-700">
+                  {registryBootstrapStatus !== 'ok'
+                    ? 'Não foi possível consultar as barragens oficiais do Administra.'
+                    : 'Nenhuma barragem cadastrada localizada na consulta atual.'}
+                </p>
+                <p className="text-sm text-slate-600 max-w-2xl mx-auto">
+                  {registryBootstrapStatus === 'ok'
+                    ? 'A consulta ao vivo ao Administra foi concluída sem barragens para este filtro. Você também pode puxar registros de Classifica e Fiscaliza.'
+                    : 'Verifique o status da integração no aviso acima antes de considerar a base vazia.'}
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {primaryBars.map(renderBarCard)}
+              </div>
+            )}
+
+            {localBrowserBars.length > 0 && (
+              <div className="rounded-3xl border border-amber-300 bg-amber-50/50 p-4 sm:p-5 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200 pb-3">
+                  <div>
+                    <h2 className="text-sm font-black uppercase tracking-wider text-amber-950 flex items-center gap-2">
+                      <Database size={16} className="text-amber-700" />
+                      Registros Locais no Navegador ({localBrowserBars.length})
+                    </h2>
+                    <p className="text-xs sm:text-sm text-amber-900 mt-1 leading-relaxed">
+                      Mantidos apenas neste navegador (não confirmados na lista oficial do Administra). Se já foram excluídos no Administra, você pode removê-los abaixo.
+                    </p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {localBrowserBars.map(renderBarCard)}
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })()}
+
+      {/* TAB: RESPONSÁVEL TÉCNICO */}
+      {activeTab === 'rts' && (() => {
+        const primaryRts = filteredRTs.filter((x) => !x.isLocalBrowser);
+        const localBrowserRts = filteredRTs.filter((x) => x.isLocalBrowser);
+
+        const renderRtCard = ({
+          item: rt,
+          isExternalPreview,
+          isLocalBrowser,
+          alreadyInAdministra,
+        }: (typeof filteredRTs)[number]) => {
+          const editable = !isExternalPreview && !isLocalBrowser && canEditDirectly(rt.sourceSystem);
+          return (
+            <div
+              key={`${isLocalBrowser ? 'loc' : isExternalPreview ? 'ext' : 'adm'}-${rt.sourceSystem}-${rt.id}`}
+              className={`bg-white rounded-2xl sm:rounded-3xl border p-4 sm:p-5 shadow-xs flex flex-col justify-between gap-4 min-w-0 ${
+                isLocalBrowser
+                  ? 'border-amber-300 bg-amber-50/20'
+                  : isExternalPreview && !alreadyInAdministra
+                    ? 'border-sky-300 ring-1 ring-sky-100'
+                    : 'border-slate-200'
+              }`}
+            >
+              <div className="space-y-2.5">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <span
+                    className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-black uppercase border ${SYSTEM_BADGE_CLASSES[rt.sourceSystem]}`}
+                  >
+                    {editable ? <ShieldCheck size={12} /> : <Lock size={12} />}
+                    Origem: {ECOSYSTEM_SYSTEM_LABELS[rt.sourceSystem].shortName}
+                  </span>
+                  {isLocalBrowser ? (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                      Local no navegador • Não confirmado no Administra
+                    </span>
+                  ) : isExternalPreview ? (
+                    <span
+                      className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold ${
+                        usingCachedIntegratedFallback
+                          ? 'bg-amber-50 text-amber-900 border border-amber-300'
+                          : alreadyInAdministra
+                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                            : 'bg-sky-50 text-sky-800 border border-sky-200'
+                      }`}
+                    >
+                      {usingCachedIntegratedFallback
+                        ? 'Cache anterior (atualização falhou)'
+                        : alreadyInAdministra
+                          ? 'Já no Administra'
+                          : 'Sistema integrado'}
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                      Cadastro Oficial • Administra
+                    </span>
+                  )}
+                </div>
+                <h3 className="text-base font-black text-slate-900">{rt.nome}</h3>
+                <p className="text-sm font-bold text-slate-700">
+                  {rt.formacaoProfissional || 'Formação não informada'}
+                </p>
+                <p className="text-sm text-slate-600">
+                  Registro: <strong className="text-slate-800">{rt.registroProfissional || '---'}</strong> • CPF:{' '}
+                  <strong className="text-slate-800">{rt.cpf || '---'}</strong>
+                </p>
+                {(rt.art || (rt.artsVinculadas && rt.artsVinculadas.length > 0)) && (
+                  <div className="pt-1 flex flex-wrap gap-1.5">
+                    {(rt.artsVinculadas && rt.artsVinculadas.length > 0
+                      ? rt.artsVinculadas
+                      : rt.art
+                        ? [{ art: rt.art }]
+                        : []
+                    )
+                      .slice(0, 4)
+                      .map((entry, idx) => (
+                        <span
+                          key={`${rt.id}-art-${idx}`}
+                          className="inline-flex items-center px-2.5 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold"
+                          title={entry.barragemNome || undefined}
+                        >
+                          ART: {entry.art}
+                          {entry.barragemNome ? ` • ${entry.barragemNome}` : ''}
+                        </span>
+                      ))}
+                  </div>
+                )}
+              </div>
+
+              {canEdit && (
+                <div className="flex flex-wrap justify-end gap-2 pt-3 border-t border-slate-100">
+                  {isLocalBrowser ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setConfirmDelete({
+                          isOpen: true,
+                          title: 'Remover registro do navegador',
+                          message: `Remover "${rt.nome}" apenas do armazenamento local deste navegador? Esta ação não altera o banco oficial do Administra.`,
+                          onConfirm: async () => {
+                            const res = await removeLocalRegistryEntry('rts', rt.id);
+                            if (!res.success) toast.error(res.message);
+                            else toast.success('Registro local removido deste navegador.');
+                          },
+                        })
+                      }
+                      className="px-3 py-2 min-h-[36px] rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Trash2 size={14} /> Remover do navegador
+                    </button>
+                  ) : isExternalPreview ? (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const res = await importRTToAdministra(rt);
+                        if (!res.success) toast.error(res.message || 'Erro ao puxar RT.');
+                        else toast.success(`"${rt.nome}" puxado e salvo na base central do Administra!`);
+                      }}
+                      className="px-3.5 py-2 min-h-[36px] rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
+                    >
+                      <Download size={14} /> {alreadyInAdministra ? 'Atualizar no Administra' : 'Puxar para Administra'}
+                    </button>
+                  ) : editable ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => openEditRT(rt)}
+                        className="px-3 py-2 min-h-[36px] rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-bold flex items-center gap-1.5"
+                      >
+                        <Edit3 size={14} /> Editar
+                      </button>
+                      {canDelete && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setConfirmDelete({
+                              isOpen: true,
+                              title: 'Excluir Responsável Técnico',
+                              message: `Deseja excluir "${rt.nome}" da base local do Administra?`,
+                              onConfirm: async () => {
+                                const res = await deleteResponsavelTecnico(rt.id);
+                                if (!res.success) toast.error(res.message);
+                                else toast.success('Responsável Técnico excluído.');
+                              },
+                            })
+                          }
+                          className="px-3 py-2 min-h-[36px] rounded-xl border border-rose-200 hover:bg-rose-50 text-rose-700 text-xs font-bold flex items-center gap-1.5"
+                        >
+                          <Trash2 size={14} /> Excluir
+                        </button>
+                      )}
+                    </>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setChangeRequestTarget({
+                          isOpen: true,
+                          targetType: 'RESPONSAVEL_TECNICO',
+                          record: rt,
+                        })
+                      }
+                      className="px-3.5 py-2 min-h-[36px] rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-black uppercase tracking-wider flex items-center gap-1.5"
+                    >
+                      <GitPullRequest size={14} /> Solicitar Alteração
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          );
+        };
+
+        return (
+          <div className="space-y-6">
+            {primaryRts.length === 0 ? (
+              <div className="bg-white rounded-3xl border border-dashed border-slate-300 p-10 text-center space-y-2.5">
+                <UserCheck size={32} className="mx-auto text-slate-400" />
+                <p className="text-base font-bold text-slate-700">
+                  {registryBootstrapStatus !== 'ok'
+                    ? 'Cadastros oficiais indisponíveis nesta consulta.'
+                    : 'Nenhum Responsável Técnico de origem oficial ou integrada localizado.'}
+                </p>
+                <p className="text-sm text-slate-600 max-w-2xl mx-auto">
+                  {!registryOfficialSources.responsaveisTecnicos
+                    ? 'A API oficial atual do Administra não fornece listagem ao vivo de Responsáveis Técnicos. Utilize "Puxar dos Demais Sistemas" para buscar em Classifica e Fiscaliza.'
+                    : 'Clique em "Puxar dos Demais Sistemas" ou vincule RTs ao salvar Pareceres e Ofícios.'}
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {primaryRts.map(renderRtCard)}
+              </div>
+            )}
+
+            {localBrowserRts.length > 0 && (
+              <div className="rounded-3xl border border-amber-300 bg-amber-50/50 p-4 sm:p-5 space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-200 pb-3">
+                  <div>
+                    <h2 className="text-sm font-black uppercase tracking-wider text-amber-950 flex items-center gap-2">
+                      <Database size={16} className="text-amber-700" />
+                      Registros Locais no Navegador ({localBrowserRts.length})
+                    </h2>
+                    <p className="text-xs sm:text-sm text-amber-900 mt-1 leading-relaxed">
+                      Salvos apenas neste navegador (não confirmados na lista oficial do Administra). Não representam confirmação de cadastro vigente no Administra.
+                    </p>
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {localBrowserRts.map(renderRtCard)}
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })()}
 
       {/* TAB: SOLICITAÇÕES & INTEGRAÇÃO */}
       {activeTab === 'integracao' && (

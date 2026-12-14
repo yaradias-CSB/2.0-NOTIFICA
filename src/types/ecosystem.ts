@@ -177,6 +177,37 @@ export interface EcosystemRemoteSystemDiagnostic {
   errorCode?: string;
 }
 
+export type RemoteSourceFetchStatus =
+  | 'ok'
+  | 'unconfigured'
+  | 'auth_error'
+  | 'network_error'
+  | 'upstream_error'
+  | 'offline';
+
+export interface RegistrySnapshot {
+  officialEmpreendedores: EmpreendedorCanonico[];
+  localEmpreendedores: EmpreendedorCanonico[];
+  officialBarragens: BarragemCanonica[];
+  localBarragens: BarragemCanonica[];
+  officialResponsaveisTecnicos: ResponsavelTecnicoCanonico[];
+  localResponsaveisTecnicos: ResponsavelTecnicoCanonico[];
+  bootstrapStatus: RemoteSourceFetchStatus;
+  isOfficialSource: {
+    empreendedores: boolean;
+    barragens: boolean;
+    responsaveisTecnicos: boolean;
+  };
+  invalidatedLegacyCounts: {
+    empreendedores: number;
+    barragens: number;
+    responsaveisTecnicos: number;
+  };
+  errorCode?: string;
+  errorMessage?: string;
+  fetchedAt: string;
+}
+
 export interface IntegratedSystemsDataPayload {
   empreendedores: EmpreendedorCanonico[];
   barragens: BarragemCanonica[];
@@ -184,5 +215,10 @@ export interface IntegratedSystemsDataPayload {
   products: EcosystemProductSummary[];
   diagnostics: Record<EcosystemSystemId, EcosystemRemoteSystemDiagnostic>;
   fetchedAt: string;
+  fetchStatus?: RemoteSourceFetchStatus;
+  usingCachedFallback?: boolean;
+  errorCode?: string;
+  errorMessage?: string;
 }
+
 

@@ -2,7 +2,10 @@ import {
   ArtVinculoCanonico,
   BarragemCanonica,
   CURRENT_SYSTEM_ID,
+  EcosystemSystemId,
   EmpreendedorCanonico,
+  RegistrySnapshot,
+  RemoteSourceFetchStatus,
   ResponsavelTecnicoCanonico,
 } from '../types/ecosystem';
 import {
@@ -27,6 +30,13 @@ const ADMINISTRA_STORAGE_KEYS = {
   RTS: 'administra_barragens_rts',
 } as const;
 
+const CHANGE_REQUESTS_STORAGE_KEY = 'notifica_csb_change_requests';
+const LEGACY_REMOTE_CACHE_SYSTEMS = new Set<EcosystemSystemId>([
+  'ADMINISTRA',
+  'CLASSIFICA',
+  'FISCALIZA',
+]);
+
 export function normalizeSearchText(value?: string): string {
   if (!value) return '';
   return value
@@ -48,8 +58,13 @@ function generateId(prefix: string): string {
   return `${prefix}_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
 }
 
+function isLocalTempId(id?: string | null): boolean {
+  return Boolean(id && /^(emp|bar|rt)_\d+_/i.test(String(id)));
+}
+
 function readList<T>(key: string): T[] {
   try {
+    if (typeof localStorage === 'undefined') return [];
     const raw = localStorage.getItem(key);
     const parsed = safeJsonParse<unknown[]>(raw, []);
     return Array.isArray(parsed) ? (parsed as T[]) : [];
@@ -61,11 +76,39 @@ function readList<T>(key: string): T[] {
 
 function writeList<T>(key: string, items: T[]): void {
   try {
+    if (typeof localStorage === 'undefined') return;
     const cleaned = items.map((item) => stripSensitiveFields(item));
     localStorage.setItem(key, JSON.stringify(cleaned));
   } catch (err) {
     console.warn(`Erro ao salvar ${key}:`, err);
   }
+}
+
+function readPendingChangeRequestTargetIds(): Set<string> {
+  try {
+    const requests = readList<{ targetId?: string; status?: string }>(CHANGE_REQUESTS_STORAGE_KEY);
+    const ids = new Set<string>();
+    for (const req of requests) {
+      if (req?.status === 'PENDENTE' && typeof req.targetId === 'string' && req.targetId.trim()) {
+        ids.add(req.targetId.trim());
+      }
+    }
+    return ids;
+  } catch {
+    return new Set<string>();
+  }
+}
+
+export function isLegacyRemoteCacheItem(
+  item: { id?: string; sourceSystem?: EcosystemSystemId | string },
+  pendingTargetIds: Set<string> = new Set()
+): boolean {
+  if (!item) return false;
+  if (item.id && pendingTargetIds.has(item.id)) return false;
+  if (isLocalTempId(item.id)) return false;
+  return Boolean(
+    item.sourceSystem && LEGACY_REMOTE_CACHE_SYSTEMS.has(item.sourceSystem as EcosystemSystemId)
+  );
 }
 
 function isNonEmptyString(value: unknown): value is string {
@@ -171,7 +214,6 @@ export function mergeByKey<T extends { id: string; updatedAt?: string | null }>(
       continue;
     }
 
-    const isLocalTempId = (id: string) => /^(emp|bar|rt)_\d+_/i.test(id);
     const matchedLocalId = secKey ? secondaryToLocalId.get(secKey) : undefined;
     if (matchedLocalId && isLocalTempId(matchedLocalId)) {
       const current = byId.get(matchedLocalId)!;
@@ -187,19 +229,136 @@ export function mergeByKey<T extends { id: string; updatedAt?: string | null }>(
   return Array.from(byId.values());
 }
 
+/**
+ * Reconciles a localStorage cache against an authoritative live remote list (when remote IS the official source).
+ * Matching local entries enrich/preserve local fields (e.g. coordenadasGMS) via mergeByKey.
+ * Unmatched legacy remote-cache records are invalidated (removed).
+ * Unmatched local/pending records (NOTIFICA, temp IDs, or pending ChangeRequests) are preserved separately.
+ */
+function reconcileAuthoritativeEntity<
+  T extends { id: string; sourceSystem?: EcosystemSystemId | string; updatedAt?: string | null },
+>(
+  localItems: T[],
+  remoteItems: T[],
+  pendingTargetIds: Set<string>,
+  secondaryKeyFn?: (item: T) => string
+): {
+  official: T[];
+  local: T[];
+  invalidatedCount: number;
+  combinedForStorage: T[];
+} {
+  const remoteIds = new Set(remoteItems.map((r) => r.id));
+  const remoteSecondaryKeys = new Set(
+    secondaryKeyFn ? remoteItems.map((r) => secondaryKeyFn(r)).filter(Boolean) : []
+  );
+
+  const matchingLocal: T[] = [];
+  const unmatchedLocal: T[] = [];
+  let invalidatedCount = 0;
+
+  for (const item of localItems) {
+    const matchesById = remoteIds.has(item.id);
+    const secKey = secondaryKeyFn ? secondaryKeyFn(item) : '';
+    const matchesByTempSecondary = Boolean(isLocalTempId(item.id) && secKey && remoteSecondaryKeys.has(secKey));
+
+    if (matchesById || matchesByTempSecondary) {
+      matchingLocal.push(item);
+      continue;
+    }
+
+    if (isLegacyRemoteCacheItem(item, pendingTargetIds)) {
+      invalidatedCount += 1;
+      continue;
+    }
+
+    unmatchedLocal.push(item);
+  }
+
+  const official = mergeByKey(matchingLocal, remoteItems, secondaryKeyFn);
+  return {
+    official,
+    local: unmatchedLocal,
+    invalidatedCount,
+    combinedForStorage: [...official, ...unmatchedLocal],
+  };
+}
+
+/**
+ * Partitions stored items when the remote endpoint is NOT an official source for that entity
+ * (e.g. /api/registry/bootstrap currently returns empreendedores: [] and responsaveisTecnicos: []).
+ * Invalidates pure legacy remote cache records while preserving legitimate local/pending records.
+ */
+function partitionUnverifiedEntity<
+  T extends { id: string; sourceSystem?: EcosystemSystemId | string },
+>(
+  localItems: T[],
+  pendingTargetIds: Set<string>
+): {
+  preservedLocal: T[];
+  invalidatedCount: number;
+} {
+  const preservedLocal: T[] = [];
+  let invalidatedCount = 0;
+
+  for (const item of localItems) {
+    if (isLegacyRemoteCacheItem(item, pendingTargetIds)) {
+      invalidatedCount += 1;
+      continue;
+    }
+    preservedLocal.push(item);
+  }
+
+  return { preservedLocal, invalidatedCount };
+}
+
 type BootstrapPayload = {
+  status: RemoteSourceFetchStatus;
   remoteEnabled: boolean;
   empreendedores: EmpreendedorCanonico[];
   barragens: BarragemCanonica[];
   responsaveisTecnicos: ResponsavelTecnicoCanonico[];
+  errorCode?: string;
+  errorMessage?: string;
+  fetchedAt: string;
 };
 
 let inflightBootstrap: Promise<BootstrapPayload> | null = null;
 let lastBootstrapResult: { ts: number; data: BootstrapPayload } | null = null;
 
+function classifyBootstrapErrorCode(errorCode?: string): RemoteSourceFetchStatus {
+  const normalized = String(errorCode || '').trim().toUpperCase();
+  if (normalized === 'ADMINISTRA_AUTH_DENIED') return 'auth_error';
+  if (normalized === 'ADMINISTRA_TIMEOUT' || normalized === 'ADMINISTRA_NETWORK_ERROR') {
+    return 'network_error';
+  }
+  if (normalized === 'ADMINISTRA_UNCONFIGURED') return 'unconfigured';
+  return 'upstream_error';
+}
+
 async function fetchRemoteBootstrap(fetchImpl: typeof fetch = authFetch): Promise<BootstrapPayload> {
-  if (typeof window === 'undefined' || (typeof navigator !== 'undefined' && !navigator.onLine)) {
-    return { remoteEnabled: false, empreendedores: [], barragens: [], responsaveisTecnicos: [] };
+  const nowIso = new Date().toISOString();
+  if (typeof window === 'undefined') {
+    return {
+      status: 'unconfigured',
+      remoteEnabled: false,
+      empreendedores: [],
+      barragens: [],
+      responsaveisTecnicos: [],
+      fetchedAt: nowIso,
+    };
+  }
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    return {
+      status: 'offline',
+      remoteEnabled: false,
+      empreendedores: [],
+      barragens: [],
+      responsaveisTecnicos: [],
+      errorCode: 'NETWORK_OFFLINE',
+      errorMessage: 'Dispositivo offline. Não foi possível consultar o Administra.',
+      fetchedAt: nowIso,
+    };
   }
   if (lastBootstrapResult && Date.now() - lastBootstrapResult.ts < 2000) {
     return lastBootstrapResult.data;
@@ -211,20 +370,81 @@ async function fetchRemoteBootstrap(fetchImpl: typeof fetch = authFetch): Promis
   inflightBootstrap = (async () => {
     try {
       const res = await fetchImpl('/api/registry/bootstrap');
-      if (!res.ok) {
-        return { remoteEnabled: false, empreendedores: [], barragens: [], responsaveisTecnicos: [] };
+      const data = await res.json().catch(() => null);
+
+      if (res.status === 401 || res.status === 403) {
+        return {
+          status: 'auth_error',
+          remoteEnabled: false,
+          empreendedores: [],
+          barragens: [],
+          responsaveisTecnicos: [],
+          errorCode: data?.code || `HTTP_${res.status}`,
+          errorMessage:
+            data?.error || 'Sessão expirada ou sem autorização para consultar o Administra.',
+          fetchedAt: new Date().toISOString(),
+        };
       }
-      const data = await res.json();
+
+      if (!res.ok || !data || typeof data !== 'object') {
+        return {
+          status: 'upstream_error',
+          remoteEnabled: false,
+          empreendedores: [],
+          barragens: [],
+          responsaveisTecnicos: [],
+          errorCode: data?.errorCode || `HTTP_${res.status}`,
+          errorMessage: data?.error || 'Falha ao consultar a base do Administra.',
+          fetchedAt: new Date().toISOString(),
+        };
+      }
+
+      const remoteEnabled = Boolean(data.remoteEnabled);
+      if (!remoteEnabled) {
+        if (data.errorCode) {
+          return {
+            status: classifyBootstrapErrorCode(data.errorCode),
+            remoteEnabled: false,
+            empreendedores: [],
+            barragens: [],
+            responsaveisTecnicos: [],
+            errorCode: String(data.errorCode),
+            errorMessage: data.error || 'Falha ao consultar a base do Administra.',
+            fetchedAt: new Date().toISOString(),
+          };
+        }
+        return {
+          status: 'unconfigured',
+          remoteEnabled: false,
+          empreendedores: [],
+          barragens: [],
+          responsaveisTecnicos: [],
+          errorMessage: 'Integração com o Administra não está configurada no servidor.',
+          fetchedAt: new Date().toISOString(),
+        };
+      }
+
       const payload: BootstrapPayload = {
-        remoteEnabled: Boolean(data.remoteEnabled),
+        status: 'ok',
+        remoteEnabled: true,
         empreendedores: Array.isArray(data.empreendedores) ? data.empreendedores : [],
         barragens: Array.isArray(data.barragens) ? data.barragens : [],
         responsaveisTecnicos: Array.isArray(data.responsaveisTecnicos) ? data.responsaveisTecnicos : [],
+        fetchedAt: new Date().toISOString(),
       };
       lastBootstrapResult = { ts: Date.now(), data: payload };
       return payload;
     } catch {
-      return { remoteEnabled: false, empreendedores: [], barragens: [], responsaveisTecnicos: [] };
+      return {
+        status: 'network_error',
+        remoteEnabled: false,
+        empreendedores: [],
+        barragens: [],
+        responsaveisTecnicos: [],
+        errorCode: 'NETWORK_ERROR',
+        errorMessage: 'Falha de rede ao consultar a base do Administra.',
+        fetchedAt: new Date().toISOString(),
+      };
     } finally {
       inflightBootstrap = null;
     }
@@ -297,23 +517,140 @@ export class LocalAdministraRepository implements AdministraRegistryRepository {
     lastBootstrapResult = null;
   }
 
-  async getEmpreendedores(): Promise<EmpreendedorCanonico[]> {
-    const local = readList<EmpreendedorCanonico>(ADMINISTRA_STORAGE_KEYS.EMPREENDEDORES);
-    const remote = await fetchRemoteBootstrap(this.fetchImpl);
-    const merged =
-      remote.remoteEnabled && remote.empreendedores.length > 0
-        ? mergeByKey(
-            local,
-            remote.empreendedores,
-            (e) => e.cpfCnpjNormalizado || normalizeSearchText(e.nome)
-          )
-        : local;
+  async removeLocalEntry(
+    kind: 'empreendedores' | 'barragens' | 'rts',
+    id: string
+  ): Promise<void> {
+    const safeId = assertSafeId(id, 'ID do registro local');
+    const storageKey =
+      kind === 'empreendedores'
+        ? ADMINISTRA_STORAGE_KEYS.EMPREENDEDORES
+        : kind === 'barragens'
+          ? ADMINISTRA_STORAGE_KEYS.BARRAGENS
+          : ADMINISTRA_STORAGE_KEYS.RTS;
+    const current = readList<{ id: string }>(storageKey);
+    const next = current.filter((item) => item?.id !== safeId);
+    if (next.length !== current.length) {
+      writeList(storageKey, next);
+    }
+  }
 
-    if (merged !== local && merged.length > 0) {
-      writeList(ADMINISTRA_STORAGE_KEYS.EMPREENDEDORES, merged);
+  async getRegistrySnapshot(): Promise<RegistrySnapshot> {
+    const pendingTargetIds = readPendingChangeRequestTargetIds();
+    const rawEmps = readList<EmpreendedorCanonico>(ADMINISTRA_STORAGE_KEYS.EMPREENDEDORES);
+    const rawBars = readList<BarragemCanonica>(ADMINISTRA_STORAGE_KEYS.BARRAGENS);
+    const rawRts = readList<ResponsavelTecnicoCanonico>(ADMINISTRA_STORAGE_KEYS.RTS);
+
+    const remote = await fetchRemoteBootstrap(this.fetchImpl);
+    const canPruneStorageOnUnverified =
+      remote.status === 'ok' || remote.status === 'unconfigured';
+
+    // 1. Empreendedores: /api/registry/bootstrap currently returns empreendedores: []
+    // (NOT an official live source unless remote returns non-empty items in a future contract).
+    const empHasRemoteSource = remote.status === 'ok' && remote.empreendedores.length > 0;
+    let officialEmps: EmpreendedorCanonico[] = [];
+    let localEmps: EmpreendedorCanonico[] = [];
+    let invalidatedEmps = 0;
+
+    if (empHasRemoteSource) {
+      const reconciled = reconcileAuthoritativeEntity(
+        rawEmps,
+        remote.empreendedores,
+        pendingTargetIds,
+        (e) => e.cpfCnpjNormalizado || normalizeSearchText(e.nome)
+      );
+      officialEmps = reconciled.official;
+      localEmps = reconciled.local;
+      invalidatedEmps = reconciled.invalidatedCount;
+      writeList(ADMINISTRA_STORAGE_KEYS.EMPREENDEDORES, reconciled.combinedForStorage);
+    } else {
+      const partitioned = partitionUnverifiedEntity(rawEmps, pendingTargetIds);
+      localEmps = partitioned.preservedLocal;
+      invalidatedEmps = partitioned.invalidatedCount;
+      if (canPruneStorageOnUnverified && invalidatedEmps > 0) {
+        writeList(ADMINISTRA_STORAGE_KEYS.EMPREENDEDORES, localEmps);
+      }
     }
 
-    return merged.sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
+    // 2. Barragens: /api/registry/bootstrap IS an official live source when status === 'ok' (GET /api/v2/barragens)
+    const barHasRemoteSource = remote.status === 'ok';
+    let officialBars: BarragemCanonica[] = [];
+    let localBars: BarragemCanonica[] = [];
+    let invalidatedBars = 0;
+
+    if (barHasRemoteSource) {
+      const reconciled = reconcileAuthoritativeEntity(
+        rawBars,
+        remote.barragens,
+        pendingTargetIds,
+        (b) => normalizeSearchText(b.codigoSnisb) || `${normalizeSearchText(b.nomeBarragem)}_${b.empreendedorId}`
+      );
+      officialBars = reconciled.official;
+      localBars = reconciled.local;
+      invalidatedBars = reconciled.invalidatedCount;
+      writeList(ADMINISTRA_STORAGE_KEYS.BARRAGENS, reconciled.combinedForStorage);
+    } else {
+      // On error / unconfigured: DO NOT overwrite localStorage and DO NOT show stale ADMINISTRA cache as official data
+      const partitioned = partitionUnverifiedEntity(rawBars, pendingTargetIds);
+      localBars = partitioned.preservedLocal;
+      invalidatedBars = partitioned.invalidatedCount;
+    }
+
+    // 3. RTs: /api/registry/bootstrap currently returns responsaveisTecnicos: []
+    const rtHasRemoteSource = remote.status === 'ok' && remote.responsaveisTecnicos.length > 0;
+    let officialRts: ResponsavelTecnicoCanonico[] = [];
+    let localRts: ResponsavelTecnicoCanonico[] = [];
+    let invalidatedRts = 0;
+
+    if (rtHasRemoteSource) {
+      const reconciled = reconcileAuthoritativeEntity(
+        rawRts,
+        remote.responsaveisTecnicos,
+        pendingTargetIds,
+        (rt) => normalizeSearchText(rt.nome)
+      );
+      officialRts = reconciled.official;
+      localRts = reconciled.local;
+      invalidatedRts = reconciled.invalidatedCount;
+      writeList(ADMINISTRA_STORAGE_KEYS.RTS, reconciled.combinedForStorage);
+    } else {
+      const partitioned = partitionUnverifiedEntity(rawRts, pendingTargetIds);
+      localRts = partitioned.preservedLocal;
+      invalidatedRts = partitioned.invalidatedCount;
+      if (canPruneStorageOnUnverified && invalidatedRts > 0) {
+        writeList(ADMINISTRA_STORAGE_KEYS.RTS, localRts);
+      }
+    }
+
+    return {
+      officialEmpreendedores: officialEmps.sort((a, b) => (a.nome || '').localeCompare(b.nome || '')),
+      localEmpreendedores: localEmps.sort((a, b) => (a.nome || '').localeCompare(b.nome || '')),
+      officialBarragens: officialBars.sort((a, b) => (a.nomeBarragem || '').localeCompare(b.nomeBarragem || '')),
+      localBarragens: localBars.sort((a, b) => (a.nomeBarragem || '').localeCompare(b.nomeBarragem || '')),
+      officialResponsaveisTecnicos: officialRts.sort((a, b) => (a.nome || '').localeCompare(b.nome || '')),
+      localResponsaveisTecnicos: localRts.sort((a, b) => (a.nome || '').localeCompare(b.nome || '')),
+      bootstrapStatus: remote.status,
+      isOfficialSource: {
+        empreendedores: empHasRemoteSource,
+        barragens: barHasRemoteSource,
+        responsaveisTecnicos: rtHasRemoteSource,
+      },
+      invalidatedLegacyCounts: {
+        empreendedores: invalidatedEmps,
+        barragens: invalidatedBars,
+        responsaveisTecnicos: invalidatedRts,
+      },
+      errorCode: remote.errorCode,
+      errorMessage: remote.errorMessage,
+      fetchedAt: remote.fetchedAt,
+    };
+  }
+
+  async getEmpreendedores(): Promise<EmpreendedorCanonico[]> {
+    const snapshot = await this.getRegistrySnapshot();
+    return [...snapshot.officialEmpreendedores, ...snapshot.localEmpreendedores].sort((a, b) =>
+      (a.nome || '').localeCompare(b.nome || '')
+    );
   }
 
   async saveEmpreendedor(
@@ -392,22 +729,10 @@ export class LocalAdministraRepository implements AdministraRegistryRepository {
   }
 
   async getBarragens(): Promise<BarragemCanonica[]> {
-    const local = readList<BarragemCanonica>(ADMINISTRA_STORAGE_KEYS.BARRAGENS);
-    const remote = await fetchRemoteBootstrap(this.fetchImpl);
-    const merged =
-      remote.remoteEnabled && remote.barragens.length > 0
-        ? mergeByKey(
-            local,
-            remote.barragens,
-            (b) => normalizeSearchText(b.codigoSnisb) || `${normalizeSearchText(b.nomeBarragem)}_${b.empreendedorId}`
-          )
-        : local;
-
-    if (merged !== local && merged.length > 0) {
-      writeList(ADMINISTRA_STORAGE_KEYS.BARRAGENS, merged);
-    }
-
-    return merged.sort((a, b) => (a.nomeBarragem || '').localeCompare(b.nomeBarragem || ''));
+    const snapshot = await this.getRegistrySnapshot();
+    return [...snapshot.officialBarragens, ...snapshot.localBarragens].sort((a, b) =>
+      (a.nomeBarragem || '').localeCompare(b.nomeBarragem || '')
+    );
   }
 
   async saveBarragem(
@@ -487,18 +812,11 @@ export class LocalAdministraRepository implements AdministraRegistryRepository {
   }
 
   async getResponsaveisTecnicos(): Promise<ResponsavelTecnicoCanonico[]> {
-    const local = readList<ResponsavelTecnicoCanonico>(ADMINISTRA_STORAGE_KEYS.RTS);
-    const remote = await fetchRemoteBootstrap(this.fetchImpl);
-    const merged =
-      remote.remoteEnabled && remote.responsaveisTecnicos.length > 0
-        ? mergeByKey(local, remote.responsaveisTecnicos, (rt) => normalizeSearchText(rt.nome))
-        : local;
-
-    if (merged !== local && merged.length > 0) {
-      writeList(ADMINISTRA_STORAGE_KEYS.RTS, merged);
-    }
-
-    return merged.sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
+    const snapshot = await this.getRegistrySnapshot();
+    return [
+      ...snapshot.officialResponsaveisTecnicos,
+      ...snapshot.localResponsaveisTecnicos,
+    ].sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
   }
 
   async saveResponsavelTecnico(
